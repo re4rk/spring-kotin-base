@@ -8,7 +8,7 @@ on:
     paths:
       - "frontend/**"
       - "backend/**"
-      - "k8s/**"
+      - "deployment/**"
       - ".github/workflows/deploy-frontend.yml"
 
 env:
@@ -112,8 +112,8 @@ jobs:
 
       - name: Apply namespace & config
         run: |
-          kubectl apply -f k8s/namespace.yaml
-          kubectl apply -f k8s/configmap.yaml
+          kubectl apply -f deployment/backend/k8s/namespace.yaml
+          kubectl apply -f deployment/backend/k8s/configmap.yaml
 
       - name: Apply secrets
         run: |
@@ -141,16 +141,16 @@ jobs:
 
       - name: Deploy infrastructure (MySQL, Redis, MinIO)
         run: |
-          kubectl apply -f k8s/mysql/
-          kubectl apply -f k8s/redis/
-          kubectl apply -f k8s/minio/
+          kubectl apply -f deployment/backend/k8s/mysql/
+          kubectl apply -f deployment/backend/k8s/redis/
+          kubectl apply -f deployment/backend/k8s/minio/
 
       - name: Deploy applications
         run: |
           IMAGE_TAG=${{ github.sha }}
 
-          kubectl apply -f k8s/backend/
-          kubectl apply -f k8s/frontend/
+          kubectl apply -f deployment/backend/k8s/backend/
+          kubectl apply -f deployment/frontend/k8s/
 
           kubectl set image deployment/backend \
             backend=${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE }}:${IMAGE_TAG:0:7} \
@@ -162,9 +162,9 @@ jobs:
 
       - name: Apply ingress & cert-manager
         run: |
-          kubectl apply -f k8s/cert-manager/
-          kubectl apply -f k8s/ingress.yaml
-          kubectl apply -f k8s/faro-route.yaml
+          kubectl apply -f deployment/backend/k8s/cert-manager/
+          kubectl apply -f deployment/backend/k8s/ingress.yaml
+          kubectl apply -f deployment/backend/k8s/faro-route.yaml
           kubectl delete ingressroute faro-collector -n base --ignore-not-found
 
       - name: Wait for rollout

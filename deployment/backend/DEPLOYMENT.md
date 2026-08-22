@@ -1,11 +1,12 @@
-# 배포 환경 설정 가이드
+# Backend 배포
 
 ## 목차
 1. [배포 흐름](#배포-흐름)
 2. [GitHub Secrets 목록](#github-secrets-목록)
-3. [우분투 서버 설정](#우분투-서버-설정)
-4. [배포 트리거 조건](#배포-트리거-조건)
-5. [트러블슈팅](#트러블슈팅)
+3. [Kubernetes 매니페스트](#kubernetes-매니페스트)
+4. [우분투 서버 설정 (Docker Compose)](#우분투-서버-설정-docker-compose)
+5. [배포 트리거 조건](#배포-트리거-조건)
+6. [트러블슈팅](#트러블슈팅)
 
 ---
 
@@ -18,31 +19,26 @@ push to main / dev (frontend/** or backend/** 변경 시)
        └─ [build-backend]  Docker 빌드 → ghcr.io/.../base-backend:<sha>
                 │
                 ▼
-           [deploy]
-             SCP docker-compose.yml, nginx/ → 서버
-             SSH: .env 생성 → docker compose pull → up -d
+           [deploy] kubectl apply
+             · deployment/backend/k8s/  (인프라 + backend)
+             · deployment/frontend/k8s/ (frontend)
 ```
 
 **서비스 구성**
 
 ```
   클라이언트
-  :80  ──▶ nginx (301 redirect) ──▶ :443
-  :443 ──▶ nginx (Let's Encrypt SSL)   ← 유일한 외부 진입점
-               │   /api/     → backend:8080  (내부)
-               │   /actuator → 403 차단
-               │   /         → frontend:80   (내부)
+  :443 ──▶ Ingress (Traefik + Let's Encrypt)
+               │   /api/     → backend:8080
+               │   /         → frontend:80
                └──────┬──────────────┬──────────────
                       │              │
           ┌───────────▼───┐  ┌───────▼──────────────┐
           │  backend      │  │  frontend             │
-          │  :8080 (내부) │  │  :80  (내부, SPA)    │
+          │  :8080        │  │  :80  (SPA)          │
           │  MySQL/Redis  │  └──────────────────────┘
           │  MinIO        │
           └───────────────┘
-
-  MySQL, Redis, MinIO — 모두 내부 네트워크 전용 (외부 포트 없음)
-  MinIO 콘솔 접근: ssh -L 9001:localhost:9001 user@서버IP
 ```
 
 ---
@@ -55,6 +51,7 @@ push to main / dev (frontend/** or backend/** 변경 시)
 
 | Secret | 예시 | 설명 |
 |---|---|---|
+| `KUBECONFIG` | `...` | Kubernetes 클러스터 kubeconfig |
 | `SSH_HOST` | `43.201.12.34` | 우분투 서버 IP 또는 도메인 |
 | `SSH_USERNAME` | `ubuntu` | SSH 접속 유저명 |
 | `SSH_PRIVATE_KEY` | `-----BEGIN RSA PRIVATE KEY-----...` | 서버 SSH 프라이빗 키 전체 내용 |
@@ -112,7 +109,25 @@ push to main / dev (frontend/** or backend/** 변경 시)
 
 ---
 
-## 우분투 서버 설정
+## Kubernetes 매니페스트
+
+`deployment/backend/k8s/` 디렉토리:
+
+| 경로 | 설명 |
+|------|------|
+| `namespace.yaml`, `configmap.yaml`, `secret.yaml` | 네임스페이스·설정 |
+| `mysql/`, `redis/`, `minio/` | 인프라 StatefulSet |
+| `backend/` | Backend Deployment·Service |
+| `ingress.yaml`, `cert-manager/`, `faro-route.yaml` | Ingress·TLS·Faro |
+| `monitoring/` | Prometheus/Grafana/Loki/Tempo/Alloy |
+
+Frontend 매니페스트: `deployment/frontend/k8s/`
+
+---
+
+## 우분투 서버 설정 (Docker Compose)
+
+로컬/VM Docker Compose 배포 시 `backend/tools/docker-compose.yml` 사용.
 
 ### 1. Docker 설치
 
@@ -144,45 +159,20 @@ newgrp docker
 
 ```bash
 mkdir -p /home/ubuntu/app/nginx
-mkdir -p /home/ubuntu/app/certbot/www   # Let's Encrypt webroot 챌린지용
+mkdir -p /home/ubuntu/app/certbot/www
 ```
-
-`DEPLOY_PATH` Secret에 지정한 경로와 동일하게 생성.
 
 ### 4. SSL 인증서 발급 (Let's Encrypt, 최초 1회)
 
 ```bash
 sudo apt install -y certbot
-
-# nginx가 내려가 있는 상태에서 standalone으로 최초 발급
 sudo certbot certonly --standalone -d ark-base.site \
   --non-interactive --agree-tos --email re4rks@gmail.com
 ```
 
-발급 후 `/etc/letsencrypt/renewal/ark-base.site.conf`에서 webroot 방식으로 변경:
-
-```bash
-sudo sed -i 's/authenticator = standalone/authenticator = webroot/' \
-  /etc/letsencrypt/renewal/ark-base.site.conf
-
-sudo bash -c 'echo "webroot_path = /home/ubuntu/app/certbot/www" \
-  >> /etc/letsencrypt/renewal/ark-base.site.conf'
-```
-
-이후 nginx가 떠있는 상태에서도 자동 갱신됨. systemd 타이머가 하루 2회 자동 실행.
-
-```bash
-# 갱신 시뮬레이션 테스트
-sudo certbot renew --dry-run
-```
-
 ### 5. MinIO 버킷 초기 생성 (최초 1회)
 
-배포 후 MinIO 콘솔(`http://서버IP:9001`)에서 수동으로 버킷 생성.
-또는 컨테이너 기동 후:
-
 ```bash
-# mc (MinIO Client) 설치
 docker run --rm --network app_default \
   minio/mc alias set local http://minio:9000 <MINIO_ACCESS_KEY> <MINIO_SECRET_KEY>
 
@@ -190,9 +180,7 @@ docker run --rm --network app_default \
   minio/mc mb local/files
 ```
 
-### 6. ghcr.io 로그인 (이미지가 private인 경우)
-
-GitHub PAT 발급: `GitHub → Settings → Developer settings → Tokens (classic)`, `read:packages` 권한 필요.
+### 6. ghcr.io 로그인
 
 ```bash
 echo "<GITHUB_PAT>" | docker login ghcr.io -u <GITHUB_USERNAME> --password-stdin
@@ -201,23 +189,18 @@ echo "<GITHUB_PAT>" | docker login ghcr.io -u <GITHUB_USERNAME> --password-stdin
 ### 7. SSH 키 설정 (GitHub Actions → 서버 접속용)
 
 ```bash
-# 서버에서 키 생성
 ssh-keygen -t ed25519 -C "github-actions-deploy" -f ~/.ssh/github_actions
-
-# 공개키 등록
 cat ~/.ssh/github_actions.pub >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
-
-# 프라이빗 키 내용을 SSH_PRIVATE_KEY Secret에 등록
 cat ~/.ssh/github_actions
 ```
 
 ### 8. 방화벽 설정
 
 ```bash
-sudo ufw allow 22    # SSH
-sudo ufw allow 80    # HTTP (HTTPS 리다이렉트용)
-sudo ufw allow 443   # HTTPS
+sudo ufw allow 22
+sudo ufw allow 80
+sudo ufw allow 443
 sudo ufw enable
 ```
 
@@ -225,11 +208,12 @@ sudo ufw enable
 
 ## 배포 트리거 조건
 
-아래 경로 변경 시에만 워크플로 실행됨:
+아래 경로 변경 시 워크플로 실행:
 
 ```
 - frontend/**
 - backend/**
+- deployment/**
 - .github/workflows/deploy-frontend.yml
 ```
 
@@ -242,45 +226,38 @@ sudo ufw enable
 
 ## 트러블슈팅
 
-### 백엔드 기동 지연 (frontend가 backend healthcheck 실패)
+### 백엔드 기동 지연
 
-Spring Boot 기동에 최대 60초가 소요될 수 있음. `docker-compose.yml`에 `start_period: 60s`가 설정되어 있으므로 정상.
+Spring Boot 기동에 최대 60초가 소요될 수 있음.
 
 ```bash
-docker compose logs -f backend
+kubectl logs -n base -l app=backend --tail=80 -f
 ```
 
 ### 이미지 pull 실패 (unauthorized)
 
 ```bash
-cat ~/.docker/config.json
 echo "<PAT>" | docker login ghcr.io -u <USERNAME> --password-stdin
 ```
 
 ### Redis 연결 실패
 
-Redis는 컨테이너 내부에서 `redis` 호스트명으로 접근함. 직접 환경변수(`SPRING_DATA_REDIS_HOST=redis`)로 설정되어 있으므로 application.yml의 `localhost` 고정값이 오버라이드됨.
+Redis는 클러스터 내부 `redis` 호스트명으로 접근. `configmap.yaml`의 환경변수가 application.yml 기본값을 오버라이드함.
 
 ### MySQL healthcheck 실패
 
-`DB_PASSWORD`가 특수문자를 포함하는 경우 mysqladmin 명령에서 파싱 오류 발생 가능. 비밀번호는 영숫자와 `!@#$%` 정도로 제한 권장.
+`DB_PASSWORD`에 특수문자가 많으면 healthcheck 파싱 오류 가능. 영숫자와 `!@#$%` 정도로 제한 권장.
 
 ### MinIO 콘솔 접근 (SSH 터널)
 
-MinIO 포트(9001)는 외부 노출 없음. SSH 터널로 접근:
-
 ```bash
 ssh -L 9001:localhost:9001 ubuntu@서버IP
-# 이후 브라우저에서 http://localhost:9001 접속
 ```
 
-### 로그 확인
+### 로그 확인 (Docker Compose)
 
 ```bash
-cd /home/ubuntu/app
-
-docker compose logs -f nginx
-docker compose logs -f frontend
+cd backend/tools
 docker compose logs -f backend
 docker compose logs -f mysql
 ```

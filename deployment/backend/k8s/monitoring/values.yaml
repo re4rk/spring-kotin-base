@@ -2,7 +2,7 @@
 # 소형 클러스터(k3s 단일 노드) 기준 — 필요 시 리소스/retention 조정
 #
 # 설치:
-#   ./k8s/monitoring/install.sh
+#   ./deployment/backend/k8s/monitoring/install.sh
 
 fullnameOverride: kube-prometheus-stack
 
