@@ -7,11 +7,13 @@ COPY settings.gradle.kts .
 COPY build.gradle.kts .
 COPY api/build.gradle.kts api/
 COPY domain/build.gradle.kts domain/
+COPY clients/build.gradle.kts clients/
 
 RUN chmod +x gradlew && ./gradlew dependencies --no-daemon --quiet || true
 
 COPY api/src api/src/
 COPY domain/src domain/src/
+COPY clients/src clients/src/
 
 RUN ./gradlew :api:bootJar --no-daemon -x test
 

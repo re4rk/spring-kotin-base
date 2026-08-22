@@ -12,7 +12,7 @@
 ## 배포 흐름
 
 ```
-push to main / dev (frontend/** or api/** or domain/** 변경 시)
+push to main / dev (frontend/** or backend/** 변경 시)
        │
        ├─ [build-frontend] Docker 빌드 → ghcr.io/.../base-frontend:<sha>
        └─ [build-backend]  Docker 빌드 → ghcr.io/.../base-backend:<sha>
@@ -229,9 +229,7 @@ sudo ufw enable
 
 ```
 - frontend/**
-- api/**
-- domain/**
-- docker-compose.yml
+- backend/**
 - .github/workflows/deploy-frontend.yml
 ```
 
