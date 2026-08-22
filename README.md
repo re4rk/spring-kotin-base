@@ -1,43 +1,30 @@
 # base
 
-## .env 템플릿
+모노레포: `frontend/` · `backend/` · `deployment/`
 
-아래 내용을 `backend/`에 `.env` 파일로 복사한 뒤 값을 채워 사용하세요.  
-`*` 표시된 항목은 운영 환경에서 반드시 교체해야 합니다.
+## 로컬 개발
 
-```dotenv
-# -----------------------------------------------------------------------
-# Database (MySQL 8.0)
-# -----------------------------------------------------------------------
-DB_URL=jdbc:mysql://localhost:3306/base?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
-DB_USERNAME=base
-DB_PASSWORD=base
+```bash
+# 1. 인프라 (MySQL, Redis, MinIO, Mailpit)
+cd deployment/docker && docker compose up -d
 
-# -----------------------------------------------------------------------
-# JWT  *
-# -----------------------------------------------------------------------
-JWT_SECRET=local-dev-secret-key-minimum-256-bits-long
+# 2. Backend 환경변수
+cp backend/.env.example backend/.env
 
-# -----------------------------------------------------------------------
-# Email (SMTP)
-#   로컬: Mailpit (cd deployment/docker && docker compose up -d)
-#   운영: MAIL_SMTP_AUTH=true, MAIL_SMTP_STARTTLS=true 후 자격증명 입력
-# -----------------------------------------------------------------------
-MAIL_HOST=localhost
-MAIL_PORT=1025
-MAIL_USERNAME=
-MAIL_PASSWORD=
-MAIL_SMTP_AUTH=false
-MAIL_SMTP_STARTTLS=false
-EMAIL_FROM=noreply@base.local
-
-# -----------------------------------------------------------------------
-# MinIO (S3-compatible)
-#   로컬: http://localhost:9001 (minioadmin / minioadmin)
-#   운영: AWS S3 등 외부 엔드포인트로 교체  *
-# -----------------------------------------------------------------------
-MINIO_ENDPOINT=http://localhost:9000
-MINIO_ACCESS_KEY=minioadmin
-MINIO_SECRET_KEY=minioadmin
-MINIO_BUCKET=files
+# 3. 실행
+cd backend && ./gradlew :api:bootRun
+cd frontend && npm install && npm run dev
 ```
+
+Frontend 추가 설정이 필요하면 `frontend/.env.example`을 참고해 `.env.local`을 만드세요.
+
+## 환경변수
+
+| 파일 | 커밋 | 용도 |
+|------|------|------|
+| `backend/.env.example` | O | 백엔드 로컬 설정 템플릿 |
+| `backend/.env` | X | 로컬 시크릿 (gitignore) |
+| `frontend/.env.example` | O | Vite 공개 변수 문서 |
+| `frontend/.env.local` | X | 로컬 override (gitignore) |
+
+운영(K8s)은 `deployment/k8s/configmap.yaml` + GitHub Secrets를 사용합니다. 자세한 내용은 [deployment/DEPLOYMENT.md](deployment/DEPLOYMENT.md)를 참고하세요.
