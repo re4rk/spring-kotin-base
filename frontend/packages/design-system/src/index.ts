@@ -21,20 +21,14 @@ export type {
   CheckmarkProps,
 } from './components/checkbox'
 
-export { Switch, Switchmark, SwitchMark } from './components/switch'
-export type { SwitchProps, SwitchmarkProps, SwitchMarkProps } from './components/switch'
+export { Switch, Switchmark } from './components/switch'
+export type { SwitchProps, SwitchmarkProps } from './components/switch'
 
-export {
-  RadioGroup,
-  RadioGroupItem,
-  Radiomark,
-  RadioMark,
-} from './components/radio-group'
+export { RadioGroup, RadioGroupItem, Radiomark } from './components/radio-group'
 export type {
   RadioGroupProps,
   RadioGroupItemProps,
   RadiomarkProps,
-  RadioMarkProps,
 } from './components/radio-group'
 
 export {
@@ -122,8 +116,8 @@ export {
   SnackbarProvider,
   Snackbar,
   SnackbarAvoidOverlap,
+  useSnackbarAdapter,
 } from './components/snackbar'
-export { useSnackbarAdapter } from './components/use-snackbar-adapter'
 export type {
   SnackbarProviderProps,
   SnackbarProps,
@@ -148,8 +142,8 @@ export type {
   TabsContentProps,
 } from './components/tabs'
 
-export { Chip } from './components/chip-compound'
 export {
+  Chip,
   ToggleChip,
   ButtonChip,
   RadioChipRoot,

@@ -6,6 +6,7 @@
 
 import {
   Snackbar as SeedSnackbar,
+  useSnackbarAdapter as useSeedSnackbarAdapter,
   type CreateSnackbarOptions as SeedCreateSnackbarOptions,
 } from "@seed-design/react";
 import * as React from "react";
@@ -78,6 +79,8 @@ Snackbar.displayName = "Snackbar";
 
 // TODO: re-export is ugly; should we namespace CreateSnackbarOptions into Snackbar?
 export interface CreateSnackbarOptions extends SeedCreateSnackbarOptions {}
+
+export const useSnackbarAdapter = useSeedSnackbarAdapter;
 
 export const SnackbarAvoidOverlap = SeedSnackbar.AvoidOverlap;
 
