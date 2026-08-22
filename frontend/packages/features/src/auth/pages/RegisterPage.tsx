@@ -2,9 +2,12 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Box, Flex, HStack, Text, VStack } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
-import { Callout } from 'seed-design/ui/callout'
-import { TextField, TextFieldInput } from 'seed-design/ui/text-field'
+import {
+  ActionButton,
+  Callout,
+  TextField,
+  TextFieldInput,
+} from '@base/design-system'
 import { useRegisterMutation } from '../mutations'
 
 export function RegisterPage() {

@@ -10,12 +10,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "skipLibCheck": true,
-    "strict": true,
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
-    "paths": {
-      "seed-design/*": ["../../seed-design/*"]
-    }
+    "strict": true
   },
-  "include": ["src", "../../seed-design"]
+  "include": ["src"]
 }

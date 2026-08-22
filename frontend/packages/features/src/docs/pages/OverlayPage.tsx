@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { Text, VStack } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
+import { ActionButton } from '@base/design-system'
 import {
   DialogAction,
   DialogBody,
   DialogContent,
   DialogFooter,
   DialogRoot,
-} from 'seed-design/ui/dialog'
-import { Snackbar, useSnackbarAdapter, type SnackbarProps } from 'seed-design/ui/snackbar'
+} from '@base/design-system'
+import {
+  Snackbar,
+  useSnackbarAdapter,
+} from '@base/design-system'
+import type { SnackbarProps } from '@base/design-system'
 import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
 
 function DialogSection() {

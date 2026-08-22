@@ -4,8 +4,10 @@ import { useQuery } from '@tanstack/react-query'
 import { adminApi } from '@base/api'
 import type { UserResponse } from '@base/api'
 import { Badge, Box, Flex, HStack, Text, VStack } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
-import { ProgressCircle } from 'seed-design/ui/progress-circle'
+import {
+  ActionButton,
+  ProgressCircle,
+} from '@base/design-system'
 
 function UserRoles({ roles }: { roles: UserResponse['roles'] }) {
   return (

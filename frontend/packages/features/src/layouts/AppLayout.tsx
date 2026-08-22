@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router-dom'
 import { Box, Flex, HStack, Text } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
+import { ActionButton } from '@base/design-system'
 import { useAuthStore } from '../auth/store'
 
 export function AppLayout() {

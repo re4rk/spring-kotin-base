@@ -1,7 +1,9 @@
 import { Badge, HStack, Skeleton, Text, VStack } from '@seed-design/react'
-import { Avatar } from 'seed-design/ui/avatar'
-import { Callout } from 'seed-design/ui/callout'
-import { ProgressCircle } from 'seed-design/ui/progress-circle'
+import {
+  Avatar,
+  Callout,
+  ProgressCircle,
+} from '@base/design-system'
 import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
 
 const BADGE_TONES = ['neutral', 'brand', 'informative', 'positive', 'warning', 'critical'] as const

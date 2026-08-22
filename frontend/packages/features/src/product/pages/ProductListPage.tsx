@@ -2,9 +2,11 @@ import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { ProductResponse, ProductStatus } from '@base/api'
 import { Badge, Box, Flex, Text, VStack } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
-import { Callout } from 'seed-design/ui/callout'
-import { ProgressCircle } from 'seed-design/ui/progress-circle'
+import {
+  ActionButton,
+  Callout,
+  ProgressCircle,
+} from '@base/design-system'
 import { useProductsInfiniteQuery } from '../queries'
 
 const STATUS_LABEL: Record<ProductStatus, string> = {

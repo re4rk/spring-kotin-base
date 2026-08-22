@@ -2,6 +2,6 @@
   "rsc": false,
   "tsx": true,
   "framework": "react",
-  "path": "./seed-design",
+  "path": "./packages/design-system/src",
   "telemetry": false
 }

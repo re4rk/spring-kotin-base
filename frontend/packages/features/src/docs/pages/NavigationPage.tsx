@@ -1,6 +1,12 @@
 import { Text, VStack } from '@seed-design/react'
-import { ButtonChip, ChipLabel } from 'seed-design/ui/chip'
-import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'seed-design/ui/tabs'
+import {
+  ButtonChip,
+  ChipLabel,
+  TabsContent,
+  TabsList,
+  TabsRoot,
+  TabsTrigger,
+} from '@base/design-system'
 import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
 
 const CHIP_FILTERS = ['전체', '진행 중', '보류', '완료']

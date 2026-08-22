@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { authApi } from '@base/api'
 import { Flex } from '@seed-design/react'
-import { ProgressCircle } from 'seed-design/ui/progress-circle'
+import { ProgressCircle } from '@base/design-system'
 import { useAuthStore } from './store'
 
 export function AuthBootstrap({ children }: { children: ReactNode }) {

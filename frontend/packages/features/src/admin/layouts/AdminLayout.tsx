@@ -2,7 +2,7 @@ import styled from '@emotion/styled'
 import type { ReactNode } from 'react'
 import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import { Box, Flex, Text } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
+import { ActionButton } from '@base/design-system'
 import { useAuthStore } from '../../auth/store'
 
 /** 가로 스크롤은 유지하되 스크롤바만 감춘다. SEED style prop으로 표현할 수 없는 부분. */

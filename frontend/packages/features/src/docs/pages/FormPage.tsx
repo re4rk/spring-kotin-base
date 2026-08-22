@@ -1,8 +1,13 @@
 import { VStack } from '@seed-design/react'
-import { Checkbox } from 'seed-design/ui/checkbox'
-import { RadioGroup, RadioGroupItem } from 'seed-design/ui/radio-group'
-import { Switch } from 'seed-design/ui/switch'
-import { TextField, TextFieldInput, TextFieldTextarea } from 'seed-design/ui/text-field'
+import {
+  Checkbox,
+  RadioGroup,
+  RadioGroupItem,
+  Switch,
+  TextField,
+  TextFieldInput,
+  TextFieldTextarea,
+} from '@base/design-system'
 import {
   ConstrainedWidth,
   DemoGrid,

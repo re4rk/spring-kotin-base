@@ -2,9 +2,13 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Box, Grid, HStack, Text, VStack } from '@seed-design/react'
-import { ActionButton } from 'seed-design/ui/action-button'
-import { Callout } from 'seed-design/ui/callout'
-import { TextField, TextFieldInput, TextFieldTextarea } from 'seed-design/ui/text-field'
+import {
+  ActionButton,
+  Callout,
+  TextField,
+  TextFieldInput,
+  TextFieldTextarea,
+} from '@base/design-system'
 import { useCreateProductMutation } from '../mutations'
 
 function emptyToUndefined(value: string): string | undefined {
