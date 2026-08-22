@@ -11,7 +11,12 @@
     "jsx": "react-jsx",
     "jsxImportSource": "@emotion/react",
     "skipLibCheck": true,
-    "strict": true
+    "strict": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "seed-design/*": ["../../seed-design/*"]
+    }
   },
   "include": ["src"]
 }

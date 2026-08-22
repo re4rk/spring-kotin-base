@@ -1,4 +1,5 @@
 import { Stack, Card, Button, Text, colors } from '@base/ui'
+import { ActionButton } from 'seed-design/ui/action-button'
 import { SectionHeader } from '../components/SectionHeader.tsx'
 
 export function ButtonPage() {
@@ -8,6 +9,17 @@ export function ButtonPage() {
         <Text variant="h2">Button</Text>
         <Text variant="body1" color={colors.gray[500]}>사용자 액션을 트리거하는 버튼 컴포넌트입니다.</Text>
       </Stack>
+
+      <Card as="section">
+        <SectionHeader>SEED ActionButton</SectionHeader>
+        <Stack direction="row" gap={3} wrap align="center">
+          <ActionButton variant="brandSolid">Brand Solid</ActionButton>
+          <ActionButton variant="neutralSolid">Neutral Solid</ActionButton>
+          <ActionButton variant="neutralWeak">Neutral Weak</ActionButton>
+          <ActionButton variant="criticalSolid">Critical Solid</ActionButton>
+          <ActionButton loading>Loading</ActionButton>
+        </Stack>
+      </Card>
 
       <Card as="section">
         <SectionHeader>Variants</SectionHeader>
