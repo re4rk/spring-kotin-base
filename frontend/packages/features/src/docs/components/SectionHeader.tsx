@@ -1,10 +1,12 @@
-import { Divider, Text } from '@base/ui'
+import { Divider, Text, VStack } from '@seed-design/react'
 
 export function SectionHeader({ children }: { children: string }) {
   return (
-    <>
-      <Text variant="h4">{children}</Text>
+    <VStack gap="x2">
+      <Text as="h3" textStyle="t6Bold" color="fg.neutral">
+        {children}
+      </Text>
       <Divider />
-    </>
+    </VStack>
   )
 }

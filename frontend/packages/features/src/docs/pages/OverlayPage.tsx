@@ -1,115 +1,144 @@
 import { useState } from 'react'
-import { Stack, Card, Button, Text, Modal, Alert, useToast, colors } from '@base/ui'
-import { SectionHeader } from '../components/SectionHeader.tsx'
+import { Text, VStack } from '@seed-design/react'
+import { ActionButton } from 'seed-design/ui/action-button'
+import {
+  DialogAction,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogRoot,
+} from 'seed-design/ui/dialog'
+import { Snackbar, useSnackbarAdapter, type SnackbarProps } from 'seed-design/ui/snackbar'
+import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
 
-function ToastSection() {
-  const toast = useToast()
+function DialogSection() {
+  const [noticeOpen, setNoticeOpen] = useState(false)
+  const [largeOpen, setLargeOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
+
   return (
-    <Card as="section">
-      <SectionHeader>Toast</SectionHeader>
-      <Stack gap={3}>
-        <Text variant="body2" color={colors.gray[500]}>
-          우측 하단에 알림이 표시됩니다. 3초 후 자동으로 사라집니다.
+    <DemoSection title="Dialog">
+      <VStack gap="x5">
+        <DemoGroup label="Sizes">
+          <DemoRow>
+            <ActionButton variant="neutralWeak" size="small" onClick={() => setNoticeOpen(true)}>
+              Medium
+            </ActionButton>
+            <ActionButton variant="neutralWeak" size="small" onClick={() => setLargeOpen(true)}>
+              Large
+            </ActionButton>
+          </DemoRow>
+        </DemoGroup>
+        <DemoGroup label="With footer actions">
+          <DemoRow>
+            <ActionButton variant="neutralWeak" onClick={() => setConfirmOpen(true)}>
+              확인 다이얼로그
+            </ActionButton>
+          </DemoRow>
+        </DemoGroup>
+      </VStack>
+
+      <DialogRoot open={noticeOpen} onOpenChange={setNoticeOpen}>
+        <DialogContent title="공지사항" description="새로운 기능이 추가되었습니다.">
+          <DialogBody>
+            <Text textStyle="t4Regular" color="fg.neutral">
+              기본(medium) 크기 다이얼로그입니다. 짧은 안내를 전달할 때 사용합니다.
+            </Text>
+          </DialogBody>
+          <DialogFooter>
+            <DialogAction variant="neutralWeak">닫기</DialogAction>
+          </DialogFooter>
+        </DialogContent>
+      </DialogRoot>
+
+      <DialogRoot open={largeOpen} onOpenChange={setLargeOpen} size="large">
+        <DialogContent title="상세 내용">
+          <DialogBody>
+            <VStack gap="x3">
+              <Text textStyle="t4Regular" color="fg.neutral">
+                large 크기 다이얼로그입니다. 더 많은 내용을 표시할 때 사용합니다.
+              </Text>
+              <Text textStyle="t3Regular" color="fg.neutralMuted">
+                본문이 길어지면 Body 영역이 스크롤됩니다.
+              </Text>
+            </VStack>
+          </DialogBody>
+          <DialogFooter>
+            <DialogAction variant="neutralWeak">닫기</DialogAction>
+          </DialogFooter>
+        </DialogContent>
+      </DialogRoot>
+
+      <DialogRoot open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <DialogContent
+          title="주문 확인"
+          description="결제 후 취소는 24시간 이내에만 가능합니다."
+          showCloseButton={false}
+        >
+          <DialogBody>
+            <Text textStyle="t4Regular" color="fg.neutral">
+              선택한 상품을 주문하시겠습니까?
+            </Text>
+          </DialogBody>
+          <DialogFooter>
+            <DialogAction variant="neutralWeak">취소</DialogAction>
+            <DialogAction variant="brandSolid">확인</DialogAction>
+          </DialogFooter>
+        </DialogContent>
+      </DialogRoot>
+    </DemoSection>
+  )
+}
+
+function SnackbarSection() {
+  const snackbar = useSnackbarAdapter()
+
+  const show = (props: SnackbarProps) => {
+    snackbar.create({ render: () => <Snackbar {...props} /> })
+  }
+
+  return (
+    <DemoSection title="Snackbar">
+      <VStack gap="x3">
+        <Text textStyle="t3Regular" color="fg.neutralMuted">
+          화면 하단에 알림이 표시되고 잠시 후 자동으로 사라집니다.
         </Text>
-        <Stack direction="row" gap={3} wrap>
-          <Button variant="secondary" onClick={() => toast('기본 알림 메시지입니다')}>Default</Button>
-          <Button variant="secondary" onClick={() => toast.success('저장되었습니다!')}>Success</Button>
-          <Button variant="secondary" onClick={() => toast.warning('저장하지 않은 내용이 있습니다')}>Warning</Button>
-          <Button variant="secondary" onClick={() => toast.danger('오류가 발생했습니다')}>Danger</Button>
-        </Stack>
-      </Stack>
-    </Card>
+        <DemoRow>
+          <ActionButton
+            variant="neutralWeak"
+            onClick={() => show({ message: '기본 알림 메시지입니다' })}
+          >
+            Default
+          </ActionButton>
+          <ActionButton
+            variant="neutralWeak"
+            onClick={() => show({ variant: 'positive', message: '저장되었습니다' })}
+          >
+            Positive
+          </ActionButton>
+          <ActionButton
+            variant="neutralWeak"
+            onClick={() => show({ variant: 'critical', message: '오류가 발생했습니다' })}
+          >
+            Critical
+          </ActionButton>
+          <ActionButton
+            variant="neutralWeak"
+            onClick={() => show({ message: '항목을 삭제했습니다', actionLabel: '되돌리기' })}
+          >
+            With action
+          </ActionButton>
+        </DemoRow>
+      </VStack>
+    </DemoSection>
   )
 }
 
 export function OverlayPage() {
-  const [basicOpen, setBasicOpen] = useState(false)
-  const [confirmOpen, setConfirmOpen] = useState(false)
-  const [smOpen, setSmOpen] = useState(false)
-  const [lgOpen, setLgOpen] = useState(false)
-
   return (
-    <Stack gap={6}>
-      <Stack gap={1}>
-        <Text variant="h2">Modal & Toast</Text>
-        <Text variant="body1" color={colors.gray[500]}>오버레이로 표시되는 UI 컴포넌트입니다.</Text>
-      </Stack>
-
-      <Card as="section">
-        <SectionHeader>Modal</SectionHeader>
-        <Stack gap={4}>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>Sizes</Text>
-            <Stack direction="row" gap={3} wrap>
-              <Button variant="secondary" size="sm" onClick={() => setSmOpen(true)}>Small (sm)</Button>
-              <Button variant="secondary" size="sm" onClick={() => setBasicOpen(true)}>Medium (md)</Button>
-              <Button variant="secondary" size="sm" onClick={() => setLgOpen(true)}>Large (lg)</Button>
-            </Stack>
-          </Stack>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>With footer</Text>
-            <Stack direction="row" gap={3}>
-              <Button variant="secondary" onClick={() => setConfirmOpen(true)}>확인 모달</Button>
-            </Stack>
-          </Stack>
-        </Stack>
-      </Card>
-
-      <ToastSection />
-
-      {/* Modals */}
-      <Modal open={smOpen} onClose={() => setSmOpen(false)}>
-        <Modal.Backdrop />
-        <Modal.Dialog size="sm">
-          <Modal.Header><Modal.Title>알림</Modal.Title></Modal.Header>
-          <Modal.Body>
-            <Text variant="body1">작은 사이즈 모달입니다.</Text>
-          </Modal.Body>
-        </Modal.Dialog>
-      </Modal>
-
-      <Modal open={basicOpen} onClose={() => setBasicOpen(false)}>
-        <Modal.Backdrop />
-        <Modal.Dialog>
-          <Modal.Header><Modal.Title>공지사항</Modal.Title></Modal.Header>
-          <Modal.Body>
-            <Stack gap={3}>
-              <Text variant="body1">기본 사이즈 모달입니다.</Text>
-              <Alert variant="info">새로운 기능이 추가되었습니다.</Alert>
-            </Stack>
-          </Modal.Body>
-        </Modal.Dialog>
-      </Modal>
-
-      <Modal open={lgOpen} onClose={() => setLgOpen(false)}>
-        <Modal.Backdrop />
-        <Modal.Dialog size="lg">
-          <Modal.Header><Modal.Title>상세 내용</Modal.Title></Modal.Header>
-          <Modal.Body>
-            <Stack gap={3}>
-              <Text variant="body1">큰 사이즈 모달입니다.</Text>
-              <Text variant="body2" color={colors.gray[500]}>더 많은 내용을 표시할 때 사용합니다.</Text>
-            </Stack>
-          </Modal.Body>
-        </Modal.Dialog>
-      </Modal>
-
-      <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)}>
-        <Modal.Backdrop />
-        <Modal.Dialog size="sm">
-          <Modal.Header><Modal.Title>주문 확인</Modal.Title></Modal.Header>
-          <Modal.Body>
-            <Stack gap={3}>
-              <Text variant="body1">선택한 상품을 주문하시겠습니까?</Text>
-              <Alert variant="warning">결제 후 취소는 24시간 이내에만 가능합니다.</Alert>
-            </Stack>
-          </Modal.Body>
-          <Modal.Footer>
-            <Button variant="ghost" onClick={() => setConfirmOpen(false)}>취소</Button>
-            <Button onClick={() => setConfirmOpen(false)}>확인</Button>
-          </Modal.Footer>
-        </Modal.Dialog>
-      </Modal>
-    </Stack>
+    <DemoPage title="Dialog & Snackbar" description="오버레이로 표시되는 SEED 컴포넌트입니다.">
+      <DialogSection />
+      <SnackbarSection />
+    </DemoPage>
   )
 }

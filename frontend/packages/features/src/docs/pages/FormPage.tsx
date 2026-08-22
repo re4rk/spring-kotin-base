@@ -1,112 +1,139 @@
-import { Stack, Card, Text, Input, Textarea, Select, Checkbox, Switch, Radio, RadioGroup, colors } from '@base/ui'
-import { SectionHeader } from '../components/SectionHeader.tsx'
-import { DemoColumn, DemoGrid, DemoRow, SelectWidth, ConstrainedWidth } from '../components/DemoLayout.tsx'
+import { VStack } from '@seed-design/react'
+import { Checkbox } from 'seed-design/ui/checkbox'
+import { RadioGroup, RadioGroupItem } from 'seed-design/ui/radio-group'
+import { Switch } from 'seed-design/ui/switch'
+import { TextField, TextFieldInput, TextFieldTextarea } from 'seed-design/ui/text-field'
+import {
+  ConstrainedWidth,
+  DemoGrid,
+  DemoGroup,
+  DemoPage,
+  DemoSection,
+} from '../components/DemoLayout.tsx'
 
 export function FormPage() {
   return (
-    <Stack gap={6}>
-      <Stack gap={1}>
-        <Text variant="h2">Form Controls</Text>
-        <Text variant="body1" color={colors.gray[500]}>사용자 입력을 받는 폼 컴포넌트입니다.</Text>
-      </Stack>
+    <DemoPage title="Form Controls" description="사용자 입력을 받는 SEED 폼 컴포넌트입니다.">
+      <DemoSection title="TextField">
+        <VStack gap="x5">
+          <DemoGroup label="Sizes">
+            <ConstrainedWidth>
+              <VStack gap="x4">
+                <TextField label="Medium" size="medium">
+                  <TextFieldInput placeholder="기본 크기입니다" />
+                </TextField>
+                <TextField label="Large" size="large">
+                  <TextFieldInput placeholder="큰 크기입니다" />
+                </TextField>
+              </VStack>
+            </ConstrainedWidth>
+          </DemoGroup>
 
-      {/* Input */}
-      <Card as="section">
-        <SectionHeader>Input</SectionHeader>
-        <Stack gap={5}>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>Sizes</Text>
-            <DemoRow gap={4} align="flex-end">
-              <Input inputSize="sm" placeholder="Small" />
-              <Input inputSize="md" placeholder="Medium (default)" />
-              <Input inputSize="lg" placeholder="Large" />
-            </DemoRow>
-          </Stack>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>States</Text>
+          <DemoGroup label="Variants">
+            <ConstrainedWidth>
+              <VStack gap="x4">
+                <TextField label="Outline" variant="outline">
+                  <TextFieldInput placeholder="테두리가 있는 입력" />
+                </TextField>
+                <TextField label="Underline" variant="underline">
+                  <TextFieldInput placeholder="밑줄만 있는 입력" />
+                </TextField>
+              </VStack>
+            </ConstrainedWidth>
+          </DemoGroup>
+
+          <DemoGroup label="States">
             <DemoGrid>
-              <DemoColumn gap={3}>
-                <Input label="기본" placeholder="텍스트를 입력하세요" />
-                <Input label="에러" error="올바른 형식이 아닙니다" defaultValue="wrong@" />
-              </DemoColumn>
-              <DemoColumn gap={3}>
-                <Input label="도움말" helperText="8자 이상 입력해주세요" type="password" placeholder="비밀번호" />
-                <Input label="비활성화" disabled placeholder="수정할 수 없습니다" />
-              </DemoColumn>
+              <TextField label="설명" description="회사 이메일을 사용해주세요">
+                <TextFieldInput type="email" placeholder="name@example.com" />
+              </TextField>
+              <TextField label="에러" invalid errorMessage="올바른 형식이 아닙니다">
+                <TextFieldInput type="email" placeholder="name@example.com" />
+              </TextField>
+              <TextField label="필수" required showRequiredIndicator>
+                <TextFieldInput placeholder="반드시 입력해주세요" />
+              </TextField>
+              <TextField label="비활성화" disabled>
+                <TextFieldInput placeholder="수정할 수 없습니다" />
+              </TextField>
+              <TextField label="읽기 전용" readOnly>
+                <TextFieldInput placeholder="읽기만 가능합니다" />
+              </TextField>
+              <TextField label="글자 수 제한" maxGraphemeCount={20}>
+                <TextFieldInput placeholder="20자 이내로 입력해주세요" />
+              </TextField>
             </DemoGrid>
-          </Stack>
-        </Stack>
-      </Card>
+          </DemoGroup>
 
-      {/* Textarea */}
-      <Card as="section">
-        <SectionHeader>Textarea</SectionHeader>
-        <ConstrainedWidth>
-          <Stack gap={4}>
-            <Textarea label="내용" placeholder="내용을 입력하세요" rows={3} />
-            <Textarea label="에러" error="필수 항목입니다" rows={3} />
-            <Textarea label="resize 없음" resize="none" placeholder="크기 조절 불가" rows={3} />
-            <Textarea label="비활성화" disabled placeholder="수정할 수 없습니다" rows={3} />
-          </Stack>
-        </ConstrainedWidth>
-      </Card>
+          <DemoGroup label="Prefix / Suffix">
+            <ConstrainedWidth>
+              <VStack gap="x4">
+                <TextField label="금액" suffix="원">
+                  <TextFieldInput inputMode="numeric" placeholder="0" />
+                </TextField>
+                <TextField label="사이트" prefix="https://">
+                  <TextFieldInput placeholder="example.com" />
+                </TextField>
+              </VStack>
+            </ConstrainedWidth>
+          </DemoGroup>
 
-      {/* Select */}
-      <Card as="section">
-        <SectionHeader>Select</SectionHeader>
-        <SelectWidth>
-          <Stack gap={4}>
-            <Select label="역할" defaultValue="">
-              <option value="" disabled>선택하세요</option>
-              <option value="admin">관리자</option>
-              <option value="manager">매니저</option>
-              <option value="viewer">뷰어</option>
-            </Select>
-            <Select label="에러" error="항목을 선택해주세요" defaultValue="">
-              <option value="" disabled>선택하세요</option>
-            </Select>
-            <Select label="비활성화" disabled defaultValue="admin">
-              <option value="admin">관리자</option>
-            </Select>
-          </Stack>
-        </SelectWidth>
-      </Card>
+          <DemoGroup label="Textarea">
+            <ConstrainedWidth>
+              <VStack gap="x4">
+                <TextField label="내용" description="입력에 따라 높이가 자동으로 늘어납니다">
+                  <TextFieldTextarea placeholder="내용을 입력하세요" />
+                </TextField>
+                <TextField label="에러" invalid errorMessage="필수 항목입니다">
+                  <TextFieldTextarea placeholder="내용을 입력하세요" />
+                </TextField>
+              </VStack>
+            </ConstrainedWidth>
+          </DemoGroup>
+        </VStack>
+      </DemoSection>
 
-      {/* Checkbox & Switch & Radio */}
-      <Card as="section">
-        <SectionHeader>Checkbox / Switch / Radio</SectionHeader>
+      <DemoSection title="Checkbox / Switch / RadioGroup">
         <DemoGrid>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>Checkbox</Text>
-            <Stack gap={3}>
+          <DemoGroup label="Checkbox">
+            <VStack gap="x3">
               <Checkbox label="이메일 알림 수신" defaultChecked />
               <Checkbox label="SMS 알림 수신" />
+              <Checkbox label="일부만 선택됨" indeterminate />
+              <Checkbox label="Ghost 스타일" variant="ghost" defaultChecked />
               <Checkbox label="비활성화" disabled />
               <Checkbox label="비활성화 + 체크" disabled defaultChecked />
-              <Checkbox label="약관에 동의합니다" error="필수 항목입니다" />
-            </Stack>
-          </Stack>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>Switch</Text>
-            <Stack gap={3}>
+              <Checkbox label="약관에 동의합니다" invalid />
+            </VStack>
+          </DemoGroup>
+
+          <DemoGroup label="Switch">
+            <VStack gap="x3">
               <Switch label="이메일 알림" defaultChecked />
               <Switch label="SMS 알림" />
+              <Switch label="작게 (16)" size="16" defaultChecked />
+              <Switch label="크게 (32)" size="32" defaultChecked />
               <Switch label="비활성화" disabled />
               <Switch label="비활성화 + 켜짐" disabled defaultChecked />
-              <Switch label="Small" size="sm" defaultChecked />
-            </Stack>
-          </Stack>
-          <Stack gap={2}>
-            <Text variant="label" color={colors.gray[500]}>Radio</Text>
-            <RadioGroup label="배송 방법">
-              <Radio name="shipping" value="standard" label="일반 배송 (3-5일)" defaultChecked />
-              <Radio name="shipping" value="express" label="빠른 배송 (1-2일)" />
-              <Radio name="shipping" value="same" label="당일 배송" />
-              <Radio name="shipping" value="pickup" label="직접 수령" disabled />
-            </RadioGroup>
-          </Stack>
+            </VStack>
+          </DemoGroup>
+
+          <DemoGroup label="RadioGroup">
+            <VStack gap="x5">
+              <RadioGroup label="배송 방법" defaultValue="standard">
+                <RadioGroupItem value="standard" label="일반 배송 (3-5일)" />
+                <RadioGroupItem value="express" label="빠른 배송 (1-2일)" />
+                <RadioGroupItem value="same" label="당일 배송" />
+                <RadioGroupItem value="pickup" label="직접 수령" disabled />
+              </RadioGroup>
+              <RadioGroup label="결제 수단" invalid errorMessage="결제 수단을 선택해주세요">
+                <RadioGroupItem value="card" label="카드" />
+                <RadioGroupItem value="transfer" label="계좌 이체" />
+              </RadioGroup>
+            </VStack>
+          </DemoGroup>
         </DemoGrid>
-      </Card>
-    </Stack>
+      </DemoSection>
+    </DemoPage>
   )
 }

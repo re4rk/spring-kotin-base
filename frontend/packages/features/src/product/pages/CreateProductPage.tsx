@@ -1,41 +1,11 @@
 import { useState } from 'react'
-import type { FormEvent, ChangeEvent } from 'react'
-import styled from '@emotion/styled'
+import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {
-  Stack,
-  Text,
-  Input,
-  Textarea,
-  Button,
-  Card,
-  Alert,
-  colors,
-  spacing,
-} from '@base/ui'
+import { Box, Grid, HStack, Text, VStack } from '@seed-design/react'
+import { ActionButton } from 'seed-design/ui/action-button'
+import { Callout } from 'seed-design/ui/callout'
+import { TextField, TextFieldInput, TextFieldTextarea } from 'seed-design/ui/text-field'
 import { useCreateProductMutation } from '../mutations'
-
-const Form = styled.form({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: spacing[4],
-})
-
-const FormRow = styled.div({
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  gap: spacing[4],
-  '@media (max-width: 640px)': {
-    gridTemplateColumns: '1fr',
-  },
-})
-
-const Actions = styled.div({
-  display: 'flex',
-  gap: spacing[3],
-  justifyContent: 'flex-end',
-  flexWrap: 'wrap',
-})
 
 function emptyToUndefined(value: string): string | undefined {
   const trimmed = value.trim()
@@ -53,7 +23,7 @@ export function CreateProductPage() {
   const [thumbnailUrl, setThumbnailUrl] = useState('')
   const [validationError, setValidationError] = useState<string | null>(null)
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     setValidationError(null)
 
@@ -81,82 +51,98 @@ export function CreateProductPage() {
   const displayError = validationError ?? error?.message ?? null
 
   return (
-    <Stack gap={6}>
-      <Stack gap={1}>
-        <Text variant="h2">상품 등록</Text>
-        <Text variant="body2" color={colors.gray[500]}>
+    <VStack gap="x6">
+      <VStack gap="x1">
+        <Text as="h2" textStyle="t9Bold">
+          상품 등록
+        </Text>
+        <Text as="p" textStyle="t4Regular" color="fg.neutralMuted">
           새 상품을 등록합니다. 등록 후 DRAFT 상태로 저장됩니다.
         </Text>
-      </Stack>
+      </VStack>
 
       {isSuccess && data && (
-        <Alert variant="success">
-          「{data.name}」 상품이 등록되었습니다. (ID: {data.id}, 상태: {data.status})
-        </Alert>
+        <Callout
+          tone="positive"
+          description={`「${data.name}」 상품이 등록되었습니다. (ID: ${data.id}, 상태: ${data.status})`}
+        />
       )}
 
-      {displayError && <Alert variant="danger">{displayError}</Alert>}
+      {displayError && <Callout tone="critical" description={displayError} />}
 
-      <Card padding={6}>
-        <Form onSubmit={handleSubmit}>
-          <Input
+      <Box
+        bg="bg.layerDefault"
+        borderWidth={1}
+        borderColor="stroke.neutralMuted"
+        borderRadius="r3"
+        p="x6"
+      >
+        <Box as="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap="x4">
+          <TextField
             label="상품명"
             value={name}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-            placeholder="예: 베이스 티셔츠"
+            onValueChange={({ value }) => setName(value)}
             required
+            showRequiredIndicator
             disabled={isPending}
-          />
+          >
+            <TextFieldInput placeholder="예: 베이스 티셔츠" required />
+          </TextField>
 
-          <FormRow>
-            <Input
+          <Grid columns={{ base: 1, md: 2 }} gap="x4">
+            <TextField
               label="가격 (원)"
-              type="number"
-              min={1}
-              step={1}
               value={price}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => setPrice(e.target.value)}
-              placeholder="9900"
+              onValueChange={({ value }) => setPrice(value)}
               required
+              showRequiredIndicator
               disabled={isPending}
-            />
-            <Input
+            >
+              <TextFieldInput type="number" min={1} step={1} placeholder="9900" required />
+            </TextField>
+            <TextField
               label="카테고리"
               value={category}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => setCategory(e.target.value)}
-              placeholder="예: 의류"
+              onValueChange={({ value }) => setCategory(value)}
               disabled={isPending}
-            />
-          </FormRow>
+            >
+              <TextFieldInput placeholder="예: 의류" />
+            </TextField>
+          </Grid>
 
-          <Textarea
+          <TextField
             label="설명"
             value={description}
-            onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value)}
-            placeholder="상품 설명을 입력하세요"
-            rows={4}
+            onValueChange={({ value }) => setDescription(value)}
             disabled={isPending}
-          />
+          >
+            <TextFieldTextarea placeholder="상품 설명을 입력하세요" />
+          </TextField>
 
-          <Input
+          <TextField
             label="썸네일 URL"
-            type="url"
             value={thumbnailUrl}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setThumbnailUrl(e.target.value)}
-            placeholder="https://example.com/image.jpg"
+            onValueChange={({ value }) => setThumbnailUrl(value)}
             disabled={isPending}
-          />
+          >
+            <TextFieldInput type="url" placeholder="https://example.com/image.jpg" />
+          </TextField>
 
-          <Actions>
-            <Button type="button" variant="ghost" onClick={() => navigate('/dashboard')} disabled={isPending}>
+          <HStack gap="x3" justify="flex-end" flexWrap="wrap">
+            <ActionButton
+              type="button"
+              variant="ghost"
+              onClick={() => navigate('/dashboard')}
+              disabled={isPending}
+            >
               취소
-            </Button>
-            <Button type="submit" loading={isPending}>
+            </ActionButton>
+            <ActionButton type="submit" variant="brandSolid" loading={isPending}>
               등록
-            </Button>
-          </Actions>
-        </Form>
-      </Card>
-    </Stack>
+            </ActionButton>
+          </HStack>
+        </Box>
+      </Box>
+    </VStack>
   )
 }

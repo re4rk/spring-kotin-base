@@ -1,57 +1,14 @@
 import styled from '@emotion/styled'
+import type { ReactNode } from 'react'
 import { useNavigate, useLocation, Outlet } from 'react-router-dom'
-import { Stack, Button, colors, spacing, typography } from '@base/ui'
+import { Box, Flex, Text } from '@seed-design/react'
+import { ActionButton } from 'seed-design/ui/action-button'
 import { useAuthStore } from '../../auth/store'
 
-const PageWrapper = styled.div({
-  minHeight: '100svh',
-  background: colors.gray[100],
-})
-
-const Header = styled.header({
-  background: '#fff',
-  borderBottom: `1px solid ${colors.gray[200]}`,
-  padding: `0 ${spacing[4]}`,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: spacing[3],
-  [`@media (min-width: 768px)`]: {
-    padding: `0 ${spacing[6]}`,
-    gap: spacing[6],
-  },
-})
-
-const HeaderLeft = styled.div({
-  display: 'flex',
-  alignItems: 'center',
-  gap: spacing[3],
-  minWidth: 0,
-  flex: 1,
-  [`@media (min-width: 768px)`]: {
-    gap: spacing[6],
-  },
-})
-
-const Logo = styled.div({
-  width: '32px',
-  height: '32px',
-  borderRadius: '8px',
-  background: colors.primary[500],
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: '#fff',
-  fontSize: typography.fontSize.sm,
-  fontWeight: typography.fontWeight.bold,
-  fontFamily: typography.fontFamily.sans,
-  flexShrink: 0,
-})
-
+/** 가로 스크롤은 유지하되 스크롤바만 감춘다. SEED style prop으로 표현할 수 없는 부분. */
 const TabBar = styled.nav({
   display: 'flex',
   alignItems: 'stretch',
-  gap: 0,
   height: '56px',
   overflowX: 'auto',
   WebkitOverflowScrolling: 'touch',
@@ -61,35 +18,30 @@ const TabBar = styled.nav({
   },
 })
 
-const Tab = styled.button<{ active?: boolean }>(({ active }) => ({
-  padding: `0 ${spacing[3]}`,
-  background: 'none',
-  border: 'none',
-  borderBottom: `2px solid ${active ? colors.primary[500] : 'transparent'}`,
-  fontSize: typography.fontSize.sm,
-  fontWeight: active ? typography.fontWeight.semibold : typography.fontWeight.medium,
-  fontFamily: typography.fontFamily.sans,
-  color: active ? colors.primary[600] : colors.gray[500],
-  cursor: 'pointer',
-  transition: 'color 120ms, border-color 120ms',
-  whiteSpace: 'nowrap',
-  flexShrink: 0,
-  '&:hover': {
-    color: active ? colors.primary[600] : colors.gray[700],
-  },
-  [`@media (min-width: 768px)`]: {
-    padding: `0 ${spacing[4]}`,
-  },
-}))
+interface TabProps {
+  active?: boolean
+  onClick: () => void
+  children: ReactNode
+}
 
-const Content = styled.main({
-  maxWidth: '960px',
-  margin: '0 auto',
-  padding: spacing[4],
-  [`@media (min-width: 768px)`]: {
-    padding: spacing[8],
-  },
-})
+function Tab({ active = false, onClick, children }: TabProps) {
+  return (
+    <Flex asChild direction="column" justifyContent="space-between" flexShrink={0}>
+      <button type="button" onClick={onClick}>
+        <Flex flexGrow={1} alignItems="center" px={{ base: 'x3', md: 'x4' }}>
+          <Text
+            textStyle={active ? 't4Bold' : 't4Medium'}
+            color={active ? 'fg.brand' : 'fg.neutralMuted'}
+            whiteSpace="nowrap"
+          >
+            {children}
+          </Text>
+        </Flex>
+        <Box height="2px" bg={active ? 'bg.brandSolid' : 'bg.transparent'} />
+      </button>
+    </Flex>
+  )
+}
 
 export function AdminLayout() {
   const navigate = useNavigate()
@@ -105,12 +57,34 @@ export function AdminLayout() {
   }
 
   return (
-    <PageWrapper>
-      <Header>
-        <HeaderLeft>
-          <Stack direction="row" gap={3} align="center">
-            <Logo>B</Logo>
-          </Stack>
+    <Box minHeight="100svh" bg="bg.layerBasement">
+      <Flex
+        as="header"
+        bg="bg.layerDefault"
+        borderBottomWidth={1}
+        borderColor="stroke.neutralMuted"
+        px={{ base: 'x4', md: 'x6' }}
+        gap={{ base: 'x3', md: 'x6' }}
+        alignItems="center"
+        justifyContent="space-between"
+      >
+        <Flex
+          flexGrow={1}
+          minWidth="0"
+          alignItems="center"
+          gap={{ base: 'x3', md: 'x6' }}
+        >
+          <Flex
+            width="x8"
+            height="x8"
+            borderRadius="r2"
+            bg="bg.brandSolid"
+            alignItems="center"
+            justifyContent="center"
+            flexShrink={0}
+          >
+            <Text textStyle="t4Bold" color="fg.brandContrast">B</Text>
+          </Flex>
           <TabBar>
             <Tab onClick={() => navigate('/dashboard')}>대시보드</Tab>
             <Tab active={isUsers} onClick={() => navigate('/admin/users')}>
@@ -120,17 +94,17 @@ export function AdminLayout() {
               디자인시스템
             </Tab>
           </TabBar>
-        </HeaderLeft>
-        <Button variant="ghost" size="sm" onClick={handleLogout}>
+        </Flex>
+        <ActionButton variant="ghost" size="small" onClick={handleLogout}>
           로그아웃
-        </Button>
-      </Header>
+        </ActionButton>
+      </Flex>
 
       {isDesignSystem ? <Outlet /> : (
-        <Content>
+        <Box as="main" maxWidth="960px" mx="auto" p={{ base: 'x4', md: 'x8' }}>
           <Outlet />
-        </Content>
+        </Box>
       )}
-    </PageWrapper>
+    </Box>
   )
 }

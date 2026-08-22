@@ -1,63 +1,57 @@
-import { Stack, Card, Button, Text, colors } from '@base/ui'
+import { VStack } from '@seed-design/react'
 import { ActionButton } from 'seed-design/ui/action-button'
-import { SectionHeader } from '../components/SectionHeader.tsx'
+import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
 
 export function ButtonPage() {
   return (
-    <Stack gap={6}>
-      <Stack gap={1}>
-        <Text variant="h2">Button</Text>
-        <Text variant="body1" color={colors.gray[500]}>사용자 액션을 트리거하는 버튼 컴포넌트입니다.</Text>
-      </Stack>
-
-      <Card as="section">
-        <SectionHeader>SEED ActionButton</SectionHeader>
-        <Stack direction="row" gap={3} wrap align="center">
+    <DemoPage title="Action Button" description="사용자 액션을 트리거하는 SEED ActionButton입니다.">
+      <DemoSection title="Variants">
+        <DemoRow>
           <ActionButton variant="brandSolid">Brand Solid</ActionButton>
           <ActionButton variant="neutralSolid">Neutral Solid</ActionButton>
           <ActionButton variant="neutralWeak">Neutral Weak</ActionButton>
           <ActionButton variant="criticalSolid">Critical Solid</ActionButton>
-          <ActionButton loading>Loading</ActionButton>
-        </Stack>
-      </Card>
+          <ActionButton variant="brandOutline">Brand Outline</ActionButton>
+          <ActionButton variant="neutralOutline">Neutral Outline</ActionButton>
+          <ActionButton variant="ghost">Ghost</ActionButton>
+        </DemoRow>
+      </DemoSection>
 
-      <Card as="section">
-        <SectionHeader>Variants</SectionHeader>
-        <Stack direction="row" gap={3} wrap align="center">
-          <Button variant="primary">Primary</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="danger">Danger</Button>
-        </Stack>
-      </Card>
+      <DemoSection title="Sizes">
+        <DemoRow>
+          <ActionButton size="xsmall">XSmall</ActionButton>
+          <ActionButton size="small">Small</ActionButton>
+          <ActionButton size="medium">Medium</ActionButton>
+          <ActionButton size="large">Large</ActionButton>
+        </DemoRow>
+      </DemoSection>
 
-      <Card as="section">
-        <SectionHeader>Sizes</SectionHeader>
-        <Stack direction="row" gap={3} align="center" wrap>
-          <Button size="sm">Small</Button>
-          <Button size="md">Medium</Button>
-          <Button size="lg">Large</Button>
-        </Stack>
-      </Card>
-
-      <Card as="section">
-        <SectionHeader>Full Width</SectionHeader>
-        <Stack gap={2}>
-          <Button fullWidth>Full Width Primary</Button>
-          <Button fullWidth variant="secondary">Full Width Secondary</Button>
-        </Stack>
-      </Card>
-
-      <Card as="section">
-        <SectionHeader>States</SectionHeader>
-        <Stack direction="row" gap={3} wrap>
-          <Button disabled>Disabled</Button>
-          <Button loading>Loading</Button>
-          <Button variant="secondary" disabled>Secondary Disabled</Button>
-          <Button variant="ghost" loading>Ghost Loading</Button>
-          <Button variant="danger" loading>Danger Loading</Button>
-        </Stack>
-      </Card>
-    </Stack>
+      <DemoSection title="States">
+        <VStack gap="x5">
+          <DemoGroup label="Loading">
+            <DemoRow>
+              <ActionButton loading>Brand Solid</ActionButton>
+              <ActionButton loading variant="neutralWeak">
+                Neutral Weak
+              </ActionButton>
+              <ActionButton loading variant="criticalSolid">
+                Critical Solid
+              </ActionButton>
+            </DemoRow>
+          </DemoGroup>
+          <DemoGroup label="Disabled">
+            <DemoRow>
+              <ActionButton disabled>Brand Solid</ActionButton>
+              <ActionButton disabled variant="neutralWeak">
+                Neutral Weak
+              </ActionButton>
+              <ActionButton disabled variant="neutralOutline">
+                Neutral Outline
+              </ActionButton>
+            </DemoRow>
+          </DemoGroup>
+        </VStack>
+      </DemoSection>
+    </DemoPage>
   )
 }

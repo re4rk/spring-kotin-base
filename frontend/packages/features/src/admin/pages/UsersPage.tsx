@@ -1,117 +1,17 @@
 import { useState } from 'react'
-import styled from '@emotion/styled'
+import type { ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { adminApi } from '@base/api'
 import type { UserResponse } from '@base/api'
-import { Stack, Text, Button, Badge, Spinner, colors, spacing, typography, radii } from '@base/ui'
-
-const MOBILE_BREAKPOINT = '768px'
-
-const TableWrapper = styled.div({
-  display: 'none',
-  [`@media (min-width: ${MOBILE_BREAKPOINT})`]: {
-    display: 'block',
-    overflowX: 'auto',
-  },
-})
-
-const Table = styled.table({
-  width: '100%',
-  borderCollapse: 'collapse',
-  background: '#fff',
-  borderRadius: radii.md,
-  overflow: 'hidden',
-  border: `1px solid ${colors.gray[200]}`,
-})
-
-const Th = styled.th({
-  padding: `${spacing[3]} ${spacing[4]}`,
-  textAlign: 'left',
-  fontSize: typography.fontSize.xs,
-  fontWeight: typography.fontWeight.semibold,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[500],
-  background: colors.gray[50],
-  borderBottom: `1px solid ${colors.gray[200]}`,
-  whiteSpace: 'nowrap',
-})
-
-const Td = styled.td({
-  padding: `${spacing[3]} ${spacing[4]}`,
-  fontSize: typography.fontSize.sm,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[700],
-  borderBottom: `1px solid ${colors.gray[100]}`,
-})
-
-const CardList = styled.div({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: spacing[3],
-  [`@media (min-width: ${MOBILE_BREAKPOINT})`]: {
-    display: 'none',
-  },
-})
-
-const UserCard = styled.article({
-  background: '#fff',
-  border: `1px solid ${colors.gray[200]}`,
-  borderRadius: radii.md,
-  padding: spacing[4],
-})
-
-const CardHeader = styled.div({
-  display: 'flex',
-  alignItems: 'flex-start',
-  justifyContent: 'space-between',
-  gap: spacing[3],
-  marginBottom: spacing[3],
-})
-
-const CardMeta = styled.div({
-  display: 'grid',
-  gap: spacing[2],
-})
-
-const CardRow = styled.div({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: spacing[2],
-})
-
-const MetaLabel = styled.span({
-  flexShrink: 0,
-  fontSize: typography.fontSize.xs,
-  fontWeight: typography.fontWeight.medium,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[500],
-})
-
-const MetaValue = styled.span({
-  fontSize: typography.fontSize.sm,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[800],
-  textAlign: 'right',
-  wordBreak: 'break-all',
-})
-
-const RoleGroup = styled.div({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: spacing[1],
-  justifyContent: 'flex-end',
-})
-
-const Pagination = styled(Stack)({
-  flexWrap: 'wrap',
-})
+import { Badge, Box, Flex, HStack, Text, VStack } from '@seed-design/react'
+import { ActionButton } from 'seed-design/ui/action-button'
+import { ProgressCircle } from 'seed-design/ui/progress-circle'
 
 function UserRoles({ roles }: { roles: UserResponse['roles'] }) {
   return (
     <>
       {roles.map((role) => (
-        <Badge key={role} variant={role === 'ADMIN' ? 'primary' : 'secondary'}>
+        <Badge key={role} tone={role === 'ADMIN' ? 'brand' : 'neutral'} variant="weak">
           {role}
         </Badge>
       ))}
@@ -121,25 +21,68 @@ function UserRoles({ roles }: { roles: UserResponse['roles'] }) {
 
 function UserCardItem({ user }: { user: UserResponse }) {
   return (
-    <UserCard>
-      <CardHeader>
-        <Stack gap={1}>
-          <Text variant="body1">{user.name}</Text>
-          <Text variant="caption" color={colors.gray[500]}>
+    <Box
+      as="article"
+      bg="bg.layerDefault"
+      borderWidth={1}
+      borderColor="stroke.neutralMuted"
+      borderRadius="r2"
+      p="x4"
+    >
+      <Flex align="flex-start" justify="space-between" gap="x3" mb="x3">
+        <VStack gap="x1">
+          <Text textStyle="t5Regular">{user.name}</Text>
+          <Text textStyle="t2Regular" color="fg.neutralMuted">
             ID {user.id}
           </Text>
-        </Stack>
-        <RoleGroup>
+        </VStack>
+        <Flex flexWrap="wrap" gap="x1" justify="flex-end">
           <UserRoles roles={user.roles} />
-        </RoleGroup>
-      </CardHeader>
-      <CardMeta>
-        <CardRow>
-          <MetaLabel>이메일</MetaLabel>
-          <MetaValue>{user.email}</MetaValue>
-        </CardRow>
-      </CardMeta>
-    </UserCard>
+        </Flex>
+      </Flex>
+      <VStack gap="x2">
+        <Flex align="center" justify="space-between" gap="x2">
+          <Text textStyle="t2Medium" color="fg.neutralMuted" style={{ flexShrink: 0 }}>
+            이메일
+          </Text>
+          <Text textStyle="t4Regular" align="right" style={{ wordBreak: 'break-all' }}>
+            {user.email}
+          </Text>
+        </Flex>
+      </VStack>
+    </Box>
+  )
+}
+
+function HeaderCell({ children }: { children: ReactNode }) {
+  return (
+    <Box
+      as="th"
+      px="x4"
+      py="x3"
+      bg="bg.neutralWeak"
+      borderBottomWidth={1}
+      borderColor="stroke.neutralMuted"
+      style={{ textAlign: 'left', whiteSpace: 'nowrap' }}
+    >
+      <Text textStyle="t2Bold" color="fg.neutralMuted">
+        {children}
+      </Text>
+    </Box>
+  )
+}
+
+function BodyCell({ children }: { children: ReactNode }) {
+  return (
+    <Box
+      as="td"
+      px="x4"
+      py="x3"
+      borderBottomWidth={1}
+      borderColor="stroke.neutralSubtle"
+    >
+      <Text textStyle="t4Regular">{children}</Text>
+    </Box>
   )
 }
 
@@ -152,73 +95,94 @@ export function UsersPage() {
   })
 
   return (
-    <Stack gap={6}>
-      <Stack gap={1}>
-        <Text variant="h2">유저 관리</Text>
-        <Text variant="body2" color={colors.gray[500]}>
+    <VStack gap="x6">
+      <VStack gap="x1">
+        <Text as="h2" textStyle="t9Bold">
+          유저 관리
+        </Text>
+        <Text as="p" textStyle="t4Regular" color="fg.neutralMuted">
           {data ? `전체 ${data.totalElements}명` : ''}
         </Text>
-      </Stack>
+      </VStack>
 
       {isLoading ? (
-        <Stack align="center" justify="center" style={{ padding: spacing[12] }}>
-          <Spinner size="lg" />
-        </Stack>
+        <Flex align="center" justify="center" p="x12">
+          <ProgressCircle size="40" tone="brand" aria-label="유저 목록을 불러오는 중" />
+        </Flex>
       ) : (
         <>
-          <CardList>
+          <VStack gap="x3" hideFrom="md">
             {data?.content.map((user) => (
               <UserCardItem key={user.id} user={user} />
             ))}
-          </CardList>
+          </VStack>
 
-          <TableWrapper>
-            <Table>
+          <Box display={{ base: 'none', md: 'block' }} overflowX="auto">
+            <Box
+              as="table"
+              width="full"
+              bg="bg.layerDefault"
+              borderWidth={1}
+              borderColor="stroke.neutralMuted"
+              borderRadius="r2"
+              style={{ borderCollapse: 'collapse', overflow: 'hidden' }}
+            >
               <thead>
                 <tr>
-                  <Th>ID</Th>
-                  <Th>이름</Th>
-                  <Th>이메일</Th>
-                  <Th>역할</Th>
+                  <HeaderCell>ID</HeaderCell>
+                  <HeaderCell>이름</HeaderCell>
+                  <HeaderCell>이메일</HeaderCell>
+                  <HeaderCell>역할</HeaderCell>
                 </tr>
               </thead>
               <tbody>
                 {data?.content.map((user) => (
                   <tr key={user.id}>
-                    <Td>{user.id}</Td>
-                    <Td>{user.name}</Td>
-                    <Td>{user.email}</Td>
-                    <Td>
-                      <RoleGroup style={{ justifyContent: 'flex-start' }}>
+                    <BodyCell>{user.id}</BodyCell>
+                    <BodyCell>{user.name}</BodyCell>
+                    <BodyCell>{user.email}</BodyCell>
+                    <Box
+                      as="td"
+                      px="x4"
+                      py="x3"
+                      borderBottomWidth={1}
+                      borderColor="stroke.neutralSubtle"
+                    >
+                      <Flex flexWrap="wrap" gap="x1">
                         <UserRoles roles={user.roles} />
-                      </RoleGroup>
-                    </Td>
+                      </Flex>
+                    </Box>
                   </tr>
                 ))}
               </tbody>
-            </Table>
-          </TableWrapper>
+            </Box>
+          </Box>
         </>
       )}
 
       {data && data.totalPages > 1 && (
-        <Pagination direction="row" gap={2} align="center" justify="center">
-          <Button variant="secondary" size="sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
+        <HStack gap="x2" align="center" justify="center" flexWrap="wrap">
+          <ActionButton
+            variant="neutralWeak"
+            size="small"
+            disabled={page === 0}
+            onClick={() => setPage((p) => p - 1)}
+          >
             이전
-          </Button>
-          <Text variant="body2" color={colors.gray[500]}>
+          </ActionButton>
+          <Text textStyle="t4Regular" color="fg.neutralMuted">
             {page + 1} / {data.totalPages}
           </Text>
-          <Button
-            variant="secondary"
-            size="sm"
+          <ActionButton
+            variant="neutralWeak"
+            size="small"
             disabled={page >= data.totalPages - 1}
             onClick={() => setPage((p) => p + 1)}
           >
             다음
-          </Button>
-        </Pagination>
+          </ActionButton>
+        </HStack>
       )}
-    </Stack>
+    </VStack>
   )
 }

@@ -1,6 +1,11 @@
 import styled from '@emotion/styled'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { colors, spacing, typography, radii } from '@base/ui'
+import { Box, Text, VStack } from '@seed-design/react'
+import { vars } from '@seed-design/css/vars'
+
+const { $color, $dimension, $fontSize, $fontWeight, $radius } = vars
+
+const SIDEBAR_WIDTH = '220px'
 
 const NAV = [
   {
@@ -13,150 +18,110 @@ const NAV = [
   {
     group: 'Components',
     items: [
-      { path: '/design-system/buttons', label: 'Button' },
+      { path: '/design-system/buttons', label: 'Action Button' },
       { path: '/design-system/form', label: 'Form Controls' },
       { path: '/design-system/feedback', label: 'Feedback' },
-      { path: '/design-system/overlay', label: 'Modal & Toast' },
+      { path: '/design-system/overlay', label: 'Dialog & Snackbar' },
       { path: '/design-system/navigation', label: 'Navigation' },
     ],
   },
 ]
 
-const Wrapper = styled.div({
-  display: 'flex',
-  minHeight: '100svh',
-  background: colors.gray[100],
-})
-
-const Sidebar = styled.nav({
-  width: '220px',
-  flexShrink: 0,
-  background: '#fff',
-  borderRight: `1px solid ${colors.gray[200]}`,
-  position: 'fixed',
-  top: 0,
-  left: 0,
-  bottom: 0,
-  overflowY: 'auto',
-  display: 'flex',
-  flexDirection: 'column',
-  padding: `${spacing[6]} 0`,
-})
-
-const SidebarTitle = styled.div({
-  padding: `0 ${spacing[5]} ${spacing[6]}`,
-  borderBottom: `1px solid ${colors.gray[100]}`,
-  marginBottom: spacing[2],
-})
-
-const SidebarAppName = styled.p({
-  margin: 0,
-  fontSize: typography.fontSize.base,
-  fontWeight: typography.fontWeight.bold,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[900],
-})
-
-const SidebarSubtitle = styled.p({
-  margin: '2px 0 0',
-  fontSize: typography.fontSize.xs,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[400],
-})
-
-const BackLink = styled.button({
+const BackButton = styled.button({
   display: 'flex',
   alignItems: 'center',
-  gap: spacing[1],
-  margin: `${spacing[3]} ${spacing[3]} 0`,
-  padding: `${spacing[2]} ${spacing[3]}`,
-  background: 'none',
+  gap: $dimension.x1,
+  margin: `${$dimension.x3} ${$dimension.x3} 0`,
+  padding: `${$dimension.x2} ${$dimension.x3}`,
   border: 'none',
-  borderRadius: radii.md,
-  fontSize: typography.fontSize.sm,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[500],
+  borderRadius: $radius.r2,
+  background: 'none',
+  fontSize: $fontSize.t4,
+  color: $color.fg.neutralMuted,
   cursor: 'pointer',
   transition: 'background 120ms, color 120ms',
   '&:hover': {
-    background: colors.gray[100],
-    color: colors.gray[700],
+    background: $color.bg.neutralWeak,
+    color: $color.fg.neutral,
   },
-})
-
-const NavGroup = styled.div({
-  padding: `${spacing[3]} 0`,
-})
-
-const NavGroupLabel = styled.p({
-  margin: 0,
-  padding: `0 ${spacing[5]} ${spacing[2]}`,
-  fontSize: typography.fontSize.xs,
-  fontWeight: typography.fontWeight.semibold,
-  color: colors.gray[400],
-  fontFamily: typography.fontFamily.sans,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
 })
 
 const StyledNavLink = styled(NavLink)({
   display: 'block',
-  padding: `${spacing[2]} ${spacing[5]}`,
-  fontSize: typography.fontSize.sm,
-  fontWeight: typography.fontWeight.medium,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[600],
+  margin: `0 ${$dimension.x2}`,
+  padding: `${$dimension.x2} ${$dimension.x4}`,
+  borderRadius: $radius.r2,
+  fontSize: $fontSize.t4,
+  fontWeight: $fontWeight.medium,
+  color: $color.fg.neutralMuted,
   textDecoration: 'none',
-  borderRadius: radii.md,
-  margin: `0 ${spacing[2]}`,
   transition: 'background 120ms, color 120ms',
   '&:hover': {
-    background: colors.gray[100],
-    color: colors.gray[900],
+    background: $color.bg.neutralWeak,
+    color: $color.fg.neutral,
   },
   '&[aria-current="page"]': {
-    background: colors.primary[50],
-    color: colors.primary[600],
-    fontWeight: typography.fontWeight.semibold,
+    background: $color.bg.brandWeak,
+    color: $color.fg.brand,
+    fontWeight: $fontWeight.bold,
   },
-})
-
-const Content = styled.main({
-  flex: 1,
-  marginLeft: '220px',
-  padding: `${spacing[10]} ${spacing[8]}`,
-  maxWidth: '1080px',
 })
 
 export function DocsLayout() {
   const navigate = useNavigate()
 
   return (
-    <Wrapper>
-      <Sidebar>
-        <SidebarTitle>
-          <SidebarAppName>@base/ui</SidebarAppName>
-          <SidebarSubtitle>Design System</SidebarSubtitle>
-        </SidebarTitle>
+    <Box display="flex" minHeight="100svh" bg="bg.layerBasement">
+      <Box
+        as="nav"
+        aria-label="디자인 시스템 사이드바"
+        position="fixed"
+        top={0}
+        left={0}
+        bottom={0}
+        width={SIDEBAR_WIDTH}
+        display="flex"
+        flexDirection="column"
+        overflowY="auto"
+        py="x6"
+        bg="bg.layerDefault"
+        borderRightWidth={1}
+        borderColor="stroke.neutralMuted"
+      >
+        <Box px="x5" pb="x6" mb="x2" borderBottomWidth={1} borderColor="stroke.neutralMuted">
+          <VStack gap="x0_5">
+            <Text as="p" textStyle="t5Bold" color="fg.neutral">
+              SEED Design
+            </Text>
+            <Text as="p" textStyle="t2Regular" color="fg.neutralSubtle">
+              Showcase
+            </Text>
+          </VStack>
+        </Box>
 
-        <BackLink onClick={() => navigate('/dashboard')}>
+        <BackButton type="button" onClick={() => navigate('/dashboard')}>
           ← 대시보드
-        </BackLink>
+        </BackButton>
 
         {NAV.map(({ group, items }) => (
-          <NavGroup key={group}>
-            <NavGroupLabel>{group}</NavGroupLabel>
+          <Box key={group} py="x3">
+            <Box px="x5" pb="x2">
+              <Text as="p" textStyle="t2Bold" color="fg.neutralSubtle">
+                {group}
+              </Text>
+            </Box>
             {items.map(({ path, label }) => (
               <StyledNavLink key={path} to={path} end>
                 {label}
               </StyledNavLink>
             ))}
-          </NavGroup>
+          </Box>
         ))}
-      </Sidebar>
-      <Content>
+      </Box>
+
+      <Box as="main" flexGrow={1} maxWidth="1080px" ml={SIDEBAR_WIDTH} px="x8" py="x10">
         <Outlet />
-      </Content>
-    </Wrapper>
+      </Box>
+    </Box>
   )
 }

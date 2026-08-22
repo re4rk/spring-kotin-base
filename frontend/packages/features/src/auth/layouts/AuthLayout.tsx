@@ -1,20 +1,16 @@
-import styled from '@emotion/styled'
 import { Outlet } from 'react-router-dom'
-import { colors, spacing } from '@base/ui'
-
-const Wrapper = styled.div({
-  minHeight: '100svh',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  background: colors.gray[100],
-  padding: spacing[4],
-})
+import { Flex } from '@seed-design/react'
 
 export function AuthLayout() {
   return (
-    <Wrapper>
+    <Flex
+      minHeight="100svh"
+      alignItems="center"
+      justifyContent="center"
+      bg="bg.layerBasement"
+      p="x4"
+    >
       <Outlet />
-    </Wrapper>
+    </Flex>
   )
 }

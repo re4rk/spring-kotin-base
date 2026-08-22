@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { authApi } from '@base/api'
-import { Spinner } from '@base/ui'
+import { Flex } from '@seed-design/react'
+import { ProgressCircle } from 'seed-design/ui/progress-circle'
 import { useAuthStore } from './store'
 
 export function AuthBootstrap({ children }: { children: ReactNode }) {
@@ -17,7 +18,11 @@ export function AuthBootstrap({ children }: { children: ReactNode }) {
   }, [accessToken, user, setUser, logout])
 
   if (accessToken && !user) {
-    return <Spinner />
+    return (
+      <Flex minHeight="100svh" alignItems="center" justifyContent="center">
+        <ProgressCircle size="40" tone="brand" />
+      </Flex>
+    )
   }
 
   return children

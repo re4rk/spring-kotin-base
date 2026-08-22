@@ -1,103 +1,11 @@
 import { useEffect, useRef } from 'react'
-import styled from '@emotion/styled'
 import { useNavigate } from 'react-router-dom'
 import type { ProductResponse, ProductStatus } from '@base/api'
-import {
-  Stack,
-  Text,
-  Button,
-  Card,
-  Badge,
-  Alert,
-  Spinner,
-  colors,
-  spacing,
-  typography,
-  radii,
-} from '@base/ui'
+import { Badge, Box, Flex, Text, VStack } from '@seed-design/react'
+import { ActionButton } from 'seed-design/ui/action-button'
+import { Callout } from 'seed-design/ui/callout'
+import { ProgressCircle } from 'seed-design/ui/progress-circle'
 import { useProductsInfiniteQuery } from '../queries'
-
-const PageHeader = styled.div({
-  display: 'flex',
-  alignItems: 'flex-start',
-  justifyContent: 'space-between',
-  gap: spacing[4],
-  flexWrap: 'wrap',
-})
-
-const ProductGrid = styled.div({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-  gap: spacing[4],
-})
-
-const ProductCard = styled(Card)({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: spacing[3],
-  height: '100%',
-})
-
-const Thumbnail = styled.div<{ src?: string | null }>(({ src }) => ({
-  width: '100%',
-  aspectRatio: '16 / 10',
-  borderRadius: radii.md,
-  background: src
-    ? `center / cover no-repeat url(${src})`
-    : `linear-gradient(135deg, ${colors.gray[100]}, ${colors.gray[200]})`,
-  border: `1px solid ${colors.gray[200]}`,
-}))
-
-const ThumbnailPlaceholder = styled.div({
-  width: '100%',
-  aspectRatio: '16 / 10',
-  borderRadius: radii.md,
-  background: `linear-gradient(135deg, ${colors.gray[100]}, ${colors.gray[200]})`,
-  border: `1px solid ${colors.gray[200]}`,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: colors.gray[400],
-  fontSize: typography.fontSize.sm,
-  fontFamily: typography.fontFamily.sans,
-})
-
-const CardTop = styled.div({
-  display: 'flex',
-  alignItems: 'flex-start',
-  justifyContent: 'space-between',
-  gap: spacing[2],
-})
-
-const Price = styled.span({
-  fontSize: typography.fontSize.lg,
-  fontWeight: typography.fontWeight.bold,
-  fontFamily: typography.fontFamily.sans,
-  color: colors.gray[900],
-})
-
-const Meta = styled.div({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: spacing[2],
-  fontSize: typography.fontSize.xs,
-  color: colors.gray[500],
-  fontFamily: typography.fontFamily.sans,
-})
-
-const Sentinel = styled.div({
-  height: '1px',
-})
-
-const LoadMore = styled.div({
-  display: 'flex',
-  justifyContent: 'center',
-  padding: spacing[6],
-})
-
-const EndMessage = styled(Text)({
-  textAlign: 'center',
-})
 
 const STATUS_LABEL: Record<ProductStatus, string> = {
   DRAFT: '초안',
@@ -107,12 +15,12 @@ const STATUS_LABEL: Record<ProductStatus, string> = {
   DISCONTINUED: '단종',
 }
 
-const STATUS_VARIANT: Record<ProductStatus, 'ghost' | 'warning' | 'success' | 'danger' | 'secondary'> = {
-  DRAFT: 'ghost',
+const STATUS_TONE: Record<ProductStatus, 'neutral' | 'warning' | 'positive' | 'critical'> = {
+  DRAFT: 'neutral',
   PENDING: 'warning',
-  ON_SALE: 'success',
-  SOLD_OUT: 'danger',
-  DISCONTINUED: 'secondary',
+  ON_SALE: 'positive',
+  SOLD_OUT: 'critical',
+  DISCONTINUED: 'neutral',
 }
 
 function formatPrice(price: number) {
@@ -121,36 +29,79 @@ function formatPrice(price: number) {
 
 function ProductItem({ product }: { product: ProductResponse }) {
   return (
-    <ProductCard padding={4}>
+    <VStack
+      gap="x3"
+      height="full"
+      bg="bg.layerDefault"
+      borderWidth={1}
+      borderColor="stroke.neutralMuted"
+      borderRadius="r3"
+      p="x4"
+    >
       {product.thumbnailUrl ? (
-        <Thumbnail src={product.thumbnailUrl} aria-hidden />
+        <Box
+          aria-hidden
+          width="full"
+          borderWidth={1}
+          borderColor="stroke.neutralMuted"
+          borderRadius="r2"
+          style={{
+            aspectRatio: '16 / 10',
+            background: `center / cover no-repeat url(${product.thumbnailUrl})`,
+          }}
+        />
       ) : (
-        <ThumbnailPlaceholder>이미지 없음</ThumbnailPlaceholder>
+        <Flex
+          align="center"
+          justify="center"
+          width="full"
+          bg="bg.neutralWeak"
+          borderWidth={1}
+          borderColor="stroke.neutralMuted"
+          borderRadius="r2"
+          style={{ aspectRatio: '16 / 10' }}
+        >
+          <Text textStyle="t4Regular" color="fg.neutralSubtle">
+            이미지 없음
+          </Text>
+        </Flex>
       )}
 
-      <Stack gap={2}>
-        <CardTop>
-          <Text variant="h4">{product.name}</Text>
-          <Badge variant={STATUS_VARIANT[product.status]} size="sm">
+      <VStack gap="x2">
+        <Flex align="flex-start" justify="space-between" gap="x2">
+          <Text as="h4" textStyle="t7Bold">
+            {product.name}
+          </Text>
+          <Badge tone={STATUS_TONE[product.status]} variant="weak">
             {STATUS_LABEL[product.status]}
           </Badge>
-        </CardTop>
+        </Flex>
 
-        <Price>{formatPrice(product.price)}</Price>
+        <Text textStyle="t6Bold" color="fg.neutral">
+          {formatPrice(product.price)}
+        </Text>
 
         {product.description && (
-          <Text variant="body2" color={colors.gray[600]}>
+          <Text as="p" textStyle="t4Regular" color="fg.neutralMuted">
             {product.description}
           </Text>
         )}
 
-        <Meta>
-          {product.category && <span>{product.category}</span>}
-          <span>재고 {product.stock.toLocaleString('ko-KR')}</span>
-          <span>ID {product.id}</span>
-        </Meta>
-      </Stack>
-    </ProductCard>
+        <Flex flexWrap="wrap" gap="x2">
+          {product.category && (
+            <Text textStyle="t2Regular" color="fg.neutralSubtle">
+              {product.category}
+            </Text>
+          )}
+          <Text textStyle="t2Regular" color="fg.neutralSubtle">
+            재고 {product.stock.toLocaleString('ko-KR')}
+          </Text>
+          <Text textStyle="t2Regular" color="fg.neutralSubtle">
+            ID {product.id}
+          </Text>
+        </Flex>
+      </VStack>
+    </VStack>
   )
 }
 
@@ -187,57 +138,73 @@ export function ProductListPage() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage, products.length])
 
   return (
-    <Stack gap={6}>
-      <PageHeader>
-        <Stack gap={1}>
-          <Text variant="h2">상품 목록</Text>
-          <Text variant="body2" color={colors.gray[500]}>
+    <VStack gap="x6">
+      <Flex align="flex-start" justify="space-between" gap="x4" flexWrap="wrap">
+        <VStack gap="x1">
+          <Text as="h2" textStyle="t9Bold">
+            상품 목록
+          </Text>
+          <Text as="p" textStyle="t4Regular" color="fg.neutralMuted">
             {totalCount != null ? `총 ${totalCount.toLocaleString('ko-KR')}개` : '등록된 상품을 불러옵니다.'}
           </Text>
-        </Stack>
-        <Button onClick={() => navigate('/products/new')}>상품 등록</Button>
-      </PageHeader>
+        </VStack>
+        <ActionButton variant="brandSolid" onClick={() => navigate('/products/new')}>
+          상품 등록
+        </ActionButton>
+      </Flex>
 
-      {error && <Alert variant="danger">{error.message}</Alert>}
+      {error && <Callout tone="critical" description={error.message} />}
 
       {isLoading && (
-        <LoadMore>
-          <Spinner size="md" />
-        </LoadMore>
+        <Flex justify="center" p="x6">
+          <ProgressCircle size="24" tone="brand" aria-label="상품 목록을 불러오는 중" />
+        </Flex>
       )}
 
       {!isLoading && products.length === 0 && (
-        <Card padding={6}>
-          <Stack gap={3} align="center">
-            <Text variant="body1" color={colors.gray[600]}>
-              등록된 상품이 없습니다.
-            </Text>
-            <Button onClick={() => navigate('/products/new')}>첫 상품 등록하기</Button>
-          </Stack>
-        </Card>
+        <VStack
+          gap="x3"
+          alignItems="center"
+          bg="bg.layerDefault"
+          borderWidth={1}
+          borderColor="stroke.neutralMuted"
+          borderRadius="r3"
+          p="x6"
+        >
+          <Text as="p" textStyle="t5Regular" color="fg.neutralMuted">
+            등록된 상품이 없습니다.
+          </Text>
+          <ActionButton variant="brandSolid" onClick={() => navigate('/products/new')}>
+            첫 상품 등록하기
+          </ActionButton>
+        </VStack>
       )}
 
       {products.length > 0 && (
-        <ProductGrid>
+        <Box
+          display="grid"
+          gap="x4"
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}
+        >
           {products.map((product) => (
             <ProductItem key={product.id} product={product} />
           ))}
-        </ProductGrid>
+        </Box>
       )}
 
-      <Sentinel ref={sentinelRef} />
+      <Box ref={sentinelRef} height="1px" />
 
       {isFetchingNextPage && (
-        <LoadMore>
-          <Spinner size="md" />
-        </LoadMore>
+        <Flex justify="center" p="x6">
+          <ProgressCircle size="24" tone="brand" aria-label="다음 상품을 불러오는 중" />
+        </Flex>
       )}
 
       {!isLoading && !hasNextPage && products.length > 0 && (
-        <EndMessage variant="body2" color={colors.gray[400]}>
+        <Text as="p" textStyle="t4Regular" color="fg.neutralSubtle" align="center">
           모든 상품을 불러왔습니다.
-        </EndMessage>
+        </Text>
       )}
-    </Stack>
+    </VStack>
   )
 }

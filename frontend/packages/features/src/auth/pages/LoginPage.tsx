@@ -1,54 +1,12 @@
-import { useState } from 'react'
-import type { FormEvent, ChangeEvent } from 'react'
-import styled from '@emotion/styled'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Stack, Card, Text, Input, Button, Alert, colors, typography, radii, spacing } from '@base/ui'
-import { useEffect } from 'react'
+import { Box, Flex, HStack, Text, VStack } from '@seed-design/react'
+import { ActionButton } from 'seed-design/ui/action-button'
+import { Callout } from 'seed-design/ui/callout'
+import { TextField, TextFieldInput } from 'seed-design/ui/text-field'
 import { useLoginMutation } from '../mutations'
 import { useAuthStore } from '../store'
-
-const LoginCard = styled(Card)({
-  width: '100%',
-  maxWidth: '400px',
-})
-
-const Logo = styled.div({
-  width: '48px',
-  height: '48px',
-  borderRadius: radii.xl,
-  background: colors.primary[500],
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: '#fff',
-  fontSize: typography.fontSize.xl,
-  fontWeight: typography.fontWeight.bold,
-  fontFamily: typography.fontFamily.sans,
-  flexShrink: 0,
-})
-
-const Form = styled.form({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: spacing[3],
-})
-
-const ForgotLink = styled.span({
-  fontSize: typography.fontSize.xs,
-  color: colors.primary[500],
-  cursor: 'pointer',
-  fontFamily: typography.fontFamily.sans,
-  '&:hover': { color: colors.primary[600] },
-})
-
-const RegisterLink = styled.span({
-  fontSize: typography.fontSize.sm,
-  color: colors.primary[500],
-  cursor: 'pointer',
-  fontFamily: typography.fontFamily.sans,
-  fontWeight: typography.fontWeight.semibold,
-  '&:hover': { color: colors.primary[600] },
-})
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -71,62 +29,85 @@ export function LoginPage() {
   }
 
   return (
-    <LoginCard padding={8}>
-      <Stack gap={6}>
+    <Box
+      as="section"
+      width="full"
+      maxWidth="400px"
+      bg="bg.layerDefault"
+      borderWidth={1}
+      borderColor="stroke.neutralMuted"
+      borderRadius="r3"
+      p="x8"
+    >
+      <VStack gap="x6">
 
         {/* Logo + title */}
-        <Stack gap={4}>
-          <Logo>B</Logo>
-          <Stack gap={1}>
-            <Text variant="h3">로그인</Text>
-            <Text variant="body2" color={colors.gray[500]}>
+        <VStack gap="x4">
+          <Flex
+            width="x12"
+            height="x12"
+            borderRadius="r4"
+            bg="bg.brandSolid"
+            alignItems="center"
+            justifyContent="center"
+            flexShrink={0}
+          >
+            <Text textStyle="t7Bold" color="fg.brandContrast">B</Text>
+          </Flex>
+          <VStack gap="x1">
+            <Text as="h1" textStyle="t8Bold" color="fg.neutral">로그인</Text>
+            <Text textStyle="t4Regular" color="fg.neutralMuted">
               Base에 오신 것을 환영합니다
             </Text>
-          </Stack>
-        </Stack>
+          </VStack>
+        </VStack>
 
         {/* Success / Error */}
-        {registered && <Alert variant="success">회원가입이 완료됐습니다. 로그인해주세요.</Alert>}
-        {sessionExpiredMessage && <Alert variant="warning">{sessionExpiredMessage}</Alert>}
-        {error && <Alert variant="danger">{error.message}</Alert>}
+        {registered && <Callout tone="positive" description="회원가입이 완료됐습니다. 로그인해주세요." />}
+        {sessionExpiredMessage && <Callout tone="warning" description={sessionExpiredMessage} />}
+        {error && <Callout tone="critical" description={error.message} />}
 
         {/* Form */}
-        <Form onSubmit={handleSubmit}>
-          <Input
-            label="이메일"
-            type="email"
-            placeholder="name@company.com"
-            value={email}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-            autoComplete="email"
-            fullWidth
-          />
-          <Stack gap={1}>
-            <Input
-              label="비밀번호"
-              type="password"
-              placeholder="비밀번호를 입력하세요"
-              value={password}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              fullWidth
-            />
-            <Stack direction="row" justify="flex-end">
-              <ForgotLink>비밀번호를 잊으셨나요?</ForgotLink>
-            </Stack>
-          </Stack>
-          <Button type="submit" fullWidth loading={isPending}>
-            로그인
-          </Button>
-        </Form>
+        <VStack asChild gap="x3">
+          <form onSubmit={handleSubmit}>
+            <TextField label="이메일" value={email} onValueChange={(d) => setEmail(d.value)}>
+              <TextFieldInput type="email" placeholder="name@company.com" autoComplete="email" />
+            </TextField>
+            <VStack gap="x1">
+              <TextField label="비밀번호" value={password} onValueChange={(d) => setPassword(d.value)}>
+                <TextFieldInput
+                  type="password"
+                  placeholder="비밀번호를 입력하세요"
+                  autoComplete="current-password"
+                />
+              </TextField>
+              <Flex justifyContent="flex-end">
+                <ActionButton type="button" variant="ghost" size="xsmall" color="fg.brand">
+                  비밀번호를 잊으셨나요?
+                </ActionButton>
+              </Flex>
+            </VStack>
+            <ActionButton type="submit" size="large" loading={isPending}>
+              로그인
+            </ActionButton>
+          </form>
+        </VStack>
 
         {/* Register */}
-        <Stack direction="row" gap={1} justify="center">
-          <Text variant="body2" color={colors.gray[500]}>아직 계정이 없으신가요?</Text>
-          <RegisterLink onClick={() => navigate('/auth/register')}>회원가입</RegisterLink>
-        </Stack>
+        <HStack gap="x1" alignItems="center" justifyContent="center">
+          <Text textStyle="t4Regular" color="fg.neutralMuted">아직 계정이 없으신가요?</Text>
+          <ActionButton
+            type="button"
+            variant="ghost"
+            size="xsmall"
+            color="fg.brand"
+            onClick={() => navigate('/auth/register')}
+          >
+            회원가입
+          </ActionButton>
+        </HStack>
 
-      </Stack>
-    </LoginCard>
+      </VStack>
+    </Box>
   )
 }
