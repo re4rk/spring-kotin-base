@@ -1,4 +1,4 @@
-# Backend 배포
+# 배포 가이드
 
 ## 목차
 1. [배포 흐름](#배포-흐름)
@@ -13,15 +13,13 @@
 ## 배포 흐름
 
 ```
-push to main / dev (frontend/** or backend/** 변경 시)
+push to main / dev (frontend/** or backend/** or deployment/** 변경 시)
        │
-       ├─ [build-frontend] Docker 빌드 → ghcr.io/.../base-frontend:<sha>
-       └─ [build-backend]  Docker 빌드 → ghcr.io/.../base-backend:<sha>
+       ├─ [build-frontend] Docker 빌드 (frontend/Dockerfile) → ghcr.io/.../base-frontend:<sha>
+       └─ [build-backend]  Docker 빌드 (backend/api/Dockerfile) → ghcr.io/.../base-backend:<sha>
                 │
                 ▼
-           [deploy] kubectl apply
-             · deployment/backend/k8s/  (인프라 + backend)
-             · deployment/frontend/k8s/ (frontend)
+           [deploy] kubectl apply -f deployment/k8s/
 ```
 
 **서비스 구성**
@@ -111,23 +109,24 @@ push to main / dev (frontend/** or backend/** 변경 시)
 
 ## Kubernetes 매니페스트
 
-`deployment/backend/k8s/` 디렉토리:
+`deployment/k8s/` 디렉토리:
 
 | 경로 | 설명 |
 |------|------|
 | `namespace.yaml`, `configmap.yaml`, `secret.yaml` | 네임스페이스·설정 |
 | `mysql/`, `redis/`, `minio/` | 인프라 StatefulSet |
 | `backend/` | Backend Deployment·Service |
+| `frontend/` | Frontend Deployment·Service |
 | `ingress.yaml`, `cert-manager/`, `faro-route.yaml` | Ingress·TLS·Faro |
 | `monitoring/` | Prometheus/Grafana/Loki/Tempo/Alloy |
 
-Frontend 매니페스트: `deployment/frontend/k8s/`
+로컬 Docker Compose: `deployment/docker/docker-compose.yml` (MySQL, Redis, MinIO, Mailpit)
 
 ---
 
 ## 우분투 서버 설정 (Docker Compose)
 
-로컬/VM Docker Compose 배포 시 `backend/tools/docker-compose.yml` 사용.
+로컬/VM Docker Compose 배포 시 `deployment/docker/docker-compose.yml` 사용.
 
 ### 1. Docker 설치
 
@@ -257,7 +256,11 @@ ssh -L 9001:localhost:9001 ubuntu@서버IP
 ### 로그 확인 (Docker Compose)
 
 ```bash
-cd backend/tools
+cd deployment/docker
 docker compose logs -f backend
 docker compose logs -f mysql
 ```
+
+### 모니터링
+
+Faro·Grafana 설치: `deployment/k8s/monitoring/README.md`

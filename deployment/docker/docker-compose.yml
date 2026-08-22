@@ -6,7 +6,7 @@
 #   redis  - RefreshToken / PasswordResetToken 저장소 (6379)
 #   minio  - 파일 오브젝트 스토리지, S3 호환 (9000 / 9001 콘솔)
 #
-# 실행: docker compose up -d
+# 실행: cd deployment/docker && docker compose up -d
 # =============================================================================
 services:
 

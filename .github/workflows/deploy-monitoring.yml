@@ -31,8 +31,8 @@ jobs:
             echo "GRAFANA_ADMIN_PASSWORD secret이 필요합니다." >&2
             exit 1
           fi
-          chmod +x deployment/backend/k8s/monitoring/install.sh
-          ./deployment/backend/k8s/monitoring/install.sh
+          chmod +x deployment/k8s/monitoring/install.sh
+          ./deployment/k8s/monitoring/install.sh
 
       - name: Verify pods
         run: |

@@ -34,7 +34,7 @@ Grafana (grafana.ark-base.site)
 
 ```bash
 export GRAFANA_ADMIN_PASSWORD='...'
-./deployment/backend/k8s/monitoring/install.sh
+./deployment/k8s/monitoring/install.sh
 ```
 
 GitHub Actions: **Deploy Monitoring** (수동)

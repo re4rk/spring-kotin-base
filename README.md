@@ -20,7 +20,7 @@ JWT_SECRET=local-dev-secret-key-minimum-256-bits-long
 
 # -----------------------------------------------------------------------
 # Email (SMTP)
-#   로컬: Mailpit (docker compose up -d)
+#   로컬: Mailpit (cd deployment/docker && docker compose up -d)
 #   운영: MAIL_SMTP_AUTH=true, MAIL_SMTP_STARTTLS=true 후 자격증명 입력
 # -----------------------------------------------------------------------
 MAIL_HOST=localhost
