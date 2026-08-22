@@ -1,6 +1,6 @@
 import { HStack, Text, VStack } from '@seed-design/react'
 import type { TextProps } from '@seed-design/react'
-import { DemoPage, DemoSection } from '../components/DemoLayout.tsx'
+import { DemoPage, DemoSection } from '../components/DemoLayout'
 
 type TextStyle = NonNullable<TextProps['textStyle']>
 

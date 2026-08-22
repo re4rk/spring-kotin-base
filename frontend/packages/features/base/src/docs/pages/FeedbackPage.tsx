@@ -4,7 +4,7 @@ import {
   Callout,
   ProgressCircle,
 } from '@base/design-system'
-import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
+import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout'
 
 const BADGE_TONES = ['neutral', 'brand', 'informative', 'positive', 'warning', 'critical'] as const
 

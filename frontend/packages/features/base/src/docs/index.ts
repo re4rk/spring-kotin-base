@@ -1,1 +1,1 @@
-export { docsRoutes } from './router.tsx'
+export { docsRoutes } from './router'

@@ -13,7 +13,7 @@ import {
   useSnackbarAdapter,
 } from '@base/design-system'
 import type { SnackbarProps } from '@base/design-system'
-import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
+import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout'
 
 function DialogSection() {
   const [noticeOpen, setNoticeOpen] = useState(false)

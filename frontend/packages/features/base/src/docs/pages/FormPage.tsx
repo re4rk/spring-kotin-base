@@ -14,7 +14,7 @@ import {
   DemoGroup,
   DemoPage,
   DemoSection,
-} from '../components/DemoLayout.tsx'
+} from '../components/DemoLayout'
 
 export function FormPage() {
   return (

@@ -1,1 +1,1 @@
-export { AppRouter } from './router.tsx'
+export { AppRouter } from './router'

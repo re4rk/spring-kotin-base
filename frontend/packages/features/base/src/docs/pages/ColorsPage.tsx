@@ -1,6 +1,6 @@
 import { Box, Text, VStack } from '@seed-design/react'
 import type { ScopedColorBg, ScopedColorFg, ScopedColorStroke } from '@seed-design/css/vars'
-import { DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
+import { DemoPage, DemoRow, DemoSection } from '../components/DemoLayout'
 
 const BG_TOKENS: ScopedColorBg[] = [
   'bg.layerBasement',

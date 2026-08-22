@@ -7,7 +7,7 @@ import {
   TabsRoot,
   TabsTrigger,
 } from '@base/design-system'
-import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
+import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout'
 
 const CHIP_FILTERS = ['전체', '진행 중', '보류', '완료']
 

@@ -1,6 +1,6 @@
 import { VStack } from '@seed-design/react'
 import { ActionButton } from '@base/design-system'
-import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout.tsx'
+import { DemoGroup, DemoPage, DemoRow, DemoSection } from '../components/DemoLayout'
 
 export function ButtonPage() {
   return (

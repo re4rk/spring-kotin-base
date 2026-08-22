@@ -1,8 +1,8 @@
 import type { RouteObject } from 'react-router-dom'
 import { Navigate } from 'react-router-dom'
-import { AuthLayout } from './layouts/AuthLayout.tsx'
-import { LoginPage } from './pages/LoginPage.tsx'
-import { RegisterPage } from './pages/RegisterPage.tsx'
+import { AuthLayout } from './layouts/AuthLayout'
+import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
 
 export const authRoutes: RouteObject[] = [
   {

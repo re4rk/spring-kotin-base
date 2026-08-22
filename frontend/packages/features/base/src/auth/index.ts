@@ -1,2 +1,2 @@
-export { authRoutes } from './router.tsx'
+export { authRoutes } from './router'
 export { useAuthStore } from './store'

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Box, HStack, Text, VStack, type HStackProps } from '@seed-design/react'
-import { SectionHeader } from './SectionHeader.tsx'
+import { SectionHeader } from './SectionHeader'
 
 /** 문서 페이지 전체 골격: 제목 + 설명 + 섹션 목록 */
 export function DemoPage({

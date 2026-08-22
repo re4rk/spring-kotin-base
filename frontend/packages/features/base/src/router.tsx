@@ -1,10 +1,10 @@
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import { configureClient, clearPasswordPublicKeyCache } from '@base/api'
-import { authRoutes } from './auth/index.ts'
-import { AuthBootstrap } from './auth/AuthBootstrap.tsx'
-import { dashboardRoutes } from './dashboard/index.ts'
-import { adminRoutes } from './admin/index.ts'
-import { useAuthStore } from './auth/store.ts'
+import { authRoutes } from './auth/index'
+import { AuthBootstrap } from './auth/AuthBootstrap'
+import { dashboardRoutes } from './dashboard/index'
+import { adminRoutes } from './admin/index'
+import { useAuthStore } from './auth/store'
 
 // API 클라이언트에 auth 제공자 주입 (모듈 로드 시 1회 실행)
 configureClient({
