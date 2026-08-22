@@ -121,9 +121,9 @@ export type {
 export {
   SnackbarProvider,
   Snackbar,
-  useSnackbarAdapter,
   SnackbarAvoidOverlap,
 } from './components/snackbar'
+export { useSnackbarAdapter } from './components/use-snackbar-adapter'
 export type {
   SnackbarProviderProps,
   SnackbarProps,
@@ -148,8 +148,8 @@ export type {
   TabsContentProps,
 } from './components/tabs'
 
+export { Chip } from './components/chip-compound'
 export {
-  Chip,
   ToggleChip,
   ButtonChip,
   RadioChipRoot,

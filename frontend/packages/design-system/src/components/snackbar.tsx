@@ -6,7 +6,6 @@
 
 import {
   Snackbar as SeedSnackbar,
-  useSnackbarAdapter as useSeedSnackbarAdapter,
   type CreateSnackbarOptions as SeedCreateSnackbarOptions,
 } from "@seed-design/react";
 import * as React from "react";
@@ -49,7 +48,7 @@ export interface SnackbarProps extends SeedSnackbar.RootProps {
  * @see https://seed-design.io/react/components/snackbar
  */
 export const Snackbar = React.forwardRef<HTMLDivElement, SnackbarProps>(
-  ({ variant = "default", children, message, actionLabel, onAction, ...otherProps }, ref) => {
+  ({ variant = "default", children: _children, message, actionLabel, onAction, ...otherProps }, ref) => {
     return (
       <SeedSnackbar.Root ref={ref} variant={variant} {...otherProps}>
         {variant !== "default" && (
@@ -79,8 +78,6 @@ Snackbar.displayName = "Snackbar";
 
 // TODO: re-export is ugly; should we namespace CreateSnackbarOptions into Snackbar?
 export interface CreateSnackbarOptions extends SeedCreateSnackbarOptions {}
-
-export const useSnackbarAdapter = useSeedSnackbarAdapter;
 
 export const SnackbarAvoidOverlap = SeedSnackbar.AvoidOverlap;
 
