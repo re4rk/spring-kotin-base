@@ -1,16 +1,14 @@
 HELP.md
 .gradle
 build/
-backend/build/
-backend/**/build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
 
 ### Local secrets ###
 .env
 .env.*
 !.env.example
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
 
 ### STS ###
 .apt_generated
@@ -33,6 +31,12 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+### VS Code ###
+.vscode/
+
+### OS ###
+.DS_Store
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
@@ -40,13 +44,5 @@ out/
 /nbdist/
 /.nb-gradle/
 
-### VS Code ###
-.vscode/
-
 ### Kotlin ###
 .kotlin
-
-### Frontend ###
-frontend/node_modules/
-frontend/dist/
-.DS_Store

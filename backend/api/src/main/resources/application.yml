@@ -3,14 +3,13 @@ spring:
     name: base
 
   # ---------------------------------------------------------------------------
-  # .env (backend 루트 또는 모노레포 루트)
+  # .env (backend/ 루트)
   #   KEY=value 형식. export 접두사는 사용하지 않음
   # ---------------------------------------------------------------------------
   config:
     import:
       - optional:file:.env[.properties]
       - optional:file:../.env[.properties]
-      - optional:file:../../.env[.properties]
 
   # ---------------------------------------------------------------------------
   # 데이터소스 - MySQL 8.0
