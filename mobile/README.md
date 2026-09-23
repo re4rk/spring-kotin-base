@@ -3,12 +3,18 @@
 Expo (managed) + TypeScript + Expo Router 스캐폴드입니다.  
 모노레포에서 `frontend/`·`backend/`와 같은 레벨에 있습니다. `@base/api` 연동은 아직 없습니다.
 
+iOS 26+에서는 [`expo-glass-effect`](https://docs.expo.dev/versions/latest/sdk/glass-effect/)로 **Liquid Glass** UI를 사용하고, 하단 탭은 [`NativeTabs`](https://docs.expo.dev/router/advanced/native-tabs/)로 시스템 Liquid Glass 탭 바를 사용합니다.
+
+UI는 [`@base/mobile-design-system`](packages/design-system/) (토큰 · 테마 · Text/Button/Surface/Stack)을 사용합니다.
+
 ## 실행
 
 ```bash
 cd mobile
 npm install
 npm start
+npm run lint      # ESLint (eslint-config-expo)
+npm run typecheck
 ```
 
 그다음:

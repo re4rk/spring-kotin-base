@@ -1,19 +1,19 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
+import { darkTheme, lightTheme } from '@base/mobile-design-system';
 
+/** @deprecated Prefer `useTheme()` from `@base/mobile-design-system`. */
 export default {
   light: {
-    text: '#000',
-    background: '#fff',
-    tint: tintColorLight,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorLight,
+    text: lightTheme.colors.text.primary,
+    background: lightTheme.colors.background.primary,
+    tint: lightTheme.colors.interactive.primary,
+    tabIconDefault: lightTheme.colors.text.muted,
+    tabIconSelected: lightTheme.colors.interactive.primary,
   },
   dark: {
-    text: '#fff',
-    background: '#000',
-    tint: tintColorDark,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorDark,
+    text: darkTheme.colors.text.primary,
+    background: darkTheme.colors.background.primary,
+    tint: darkTheme.colors.interactive.primary,
+    tabIconDefault: darkTheme.colors.text.muted,
+    tabIconSelected: darkTheme.colors.interactive.primary,
   },
 };

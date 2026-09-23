@@ -1,53 +1,41 @@
-import { SymbolView } from 'expo-symbols';
-import { Tabs } from 'expo-router';
-
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { DynamicColorIOS, Platform } from 'react-native';
+import { useTheme } from '@base/mobile-design-system';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const theme = useTheme();
+  const tint = theme.colors.interactive.primary;
+  const muted = theme.colors.text.muted;
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        headerShown: useClientOnlyValue(false, true),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'house.fill',
-                android: 'home',
-                web: 'home',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'About',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'info.circle.fill',
-                android: 'info',
-                web: 'info',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-    </Tabs>
+    <NativeTabs
+      minimizeBehavior="automatic"
+      tintColor={tint}
+      iconColor={
+        Platform.OS === 'ios'
+          ? {
+              default: DynamicColorIOS({
+                light: muted,
+                dark: muted,
+              }),
+              selected: tint,
+            }
+          : { default: muted, selected: tint }
+      }>
+      <NativeTabs.Trigger name="index" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'house', selected: 'house.fill' }}
+          md="home"
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="two" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>About</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'info.circle', selected: 'info.circle.fill' }}
+          md="info"
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
