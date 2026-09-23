@@ -1,19 +1,18 @@
 import { useRouter, type Href } from 'expo-router';
 import { SettingsRow, SettingsScreen, SettingsSection } from '@base/mobile-ui';
 
-import { devMenuItems } from './devMenuItems';
+import { embeddedDevMenuItems, type DevMenuItem } from './devMenuItems';
 
 export type DevHubScreenProps = {
-  /** Override when demos live under a nested path (e.g. `/dev` in another host app). */
-  menuItems?: typeof devMenuItems;
+  menuItems?: DevMenuItem[];
 };
 
-export function DevHubScreen({ menuItems = devMenuItems }: DevHubScreenProps) {
+export function DevHubScreen({ menuItems = embeddedDevMenuItems }: DevHubScreenProps) {
   const router = useRouter();
 
   return (
-    <SettingsScreen title="Dev" subtitle="@base/mobile-dev-app · 공용 데모">
-      <SettingsSection title="Screens" footer="다른 Expo 앱은 dev-app 패키지 + 라우트 re-export로 붙일 수 있습니다.">
+    <SettingsScreen title="Dev" subtitle="템플릿 · 디자인 컴포넌트 미리보기">
+      <SettingsSection title="목록" footer="다른 Expo 앱은 @base/mobile-dev-app + getDevMenuItems()로 동일 목록을 쓸 수 있습니다.">
         {menuItems.map((item, index) => (
           <SettingsRow
             key={item.id}

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Alert, Linking } from 'react-native';
 import Constants from 'expo-constants';
-import { isDevMenuEnabled, openDevApp } from '@base/mobile-dev-app';
+import { useRouter } from 'expo-router';
+import { isDevMenuEnabled, navigateToDevHub } from '@base/mobile-dev-app';
 import {
   SettingsRow,
   SettingsScreen,
@@ -9,6 +10,7 @@ import {
 } from '@base/mobile-ui';
 
 export default function SettingsScreenRoute() {
+  const router = useRouter();
   const [pushEnabled, setPushEnabled] = useState(true);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
@@ -19,9 +21,9 @@ export default function SettingsScreenRoute() {
       {isDevMenuEnabled() ? (
         <SettingsSection title="Developer">
           <SettingsRow
-            label="Developer app"
-            description="base-dev · @base/mobile-dev"
-            onPress={() => void openDevApp()}
+            label="컴포넌트 & 템플릿"
+            description="디자인 · 폼 · 설정 미리보기"
+            onPress={() => navigateToDevHub(router)}
             showSeparator={false}
           />
         </SettingsSection>

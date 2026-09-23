@@ -1,5 +1,5 @@
-import { DevHubScreen } from '@base/mobile-dev-app';
+import { DevHubScreen, standaloneDevMenuItems } from '@base/mobile-dev-app';
 
 export default function DevHubRoute() {
-  return <DevHubScreen />;
+  return <DevHubScreen menuItems={standaloneDevMenuItems} />;
 }

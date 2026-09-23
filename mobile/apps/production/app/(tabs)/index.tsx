@@ -21,11 +21,10 @@ export default function HomeScreen() {
           base
         </Text>
         <Text variant="body" tone="secondary">
-          프로덕션 Expo 앱 (`@base/mobile-app`)입니다. UI 데모는 별도 Dev 클라이언트
-          (`@base/mobile-dev`)에서 실행합니다.
+          프로덕션 Expo 앱 (`@base/mobile-app`)입니다.
         </Text>
         <Text variant="caption" tone="muted">
-          __DEV__: 설정 → Developer app · `npm run start:dev`
+          __DEV__: 설정 → 컴포넌트 · 템플릿
         </Text>
       </Stack>
     </View>

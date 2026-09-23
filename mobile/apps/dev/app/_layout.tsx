@@ -41,10 +41,9 @@ function RootLayoutNav() {
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <Stack>
           <Stack.Screen name="index" options={{ title: 'Developer' }} />
-          <Stack.Screen name="liquid-glass" options={{ title: 'Liquid Glass', headerShown: false }} />
-          <Stack.Screen name="feed" options={{ title: 'Feed', headerShown: false }} />
-          <Stack.Screen name="settings" options={{ title: 'Settings Demo' }} />
-          <Stack.Screen name="form" options={{ title: 'Form Demo' }} />
+          <Stack.Screen name="design-components" options={{ title: '디자인 컴포넌트' }} />
+          <Stack.Screen name="form" options={{ title: '폼 템플릿' }} />
+          <Stack.Screen name="settings" options={{ title: '설정 템플릿' }} />
         </Stack>
       </ThemeProvider>
     </DesignSystemProvider>

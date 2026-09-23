@@ -5,12 +5,12 @@ Expo 모노레포.
 ```
 mobile/
   apps/
-    production/     @base/mobile-app   — 프로덕션
-    dev/              @base/mobile-dev   — Dev·QA 전용 (독립 실행)
+    production/     @base/mobile-app   ← 일반 개발·실행
+    dev/              @base/mobile-dev   (선택, standalone QA 클라이언트)
   packages/
     design-system/    @base/mobile-design-system
     ui/               @base/mobile-ui
-    dev-app/          @base/mobile-dev-app — 데모 화면 (dev + 다른 앱에서 재사용)
+    dev-app/          @base/mobile-dev-app — /dev 데모 화면 (production에 포함)
 ```
 
 ## 실행
@@ -18,20 +18,12 @@ mobile/
 ```bash
 cd mobile
 npm install
-
-npm start              # production
-npm run start:dev      # dev 클라이언트 (Dev 허브)
-
+npm start              # production 하나면 충분
 npm run lint
 npm run typecheck
 ```
 
-## Production → Dev
-
-`__DEV__`에서 **설정 → Developer app**은 `base-dev://` scheme으로 **`apps/dev`** 를 엽니다.  
-Dev 앱을 시뮬레이터에 한 번 설치(`npm run start:dev` → Run)해 두어야 합니다.
-
-다른 Expo 앱도 `@base/mobile-dev-app`을 의존하고 `openDevApp()` 또는 `getDevMenuItems('/dev')` + 라우트 re-export로 같은 데모를 붙일 수 있습니다.
+`__DEV__` → **설정 → 컴포넌트 & 템플릿** → `/dev` 목록 (디자인 · 폼 · 설정).
 
 ## API URL
 

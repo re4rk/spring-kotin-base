@@ -7,32 +7,26 @@ export type DevMenuItem = {
 
 const demoDefinitions = [
   {
-    id: 'liquid-glass',
-    title: 'Liquid Glass',
-    description: 'GlassSurface · LiquidGlassScreen',
-    segment: 'liquid-glass',
-  },
-  {
-    id: 'feed',
-    title: 'Infinite Scroll Feed',
-    description: 'InfiniteScrollView · useInfiniteScroll',
-    segment: 'feed',
-  },
-  {
-    id: 'settings',
-    title: 'Settings Template',
-    description: 'SettingsScreen · SettingsRow',
-    segment: 'settings',
+    id: 'design-components',
+    title: '디자인 컴포넌트',
+    description: 'Text · Button · Surface · Stack · GlassSurface',
+    segment: 'design-components',
   },
   {
     id: 'form',
-    title: 'Form Template',
-    description: 'FormField · FormActions',
+    title: '폼 템플릿',
+    description: 'FormField · FormSection · FormActions',
     segment: 'form',
+  },
+  {
+    id: 'settings',
+    title: '설정 템플릿',
+    description: 'SettingsScreen · SettingsRow',
+    segment: 'settings',
   },
 ] as const;
 
-/** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under production */
+/** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under another host app */
 export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
   const base = routePrefix.replace(/\/$/, '');
 
@@ -44,5 +38,8 @@ export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
   }));
 }
 
-/** Default routes for standalone `@base/mobile-dev` app (root-mounted). */
-export const devMenuItems = getDevMenuItems('');
+/** Production embed: `app/dev/*` */
+export const embeddedDevMenuItems = getDevMenuItems('/dev');
+
+/** Standalone `apps/dev` (optional) */
+export const standaloneDevMenuItems = getDevMenuItems('');
