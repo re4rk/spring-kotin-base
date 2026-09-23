@@ -1,0 +1,21 @@
+{
+  "name": "@base/mobile-dev-app",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@base/mobile-design-system": "*",
+    "@base/mobile-ui": "*"
+  },
+  "peerDependencies": {
+    "expo-constants": ">=57",
+    "expo-router": ">=6",
+    "react": ">=19",
+    "react-native": ">=0.76",
+    "react-native-safe-area-context": ">=5"
+  }
+}

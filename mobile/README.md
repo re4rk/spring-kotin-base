@@ -1,48 +1,38 @@
 # mobile
 
-Expo (managed) + TypeScript + Expo Router 스캐폴드입니다.  
-모노레포에서 `frontend/`·`backend/`와 같은 레벨에 있습니다. `@base/api` 연동은 아직 없습니다.
+Expo 모노레포.
 
-iOS 26+ **Liquid Glass**(`expo-glass-effect`)는 [`@base/mobile-ui`](packages/ui/)에만 의존합니다. 하단 탭은 [`NativeTabs`](https://docs.expo.dev/router/advanced/native-tabs/)로 시스템 Liquid Glass 탭 바를 사용합니다.
-
-UI는 [`@base/mobile-design-system`](packages/design-system/) (토큰 · 테마 · Text/Button/Surface/Stack)과 [`@base/mobile-ui`](packages/ui/) (무한 스크롤 등 공용 컴포넌트)를 사용합니다. 공용 패키지는 `packages/*` workspace로, 추후 `apps/*`로 앱을 나눠도 동일하게 의존할 수 있습니다.
+```
+mobile/
+  apps/
+    production/     @base/mobile-app   — 프로덕션
+    dev/              @base/mobile-dev   — Dev·QA 전용 (독립 실행)
+  packages/
+    design-system/    @base/mobile-design-system
+    ui/               @base/mobile-ui
+    dev-app/          @base/mobile-dev-app — 데모 화면 (dev + 다른 앱에서 재사용)
+```
 
 ## 실행
 
 ```bash
 cd mobile
 npm install
-npm start
-npm run lint      # ESLint (eslint-config-expo)
+
+npm start              # production
+npm run start:dev      # dev 클라이언트 (Dev 허브)
+
+npm run lint
 npm run typecheck
 ```
 
-그다음:
+## Production → Dev
 
-- `i` — iOS Simulator
-- `a` — Android Emulator
-- QR 코드 — Expo Go (실기기)
+`__DEV__`에서 **설정 → Developer app**은 `base-dev://` scheme으로 **`apps/dev`** 를 엽니다.  
+Dev 앱을 시뮬레이터에 한 번 설치(`npm run start:dev` → Run)해 두어야 합니다.
 
-또는:
+다른 Expo 앱도 `@base/mobile-dev-app`을 의존하고 `openDevApp()` 또는 `getDevMenuItems('/dev')` + 라우트 re-export로 같은 데모를 붙일 수 있습니다.
 
-```bash
-npm run ios
-npm run android
-npm run web
-```
+## API URL
 
-## API URL (나중용)
-
-`.env.example`을 `.env`로 복사하세요.
-
-| 환경 | `EXPO_PUBLIC_API_URL` |
-|------|------------------------|
-| iOS Simulator | `http://localhost:8080` |
-| 실기기 / Android Emulator | `http://<Mac-LAN-IP>:8080` |
-
-실기기에서는 Mac과 같은 Wi‑Fi에 있어야 하고, `localhost`는 기기 자신을 가리키므로 LAN IP를 써야 합니다.
-
-## 앱 식별자
-
-- name / slug: `base`
-- iOS bundle / Android package: `com.ark.base`
+`apps/production/.env.example` → `.env`

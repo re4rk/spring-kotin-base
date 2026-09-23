@@ -1,14 +1,14 @@
 import { Image, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, Surface, Text, useTheme } from '@base/mobile-design-system';
-
 import { InfiniteScrollView, useInfiniteScroll } from '@base/mobile-ui';
-import { liquidGlassBackgroundSource } from '@/constants/screenBackground';
-import { fetchFeedPage, type FeedItem } from '@/lib/mockFeed';
+
+import { liquidGlassBackgroundSource } from '../constants/screenBackground';
+import { fetchFeedPage, type FeedItem } from '../lib/mockFeed';
 
 const PAGE_SIZE = 16;
 
-export default function FeedScreen() {
+export function FeedDemoScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -36,7 +36,7 @@ export default function FeedScreen() {
               Feed
             </Text>
             <Text variant="body" tone="onGlassMuted">
-              아래로 스크롤하면 더 불러옵니다. 당겨서 새로고침할 수 있습니다.
+              mockFeed · 페이지네이션 · pull-to-refresh
             </Text>
           </Stack>
         }

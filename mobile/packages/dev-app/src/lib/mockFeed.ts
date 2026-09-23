@@ -14,7 +14,6 @@ function delay(ms: number) {
   });
 }
 
-/** Placeholder paginated feed until `@base/api` is wired. */
 export async function fetchFeedPage(page: number, pageSize: number): Promise<FeedItem[]> {
   await delay(MOCK_LATENCY_MS);
 
