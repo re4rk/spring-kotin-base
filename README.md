@@ -1,6 +1,6 @@
 # base
 
-모노레포: `frontend/` · `backend/` · `deployment/`
+모노레포: `frontend/` · `backend/` · `mobile/` · `deployment/`
 
 ## 로컬 개발
 
@@ -14,9 +14,11 @@ cp backend/.env.example backend/.env
 # 3. 실행
 cd backend && ./gradlew :api:bootRun
 cd frontend && npm install && npm run dev
+cd mobile && npm install && npm start
 ```
 
-Frontend 추가 설정이 필요하면 `frontend/.env.example`을 참고해 `.env.local`을 만드세요.
+Frontend 추가 설정이 필요하면 `frontend/.env.example`을 참고해 `.env.local`을 만드세요.  
+Mobile은 `mobile/.env.example`을 참고하세요 (현재 스캐폴드 — API 연동 전).
 
 ## 환경변수
 
@@ -26,5 +28,7 @@ Frontend 추가 설정이 필요하면 `frontend/.env.example`을 참고해 `.en
 | `backend/.env` | X | 로컬 시크릿 (gitignore) |
 | `frontend/.env.example` | O | Vite 공개 변수 문서 |
 | `frontend/.env.local` | X | 로컬 override (gitignore) |
+| `mobile/.env.example` | O | Expo 공개 변수 문서 |
+| `mobile/.env` | X | 로컬 override (gitignore) |
 
 운영(K8s)은 `deployment/k8s/configmap.yaml` + GitHub Secrets를 사용합니다. 자세한 내용은 [deployment/DEPLOYMENT.md](deployment/DEPLOYMENT.md)를 참고하세요.
