@@ -24,6 +24,12 @@ const demoDefinitions = [
     description: 'SettingsScreen · SettingsRow',
     segment: 'settings',
   },
+  {
+    id: 'menu',
+    title: '메뉴 (오버레이)',
+    description: 'NativeMenu (@expo/ui) · PopoverMenu',
+    segment: 'menu',
+  },
 ] as const;
 
 /** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under another host app */

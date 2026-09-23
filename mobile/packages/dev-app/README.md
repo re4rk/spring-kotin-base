@@ -17,11 +17,12 @@ import { isDevMenuEnabled, navigateToDevHub } from '@base/mobile-dev-app';
 ) : null}
 ```
 
-## Dev 메뉴 (3)
+## Dev 메뉴 (4)
 
 - `/dev/design-components` — 디자인 컴포넌트
 - `/dev/form` — 폼 템플릿
 - `/dev/settings` — 설정 템플릿
+- `/dev/menu` — 오버레이 메뉴 (수정 · 삭제)
 
 ## Standalone `apps/dev` (선택)
 

@@ -46,6 +46,42 @@ import { FormScreen, FormSection, FormField, FormActions } from '@base/mobile-ui
 </FormScreen>
 ```
 
+네이티브 메뉴 (iOS SwiftUI Menu):
+
+```tsx
+import { NativeMenu } from '@base/mobile-ui';
+
+<NativeMenu
+  actions={[
+    { id: 'edit', label: '수정' },
+    { id: 'delete', label: '삭제', destructive: true },
+  ]}
+  onAction={(id) => …}
+>
+  <Pressable><Text>⋯</Text></Pressable>
+</NativeMenu>
+```
+
+팝오버 메뉴 (JS fallback · Glass):
+
+```tsx
+import { PopoverMenu, usePopoverMenu } from '@base/mobile-ui';
+
+const popover = usePopoverMenu();
+
+anchorRef.current?.measureInWindow((x, y, width, height) => {
+  popover.openAtAnchor({ x, y, width, height });
+});
+
+<PopoverMenu
+  {...popover.menuProps}
+  actions={[
+    { label: '수정', onPress: edit },
+    { label: '삭제', destructive: true, onPress: remove },
+  ]}
+/>
+```
+
 설정 화면 템플릿:
 
 ```tsx

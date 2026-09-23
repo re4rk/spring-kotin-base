@@ -11,6 +11,14 @@ export type {
   FormSectionProps,
 } from './components/form';
 
+export { NativeMenu, PopoverMenu, useOverlayMenu, usePopoverMenu } from './components/menu';
+export type {
+  NativeMenuAction,
+  NativeMenuProps,
+  PopoverMenuAction,
+  PopoverMenuAnchor,
+} from './components/menu';
+
 export {
   SettingsRow,
   SettingsScreen,
