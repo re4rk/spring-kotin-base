@@ -36,11 +36,11 @@ export default function TabLayout() {
           md="list"
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="two" disableTransparentOnScrollEdge>
-        <NativeTabs.Trigger.Label>About</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="settings" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          sf={{ default: 'info.circle', selected: 'info.circle.fill' }}
-          md="info"
+          sf={{ default: 'gearshape', selected: 'gearshape.fill' }}
+          md="settings"
         />
       </NativeTabs.Trigger>
     </NativeTabs>

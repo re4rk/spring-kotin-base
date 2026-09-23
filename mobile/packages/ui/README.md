@@ -8,7 +8,7 @@ Expo 앱 여러 개가 공유하는 **React Native UI·훅** 패키지입니다.
 src/
   hooks/       useInfiniteScroll (페이지네이션 상태)
   glass/       isLiquidGlassReady, useGlassTone (expo-glass-effect)
-  components/  GlassSurface, InfiniteScrollView, LiquidGlassScreen
+  components/  form/*, settings/*, GlassSurface, InfiniteScrollView, LiquidGlassScreen
 ```
 
 `expo-glass-effect`는 이 패키지 **dependencies**에만 둡니다. Expo 앱 루트 `package.json`에는 넣지 않아도 workspace 설치 시 hoisting 됩니다.
@@ -31,6 +31,31 @@ const infinite = useInfiniteScroll({
   keyExtractor={(item) => item.id}
   renderItem={({ item }) => <Row item={item} />}
 />
+```
+
+폼 템플릿:
+
+```tsx
+import { FormScreen, FormSection, FormField, FormActions } from '@base/mobile-ui';
+
+<FormScreen title="프로필" subtitle="…">
+  <FormSection title="기본">
+    <FormField label="이름" required value={name} onChangeText={setName} />
+  </FormSection>
+  <FormActions primaryLabel="저장" onPrimaryPress={submit} />
+</FormScreen>
+```
+
+설정 화면 템플릿:
+
+```tsx
+import { SettingsScreen, SettingsSection, SettingsRow } from '@base/mobile-ui';
+
+<SettingsScreen subtitle="…">
+  <SettingsSection title="일반">
+    <SettingsRow label="알림" switch={{ value, onValueChange: setValue }} showSeparator={false} />
+  </SettingsSection>
+</SettingsScreen>
 ```
 
 다른 앱에서 쓰려면 workspace에 `"@base/mobile-ui": "*"`를 추가하고 Metro `watchFolders`에 `packages/`가 포함되면 됩니다.
