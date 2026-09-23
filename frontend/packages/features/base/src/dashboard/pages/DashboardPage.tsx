@@ -29,6 +29,33 @@ export function DashboardPage() {
         <VStack gap="x4">
           <VStack gap="x1">
             <Text as="h4" textStyle="t7Bold">
+              블로그
+            </Text>
+            <Text as="p" textStyle="t4Regular" color="fg.neutralMuted">
+              게시된 글을 읽고 새 글을 작성할 수 있습니다.
+            </Text>
+          </VStack>
+          <HStack gap="x3" flexWrap="wrap">
+            <ActionButton variant="brandSolid" onClick={() => navigate('/posts')}>
+              글 목록
+            </ActionButton>
+            <ActionButton variant="neutralWeak" onClick={() => navigate('/posts/new')}>
+              글 작성
+            </ActionButton>
+          </HStack>
+        </VStack>
+      </Box>
+
+      <Box
+        bg="bg.layerDefault"
+        borderWidth={1}
+        borderColor="stroke.neutralMuted"
+        borderRadius="r3"
+        p="x6"
+      >
+        <VStack gap="x4">
+          <VStack gap="x1">
+            <Text as="h4" textStyle="t7Bold">
               상품
             </Text>
             <Text as="p" textStyle="t4Regular" color="fg.neutralMuted">
