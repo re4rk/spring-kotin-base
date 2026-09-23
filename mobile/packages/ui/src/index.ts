@@ -14,7 +14,11 @@ export type {
 export { NativeMenu } from './components/menu';
 export type { NativeMenuAction, NativeMenuProps } from './components/menu';
 
+export { nativeBrandFromTheme, useNativeBrand } from './brand';
+export type { NativeBrand } from './brand';
+
 export {
+  BrandedNativeHost,
   NativeBottomSheet,
   NativeBottomSheetContent,
   NativeBottomSheetModal,
@@ -27,6 +31,7 @@ export {
   NativeSlider,
 } from './components/native';
 export type {
+  BrandedNativeHostProps,
   NativeBottomSheetContentProps,
   NativeBottomSheetModalProps,
   NativeBottomSheetProps,

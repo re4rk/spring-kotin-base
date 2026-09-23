@@ -61,6 +61,18 @@ import { FormScreen, FormSection, FormField, FormActions } from '@base/mobile-ui
 
 community **8종**은 위로 커버됩니다. `@expo/ui/swift-ui` · `jetpack-compose`는 Host/Modifier 기반 별도 API입니다.
 
+### 브랜드 + 네이티브
+
+`DesignSystemProvider` 안에서 `useNativeBrand()`가 DS `interactive.primary` 등을 네이티브 tint로 매핑합니다. `NativeSlider` · `NativeSegmentedControl` · `NativeDateTimePicker`는 prop을 생략하면 자동 적용됩니다. SwiftUI/Compose 블록은 `BrandedNativeHost`(`seedColor`)로 감쌉니다.
+
+```tsx
+import { useNativeBrand, BrandedNativeHost, NativeSlider } from '@base/mobile-ui';
+
+const brand = useNativeBrand();
+<NativeSlider value={0.5} onValueChange={setV} />
+<BrandedNativeHost matchContents>{/* @expo/ui/swift-ui children */}</BrandedNativeHost>
+```
+
 Dev 앱에서 **설정 → 컴포넌트 & 템플릿 → Dev → 네이티브 UI** (`/dev/native-ui`)로 확인할 수 있습니다.
 
 네이티브 메뉴 (iOS SwiftUI Menu):

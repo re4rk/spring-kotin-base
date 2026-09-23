@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@base/mobile-design-system": "*",
-    "@base/mobile-ui": "*"
+    "@base/mobile-ui": "*",
+    "@expo/ui": "~57.0.19"
   },
   "peerDependencies": {
     "expo-constants": ">=57",

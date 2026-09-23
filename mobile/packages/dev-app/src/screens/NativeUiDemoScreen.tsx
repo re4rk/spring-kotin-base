@@ -12,9 +12,12 @@ import {
   NativeSlider,
   SettingsScreen,
   SettingsSection,
+  useNativeBrand,
   type NativeBottomSheetRef,
   type NativePagerViewRef,
 } from '@base/mobile-ui';
+
+import { NativeBrandHostDemo } from '../components/NativeBrandHostDemo';
 
 const PICKER_ITEMS = [
   { label: '사과', value: 'apple' },
@@ -28,6 +31,7 @@ const PAGER_PAGE_COUNT = 3;
 
 export function NativeUiDemoScreen() {
   const theme = useTheme();
+  const brand = useNativeBrand();
   const sheetRef = useRef<NativeBottomSheetRef>(null);
   const pagerRef = useRef<NativePagerViewRef>(null);
 
@@ -48,8 +52,19 @@ export function NativeUiDemoScreen() {
     <NativeBottomSheetProvider>
       <SettingsScreen
         title="네이티브 UI"
-        subtitle="@expo/ui community drop-ins · @base/mobile-ui 래퍼">
-        <SettingsSection title="Slider" footer="NativeSlider → @expo/ui/community/slider">
+        subtitle="@expo/ui community · DS accent 자동 적용">
+        <SettingsSection
+          title="브랜드"
+          footer="useNativeBrand() · Native* 기본 tint · swift-ui/Compose는 BrandedNativeHost">
+          <Text variant="body" tone="secondary">
+            accent (interactive.primary): {brand.accent}
+          </Text>
+          <View style={{ marginTop: theme.spacing.x3 }}>
+            <NativeBrandHostDemo />
+          </View>
+        </SettingsSection>
+
+        <SettingsSection title="Slider" footer="minimumTrackTintColor · thumb = DS primary (override 가능)">
           <Text variant="body" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>
             값: {sliderValue.toFixed(2)}
           </Text>

@@ -1,3 +1,6 @@
+export { BrandedNativeHost } from './BrandedNativeHost';
+export type { BrandedNativeHostProps } from './BrandedNativeHost.types';
+
 export { NativeBottomSheet, NativeBottomSheetContent, NativeBottomSheetModal, NativeBottomSheetProvider } from './NativeBottomSheet';
 export type {
   NativeBottomSheetContentProps,
