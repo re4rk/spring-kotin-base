@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { AvatarPlaceholder, Badge, HStack, Text, useTheme } from '@base/mobile-design-system';
+import { useRouter } from 'expo-router';
+import { AvatarPlaceholder, Badge, HStack, useTheme } from '@base/mobile-design-system';
 import {
   FormActions,
   FormField,
@@ -8,7 +9,9 @@ import {
   FormSection,
   NativeDateTimePicker,
   NativeField,
+  NativeHeaderTextButton,
   NativePicker,
+  useNativeHeaderScreen,
 } from '@base/mobile-ui';
 
 const ROLES = [
@@ -19,14 +22,27 @@ const ROLES = [
 
 export function ProfileExampleScreen() {
   const theme = useTheme();
+  const router = useRouter();
   const [name, setName] = useState('김민수');
   const [handle, setHandle] = useState('minsu.k');
   const [bio, setBio] = useState('모바일 UI 실험 중');
   const [role, setRole] = useState<(typeof ROLES)[number]['value']>('reader');
   const [birthday, setBirthday] = useState(() => new Date(1995, 2, 15));
 
+  const save = useCallback(
+    () => Alert.alert('저장됨', `${name} · @${handle} · ${role}`),
+    [name, handle, role],
+  );
+
+  const headerRight = useCallback(() => <NativeHeaderTextButton label="저장" onPress={save} />, [save]);
+
+  useNativeHeaderScreen({
+    title: '프로필',
+    headerRight,
+  });
+
   return (
-    <FormScreen title="프로필" subtitle="Form + NativeField · 실제 편집 흐름 예시">
+    <FormScreen>
       <View style={{ alignItems: 'center', marginBottom: theme.spacing.x6 }}>
         <AvatarPlaceholder size={88} initials="KM" />
         <HStack gap="x2" style={{ marginTop: theme.spacing.x3 }}>
@@ -75,12 +91,7 @@ export function ProfileExampleScreen() {
         />
       </FormSection>
 
-      <FormActions
-        primaryLabel="저장"
-        onPrimaryPress={() => Alert.alert('저장됨', `${name} · @${handle} · ${role}`)}
-        secondaryLabel="취소"
-        onSecondaryPress={() => Alert.alert('취소', '변경 사항을 버렸습니다.')}
-      />
+      <FormActions secondaryLabel="취소" onSecondaryPress={() => router.back()} />
     </FormScreen>
   );
 }

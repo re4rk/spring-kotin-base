@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { useCallback } from 'react';
+import { Alert, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Badge,
@@ -17,8 +18,13 @@ import {
   VStack,
   type TextVariant,
 } from '@base/mobile-design-system';
-import { ListRow } from '@base/mobile-ui';
-import { GlassSurface, useGlassTone } from '@base/mobile-ui';
+import {
+  GlassSurface,
+  ListRow,
+  NativeHeaderTextButton,
+  useGlassTone,
+  useNativeHeaderScreen,
+} from '@base/mobile-ui';
 
 const typographyVariants = Object.keys(textVariants) as TextVariant[];
 
@@ -26,6 +32,21 @@ export function DesignComponentsDemoScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { primary: glassTone, muted: glassMuted } = useGlassTone();
+
+  const headerRight = useCallback(
+    () => (
+      <NativeHeaderTextButton
+        label="안내"
+        onPress={() => Alert.alert('Native header', 'headerRight · UINavigationBar / Material toolbar')}
+      />
+    ),
+    [],
+  );
+
+  useNativeHeaderScreen({
+    title: '디자인',
+    headerRight,
+  });
 
   return (
     <ScrollView
@@ -39,9 +60,18 @@ export function DesignComponentsDemoScreen() {
       keyboardShouldPersistTaps="handled">
       <ScreenHeader
         title="Design Components"
-        subtitle="@base/mobile-design-system · @base/mobile-ui patterns"
+        subtitle="상단 바 = Expo Router 네이티브 헤더 (useNativeHeaderScreen)"
         style={{ marginBottom: theme.spacing.x2 }}
       />
+
+      <Section title="Native header · headerRight">
+        <Surface variant="default" radius="xl" padding="x5">
+          <Text variant="body" tone="secondary">
+            우측 상단 「안내」는 NativeHeaderTextButton입니다. iOS/Android 시스템 navigation bar에
+            그려집니다.
+          </Text>
+        </Surface>
+      </Section>
 
       <Section title="Typography">
         <Surface variant="elevated" radius="xl" padding="x5">
@@ -116,7 +146,7 @@ export function DesignComponentsDemoScreen() {
               elevated
             </Text>
           </Surface>
-          <Surface variant="glassFallback" radius="lg" padding="x4">
+          <Surface variant="glassFallback" radius="lg" padding="x4" bordered={false}>
             <Text variant="body" tone="onSurface">
               glassFallback
             </Text>

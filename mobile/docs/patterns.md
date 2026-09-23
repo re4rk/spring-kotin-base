@@ -14,6 +14,7 @@
 | 아이콘 탭 | `IconButton` | 44pt 터치 · ghost / filled |
 | 카드 | `Surface` | default / elevated / glassFallback |
 | CTA | `Button` | primary / secondary / ghost |
+| 상단 바 | `useNativeHeaderScreen` · `NativeHeaderTextButton` | Expo Router **네이티브** stack header (DS TopNavigation ❌) |
 
 ## Mobile UI (`@base/mobile-ui`)
 

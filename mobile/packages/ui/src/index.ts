@@ -35,6 +35,16 @@ export { nativeBrandFromTheme, useNativeBrand } from './brand';
 export type { NativeBrand } from './brand';
 
 export {
+  createNativeHeaderOptions,
+  NativeHeaderTextButton,
+  useNativeHeaderScreen,
+} from './navigation';
+export type {
+  NativeHeaderOptionsConfig,
+  NativeHeaderTextButtonProps,
+} from './navigation';
+
+export {
   BrandedNativeHost,
   NativeBottomSheet,
   NativeBottomSheetContent,
