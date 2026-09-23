@@ -55,7 +55,11 @@ import { FormScreen, FormSection, FormField, FormActions } from '@base/mobile-ui
 | `NativePicker` | `community/picker` (`items` 배열 API) |
 | `NativeDateTimePicker` | `community/datetime-picker` |
 | `NativeBottomSheet` / `NativeBottomSheetModal` | `community/bottom-sheet` |
+| `NativePagerView` | `community/pager-view` |
+| `NativeMaskedView` | `community/masked-view` |
 | `NativeMenu` | `community/menu` |
+
+community **8종**은 위로 커버됩니다. `@expo/ui/swift-ui` · `jetpack-compose`는 Host/Modifier 기반 별도 API입니다.
 
 Dev 앱에서 **설정 → 컴포넌트 & 템플릿 → Dev → 네이티브 UI** (`/dev/native-ui`)로 확인할 수 있습니다.
 
@@ -73,26 +77,6 @@ import { NativeMenu } from '@base/mobile-ui';
 >
   <Pressable><Text>⋯</Text></Pressable>
 </NativeMenu>
-```
-
-팝오버 메뉴 (JS fallback · Glass):
-
-```tsx
-import { PopoverMenu, usePopoverMenu } from '@base/mobile-ui';
-
-const popover = usePopoverMenu();
-
-anchorRef.current?.measureInWindow((x, y, width, height) => {
-  popover.openAtAnchor({ x, y, width, height });
-});
-
-<PopoverMenu
-  {...popover.menuProps}
-  actions={[
-    { label: '수정', onPress: edit },
-    { label: '삭제', destructive: true, onPress: remove },
-  ]}
-/>
 ```
 
 설정 화면 템플릿:

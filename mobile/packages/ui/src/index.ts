@@ -11,13 +11,8 @@ export type {
   FormSectionProps,
 } from './components/form';
 
-export { NativeMenu, PopoverMenu, useOverlayMenu, usePopoverMenu } from './components/menu';
-export type {
-  NativeMenuAction,
-  NativeMenuProps,
-  PopoverMenuAction,
-  PopoverMenuAnchor,
-} from './components/menu';
+export { NativeMenu } from './components/menu';
+export type { NativeMenuAction, NativeMenuProps } from './components/menu';
 
 export {
   NativeBottomSheet,
@@ -25,6 +20,8 @@ export {
   NativeBottomSheetModal,
   NativeBottomSheetProvider,
   NativeDateTimePicker,
+  NativeMaskedView,
+  NativePagerView,
   NativePicker,
   NativeSegmentedControl,
   NativeSlider,
@@ -35,6 +32,9 @@ export type {
   NativeBottomSheetProps,
   NativeBottomSheetRef,
   NativeDateTimePickerProps,
+  NativeMaskedViewProps,
+  NativePagerViewProps,
+  NativePagerViewRef,
   NativePickerItem,
   NativePickerProps,
   NativeSegmentedControlProps,

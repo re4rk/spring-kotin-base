@@ -26,14 +26,14 @@ const demoDefinitions = [
   },
   {
     id: 'menu',
-    title: '메뉴 (오버레이)',
-    description: 'NativeMenu (@expo/ui) · PopoverMenu',
+    title: '메뉴',
+    description: 'NativeMenu (@expo/ui/community/menu)',
     segment: 'menu',
   },
   {
     id: 'native-ui',
     title: '네이티브 UI',
-    description: 'Slider · SegmentedControl · Picker · DateTime · BottomSheet',
+    description: 'Slider · Picker · PagerView · MaskedView · BottomSheet · …',
     segment: 'native-ui',
   },
 ] as const;

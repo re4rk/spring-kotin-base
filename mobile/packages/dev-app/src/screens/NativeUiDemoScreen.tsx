@@ -1,16 +1,19 @@
 import { useRef, useState } from 'react';
-import { Alert, Platform, Pressable, View } from 'react-native';
+import { Alert, Platform, Pressable, Text as RNText, View } from 'react-native';
 import { Button, Text, useTheme } from '@base/mobile-design-system';
 import {
   NativeBottomSheetModal,
   NativeBottomSheetProvider,
   NativeDateTimePicker,
+  NativeMaskedView,
+  NativePagerView,
   NativePicker,
   NativeSegmentedControl,
   NativeSlider,
   SettingsScreen,
   SettingsSection,
   type NativeBottomSheetRef,
+  type NativePagerViewRef,
 } from '@base/mobile-ui';
 
 const PICKER_ITEMS = [
@@ -21,15 +24,25 @@ const PICKER_ITEMS = [
 
 const SEGMENTS = ['전체', '초안', '게시'];
 
+const PAGER_PAGE_COUNT = 3;
+
 export function NativeUiDemoScreen() {
   const theme = useTheme();
   const sheetRef = useRef<NativeBottomSheetRef>(null);
+  const pagerRef = useRef<NativePagerViewRef>(null);
 
   const [sliderValue, setSliderValue] = useState(0.35);
   const [segmentIndex, setSegmentIndex] = useState(0);
   const [pickerValue, setPickerValue] = useState<(typeof PICKER_ITEMS)[number]['value']>('apple');
   const [pickedDate, setPickedDate] = useState(() => new Date());
   const [showAndroidDialogPicker, setShowAndroidDialogPicker] = useState(false);
+  const [pagerIndex, setPagerIndex] = useState(0);
+
+  const pagerColors = [
+    theme.colors.interactive.primary,
+    theme.colors.interactive.secondary,
+    theme.colors.border.default,
+  ];
 
   return (
     <NativeBottomSheetProvider>
@@ -58,6 +71,73 @@ export function NativeUiDemoScreen() {
           <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x2 }}>
             선택: {SEGMENTS[segmentIndex]}
           </Text>
+        </SettingsSection>
+
+        <SettingsSection
+          title="PagerView"
+          footer={
+            Platform.OS === 'web'
+              ? 'Web: ScrollView paging fallback.'
+              : 'react-native-pager-view 호환 · ref.setPage()'
+          }>
+          <NativePagerView
+            ref={pagerRef}
+            style={{ height: 112, borderRadius: theme.radius.lg, overflow: 'hidden' }}
+            initialPage={0}
+            onPageSelected={(event) => setPagerIndex(event.nativeEvent.position)}>
+            {pagerColors.map((backgroundColor, index) => (
+              <View
+                key={index}
+                style={{
+                  flex: 1,
+                  backgroundColor,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  minHeight: 112,
+                }}>
+                <Text variant="title" tone="inverse">
+                  Page {index + 1}
+                </Text>
+              </View>
+            ))}
+          </NativePagerView>
+          <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x2 }}>
+            현재: {pagerIndex + 1} / {PAGER_PAGE_COUNT}
+          </Text>
+          <View style={{ marginTop: theme.spacing.x2 }}>
+            <Button
+              label="다음 페이지 (setPage)"
+              variant="secondary"
+              onPress={() => {
+                const next = (pagerIndex + 1) % PAGER_PAGE_COUNT;
+                pagerRef.current?.setPage(next);
+                setPagerIndex(next);
+              }}
+            />
+          </View>
+        </SettingsSection>
+
+        <SettingsSection title="MaskedView" footer="@react-native-masked-view/masked-view 호환">
+          <NativeMaskedView
+            style={{ height: 72, width: '100%' }}
+            maskElement={
+              <View
+                style={{
+                  flex: 1,
+                  backgroundColor: '#000',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                <RNText style={{ color: '#fff', fontSize: 36, fontWeight: '800' }}>MASK</RNText>
+              </View>
+            }>
+            <View
+              style={{
+                flex: 1,
+                backgroundColor: theme.colors.interactive.primary,
+              }}
+            />
+          </NativeMaskedView>
         </SettingsSection>
 
         <SettingsSection title="Picker">

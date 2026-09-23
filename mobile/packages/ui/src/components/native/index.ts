@@ -9,8 +9,14 @@ export type {
 export { NativeDateTimePicker } from './NativeDateTimePicker';
 export type { NativeDateTimePickerProps } from './NativeDateTimePicker';
 
+export { NativeMaskedView } from './NativeMaskedView';
+export type { NativeMaskedViewProps } from './NativeMaskedView';
+
 export { NativeMenu } from './NativeMenu';
 export type { NativeMenuAction, NativeMenuProps } from './NativeMenu';
+
+export { NativePagerView } from './NativePagerView';
+export type { NativePagerViewProps, NativePagerViewRef } from './NativePagerView';
 
 export { NativePicker } from './NativePicker';
 export type { NativePickerItem, NativePickerProps } from './NativePicker';
