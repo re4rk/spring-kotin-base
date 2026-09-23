@@ -1,13 +1,15 @@
-import { LiquidGlassScreen, isLiquidGlassReady } from '@/components/LiquidGlassScreen';
+import { liquidGlassBackgroundSource } from '@/constants/screenBackground';
 import { Stack, Text } from '@base/mobile-design-system';
+import { LiquidGlassScreen, useGlassTone } from '@base/mobile-ui';
 
 export default function AboutScreen() {
-  const glassReady = isLiquidGlassReady();
-  const tone = glassReady ? 'onGlass' : 'onSurface';
-  const muted = glassReady ? 'onGlassMuted' : 'onSurfaceMuted';
+  const { glassReady, primary: tone, muted } = useGlassTone();
 
   return (
-    <LiquidGlassScreen title="About" subtitle="base mobile">
+    <LiquidGlassScreen
+      title="About"
+      subtitle="base mobile"
+      backgroundSource={liquidGlassBackgroundSource}>
       <Stack gap="x3" align="center">
         <Text variant="body" tone={tone} style={{ textAlign: 'center' }}>
           스택: Expo · TypeScript · Expo Router · NativeTabs · Design System

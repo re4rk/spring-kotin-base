@@ -3,10 +3,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, Surface, Text, useTheme } from '@base/mobile-design-system';
 
 import { InfiniteScrollView, useInfiniteScroll } from '@base/mobile-ui';
+import { liquidGlassBackgroundSource } from '@/constants/screenBackground';
 import { fetchFeedPage, type FeedItem } from '@/lib/mockFeed';
-
-const BACKGROUND_URI =
-  'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=1800&fit=crop';
 
 const PAGE_SIZE = 16;
 
@@ -21,7 +19,7 @@ export default function FeedScreen() {
 
   return (
     <View style={styles.root}>
-      <Image source={{ uri: BACKGROUND_URI }} style={styles.background} accessibilityIgnoresInvertColors />
+      <Image source={liquidGlassBackgroundSource} style={styles.background} accessibilityIgnoresInvertColors />
       <View style={[styles.scrim, { backgroundColor: theme.colors.background.scrim }]} />
 
       <InfiniteScrollView

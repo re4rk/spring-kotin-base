@@ -7,15 +7,19 @@ Expo 앱 여러 개가 공유하는 **React Native UI·훅** 패키지입니다.
 ```
 src/
   hooks/       useInfiniteScroll (페이지네이션 상태)
-  components/  InfiniteScrollView (FlatList + refresh / footer)
+  glass/       isLiquidGlassReady, useGlassTone (expo-glass-effect)
+  components/  GlassSurface, InfiniteScrollView, LiquidGlassScreen
 ```
+
+`expo-glass-effect`는 이 패키지 **dependencies**에만 둡니다. Expo 앱 루트 `package.json`에는 넣지 않아도 workspace 설치 시 hoisting 됩니다.
 
 앱별 화면·API·mock 데이터는 각 Expo 앱(`mobile/app/` 또는 추후 `mobile/apps/*`)에 둡니다.
 
 ## 사용
 
 ```tsx
-import { InfiniteScrollView, useInfiniteScroll } from '@base/mobile-ui';
+import { InfiniteScrollView, LiquidGlassScreen, useInfiniteScroll } from '@base/mobile-ui';
+import { useGlassTone } from '@base/mobile-ui';
 
 const infinite = useInfiniteScroll({
   pageSize: 16,

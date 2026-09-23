@@ -8,10 +8,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@base/mobile-design-system": "*"
+    "@base/mobile-design-system": "*",
+    "expo-glass-effect": "~57.0.3"
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-native": ">=0.76"
+    "react-native": ">=0.76",
+    "react-native-safe-area-context": ">=5"
   }
 }

@@ -1,13 +1,15 @@
-import { LiquidGlassScreen, isLiquidGlassReady } from '@/components/LiquidGlassScreen';
+import { liquidGlassBackgroundSource } from '@/constants/screenBackground';
 import { Stack, Text } from '@base/mobile-design-system';
+import { LiquidGlassScreen, useGlassTone } from '@base/mobile-ui';
 
 export default function HomeScreen() {
-  const glassReady = isLiquidGlassReady();
-  const bodyTone = glassReady ? 'onGlass' : 'onSurface';
-  const mutedTone = glassReady ? 'onGlassMuted' : 'onSurfaceMuted';
+  const { primary: bodyTone, muted: mutedTone } = useGlassTone();
 
   return (
-    <LiquidGlassScreen title="base" subtitle="Expo · Liquid Glass">
+    <LiquidGlassScreen
+      title="base"
+      subtitle="Expo · Liquid Glass"
+      backgroundSource={liquidGlassBackgroundSource}>
       <Stack gap="x4" align="center">
         <Text variant="body" tone={bodyTone} style={{ textAlign: 'center' }}>
           모노레포 `mobile/` 패키지입니다. `frontend/`·`backend/`와 같은 레벨에 있으며, iOS
