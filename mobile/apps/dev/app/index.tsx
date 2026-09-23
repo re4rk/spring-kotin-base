@@ -1,5 +1,5 @@
-import { DevHubScreen, standaloneDevMenuItems } from '@base/mobile-dev-app';
+import { Redirect } from 'expo-router';
 
-export default function DevHubRoute() {
-  return <DevHubScreen menuItems={standaloneDevMenuItems} />;
+export default function DevAppIndex() {
+  return <Redirect href="/(tabs)/design-system" />;
 }

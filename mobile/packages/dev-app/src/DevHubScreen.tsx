@@ -5,14 +5,22 @@ import { embeddedDevMenuItems, type DevMenuItem } from './devMenuItems';
 
 export type DevHubScreenProps = {
   menuItems?: DevMenuItem[];
+  title?: string;
+  subtitle?: string;
+  sectionFooter?: string;
 };
 
-export function DevHubScreen({ menuItems = embeddedDevMenuItems }: DevHubScreenProps) {
+export function DevHubScreen({
+  menuItems = embeddedDevMenuItems,
+  title = 'Dev',
+  subtitle = '템플릿 · 예시 · @expo/ui',
+  sectionFooter = '다른 Expo 앱은 @base/mobile-dev-app + getDevMenuItems()로 동일 목록을 쓸 수 있습니다.',
+}: DevHubScreenProps) {
   const router = useRouter();
 
   return (
-    <SettingsScreen title="Dev" subtitle="템플릿 · 예시 화면 · @expo/ui · 디자인">
-      <SettingsSection title="목록" footer="다른 Expo 앱은 @base/mobile-dev-app + getDevMenuItems()로 동일 목록을 쓸 수 있습니다.">
+    <SettingsScreen title={title} subtitle={subtitle}>
+      <SettingsSection title="목록" footer={sectionFooter}>
         {menuItems.map((item, index) => (
           <SettingsRow
             key={item.id}

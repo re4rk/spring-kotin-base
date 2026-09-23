@@ -71,13 +71,13 @@ const exampleDefinitions = [
   },
 ] as const;
 
-const allDefinitions = [...demoDefinitions, ...exampleDefinitions];
-
-/** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under another host app */
-export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
+function mapDefinitions(
+  definitions: readonly { id: string; title: string; description: string; segment: string }[],
+  routePrefix: string,
+): DevMenuItem[] {
   const base = routePrefix.replace(/\/$/, '');
 
-  return allDefinitions.map((item) => ({
+  return definitions.map((item) => ({
     id: item.id,
     title: item.title,
     description: item.description,
@@ -85,8 +85,25 @@ export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
   }));
 }
 
+/** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under production */
+export function getDevDesignSystemMenuItems(routePrefix = ''): DevMenuItem[] {
+  return mapDefinitions(demoDefinitions, routePrefix);
+}
+
+export function getDevExampleMenuItems(routePrefix = ''): DevMenuItem[] {
+  return mapDefinitions(exampleDefinitions, routePrefix);
+}
+
+export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
+  return [...getDevDesignSystemMenuItems(routePrefix), ...getDevExampleMenuItems(routePrefix)];
+}
+
 /** Production embed: `app/dev/*` */
+export const embeddedDevDesignSystemMenuItems = getDevDesignSystemMenuItems('/dev');
+export const embeddedDevExampleMenuItems = getDevExampleMenuItems('/dev');
 export const embeddedDevMenuItems = getDevMenuItems('/dev');
 
-/** Standalone `apps/dev` (optional) */
+/** Standalone `apps/dev` */
+export const standaloneDevDesignSystemMenuItems = getDevDesignSystemMenuItems('');
+export const standaloneDevExampleMenuItems = getDevExampleMenuItems('');
 export const standaloneDevMenuItems = getDevMenuItems('');

@@ -1,11 +1,5 @@
-import { Stack } from 'expo-router';
-import { DevHubScreen } from '@base/mobile-dev-app';
+import { Redirect } from 'expo-router';
 
-export default function DevHubRoute() {
-  return (
-    <>
-      <Stack.Screen options={{ title: 'Dev' }} />
-      <DevHubScreen />
-    </>
-  );
+export default function DevIndexRedirect() {
+  return <Redirect href="/dev/(tabs)/design-system" />;
 }
