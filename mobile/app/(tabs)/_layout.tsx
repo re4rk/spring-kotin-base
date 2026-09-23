@@ -29,6 +29,13 @@ export default function TabLayout() {
           md="home"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="feed" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>Feed</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'list.bullet', selected: 'list.bullet' }}
+          md="list"
+        />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="two" disableTransparentOnScrollEdge>
         <NativeTabs.Trigger.Label>About</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

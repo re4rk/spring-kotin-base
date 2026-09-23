@@ -7,6 +7,7 @@
   ],
   "dependencies": {
     "@base/mobile-design-system": "*",
+    "@base/mobile-ui": "*",
     "expo": "~57.0.24",
     "expo-constants": "~57.0.19",
     "expo-font": "~57.0.4",
