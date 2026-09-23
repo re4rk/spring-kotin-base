@@ -21,3 +21,4 @@ export { NotificationsExampleScreen } from './screens/examples/NotificationsExam
 export { ProfileExampleScreen } from './screens/examples/ProfileExampleScreen';
 export { QuickActionsExampleScreen } from './screens/examples/QuickActionsExampleScreen';
 export { ReaderExampleScreen } from './screens/examples/ReaderExampleScreen';
+export { CarrotWriteExampleScreen } from './screens/examples/CarrotWriteExampleScreen';

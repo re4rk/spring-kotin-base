@@ -63,6 +63,12 @@ const exampleDefinitions = [
     description: 'NativeMenu · BottomSheetModal',
     segment: 'examples/quick-actions',
   },
+  {
+    id: 'example-carrot-write',
+    title: '예시 · 당근 글쓰기',
+    description: '사진 · Segmented · 가격 · 카테고리 · 동네',
+    segment: 'examples/carrot-write',
+  },
 ] as const;
 
 const allDefinitions = [...demoDefinitions, ...exampleDefinitions];

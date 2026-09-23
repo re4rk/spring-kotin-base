@@ -22,12 +22,13 @@ export function NativeHeaderTextButton({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled: Boolean(disabled) }}
       disabled={disabled}
       onPress={onPress}
       hitSlop={8}
       style={({ pressed }) => ({
         paddingHorizontal: theme.spacing.x3,
-        opacity: disabled ? 0.4 : pressed ? 0.65 : 1,
+        opacity: disabled ? 0.35 : pressed ? 0.65 : 1,
       })}>
       <RNText
         style={
