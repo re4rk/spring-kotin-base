@@ -34,7 +34,7 @@ export function FormField({
             backgroundColor: theme.colors.background.primary,
             borderWidth: 1,
             borderColor: hasError ? theme.colors.status.error : theme.colors.border.default,
-            borderRadius: theme.radius.md,
+            borderRadius: theme.radius.lg,
             paddingHorizontal: theme.spacing.x4,
             paddingVertical: multiline ? theme.spacing.x4 : theme.spacing.x3,
             minHeight: multiline ? 120 : undefined,

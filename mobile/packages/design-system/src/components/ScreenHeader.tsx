@@ -6,7 +6,7 @@ import { Text } from './Text';
 export type ScreenHeaderProps = ViewProps & {
   title: string;
   subtitle?: string;
-  /** display(기본) | headline */
+  /** display(기본) · headline — 국내 앱 큰 제목 */
   size?: 'display' | 'headline';
 };
 
@@ -20,7 +20,7 @@ export function ScreenHeader({
   const theme = useTheme();
 
   return (
-    <View style={[{ marginBottom: theme.spacing.x6 }, style]} {...props}>
+    <View style={[{ marginBottom: theme.spacing.x5 }, style]} {...props}>
       <Text variant={size} tone="primary">
         {title}
       </Text>

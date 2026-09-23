@@ -9,9 +9,19 @@ export interface ButtonProps extends Omit<PressableProps, 'children'> {
   label: string;
   variant?: ButtonVariant;
   loading?: boolean;
+  /** primary 기본 true — 토스형 pill CTA */
+  pill?: boolean;
 }
 
-export function Button({ label, variant = 'primary', loading, disabled, style, ...props }: ButtonProps) {
+export function Button({
+  label,
+  variant = 'primary',
+  loading,
+  disabled,
+  pill = true,
+  style,
+  ...props
+}: ButtonProps) {
   const theme = useTheme();
 
   const backgroundColor =
@@ -29,14 +39,25 @@ export function Button({ label, variant = 'primary', loading, disabled, style, .
       disabled={disabled || loading}
       style={({ pressed }) => [
         {
-          backgroundColor: pressed && variant === 'primary'
-            ? theme.colors.interactive.primaryPressed
-            : backgroundColor,
-          borderRadius: theme.radius.md,
-          paddingVertical: theme.spacing.x3,
-          paddingHorizontal: theme.spacing.x5,
+          backgroundColor:
+            pressed && variant === 'primary'
+              ? theme.colors.interactive.primaryPressed
+              : pressed && variant === 'secondary'
+                ? theme.colors.border.default
+                : backgroundColor,
+          borderRadius: pill ? theme.radius.lg : theme.radius.md,
+          paddingVertical: theme.spacing.x4,
+          paddingHorizontal: theme.spacing.x6,
           alignItems: 'center',
-          opacity: disabled || loading ? 0.5 : 1,
+          justifyContent: 'center',
+          minHeight: 52,
+          opacity: disabled || loading ? 0.45 : 1,
+          ...(variant === 'secondary'
+            ? {
+                borderWidth: 1,
+                borderColor: theme.colors.border.default,
+              }
+            : null),
         },
         style as ViewStyle,
       ]}

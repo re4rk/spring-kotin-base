@@ -18,7 +18,7 @@ export function AvatarPlaceholder({ size = 64, initials, style, ...props }: Avat
           width: size,
           height: size,
           borderRadius: size / 2,
-          backgroundColor: theme.colors.interactive.secondary,
+          backgroundColor: theme.scheme === 'light' ? '#E8F3FF' : theme.colors.interactive.secondary,
           alignItems: 'center',
           justifyContent: 'center',
         },

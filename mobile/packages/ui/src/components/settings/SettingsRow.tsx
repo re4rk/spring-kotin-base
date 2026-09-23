@@ -37,7 +37,7 @@ export function SettingsRow({
         alignItems: 'center',
         paddingVertical: theme.spacing.x4,
         paddingHorizontal: theme.spacing.x5,
-        minHeight: 48,
+        minHeight: 56,
       }}>
       <View style={{ flex: 1, paddingRight: theme.spacing.x3 }}>
         <Text

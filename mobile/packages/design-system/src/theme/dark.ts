@@ -4,41 +4,42 @@ import { spacing } from '../tokens/spacing';
 import { textVariants } from '../tokens/typography';
 import type { Theme } from './types';
 
+/** 다크 — iOS 반전 흰 버튼 대신 국내 앱처럼 primary 블루 유지 */
 export const darkTheme: Theme = {
   scheme: 'dark',
   colors: {
     background: {
-      primary: palette.neutral950,
-      secondary: palette.neutral900,
-      scrim: 'rgba(0,0,0,0.35)',
+      primary: '#17171C',
+      secondary: '#101012',
+      scrim: 'rgba(0, 0, 0, 0.55)',
     },
     surface: {
-      default: palette.neutral900,
-      elevated: '#2c2c2e',
-      glassFallback: 'rgba(44,44,46,0.85)',
+      default: '#1F1F23',
+      elevated: '#26262B',
+      glassFallback: 'rgba(38, 38, 43, 0.88)',
     },
     text: {
-      primary: palette.neutral0,
-      secondary: palette.neutral100,
+      primary: '#F2F4F6',
+      secondary: '#ADB5BD',
       muted: palette.neutral400,
-      inverse: palette.neutral950,
-      onGlass: palette.neutral0,
-      onGlassMuted: 'rgba(255,255,255,0.65)',
-      onSurface: palette.neutral0,
-      onSurfaceMuted: palette.neutral400,
+      inverse: palette.neutral0,
+      onGlass: '#F2F4F6',
+      onGlassMuted: '#ADB5BD',
+      onSurface: '#F2F4F6',
+      onSurfaceMuted: '#ADB5BD',
     },
     border: {
-      default: '#38383a',
-      muted: 'rgba(255,255,255,0.12)',
+      default: '#3A3A40',
+      muted: 'rgba(255, 255, 255, 0.08)',
     },
     interactive: {
-      primary: palette.neutral0,
-      primaryPressed: palette.neutral100,
-      secondary: '#38383a',
+      primary: '#4593FC',
+      primaryPressed: palette.blue500,
+      secondary: '#2B2B30',
     },
     status: {
-      error: palette.red500,
-      success: palette.green500,
+      error: '#FF6B6B',
+      success: palette.greenSuccessDark,
     },
   },
   spacing,

@@ -26,11 +26,11 @@ export function ContentSection({
       {title ? (
         <Text
           variant={isSettings ? 'caption' : 'label'}
-          tone="secondary"
+          tone={isSettings ? 'muted' : 'secondary'}
           style={{
-            marginBottom: isSettings ? theme.spacing.x2 : theme.spacing.x3,
-            marginHorizontal: isSettings ? theme.spacing.x2 : theme.spacing.x1,
-            ...(isSettings ? { textTransform: 'uppercase' as const } : null),
+            marginBottom: theme.spacing.x3,
+            marginHorizontal: theme.spacing.x1,
+            ...(isSettings ? { fontWeight: '600' as const } : null),
           }}>
           {title}
         </Text>

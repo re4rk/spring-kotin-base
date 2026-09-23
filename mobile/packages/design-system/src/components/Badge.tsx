@@ -15,12 +15,12 @@ export function Badge({ label, variant = 'neutral', style, ...props }: BadgeProp
 
   const backgroundColor =
     variant === 'primary'
-      ? theme.colors.interactive.secondary
+      ? paletteTint(theme.colors.interactive.primary, 0.12)
       : variant === 'success'
-        ? `${theme.colors.status.success}22`
+        ? paletteTint(theme.colors.status.success, 0.14)
         : variant === 'error'
-          ? `${theme.colors.status.error}22`
-          : theme.colors.border.muted;
+          ? paletteTint(theme.colors.status.error, 0.12)
+          : theme.colors.interactive.secondary;
 
   const labelColor =
     variant === 'primary'
@@ -36,17 +36,27 @@ export function Badge({ label, variant = 'neutral', style, ...props }: BadgeProp
       style={[
         {
           alignSelf: 'flex-start',
-          paddingHorizontal: theme.spacing.x2,
+          paddingHorizontal: theme.spacing.x3,
           paddingVertical: theme.spacing.x1,
-          borderRadius: theme.radius.sm,
+          borderRadius: theme.radius.full,
           backgroundColor,
         },
         style,
       ]}
       {...props}>
-      <Text variant="caption" tone="primary" style={{ color: labelColor }}>
+      <Text variant="caption" tone="primary" style={{ color: labelColor, fontWeight: '600' }}>
         {label}
       </Text>
     </View>
   );
+}
+
+function paletteTint(hex: string, alpha: number): string {
+  if (hex.startsWith('#') && hex.length === 7) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+  return hex;
 }
