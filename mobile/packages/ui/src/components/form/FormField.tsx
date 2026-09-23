@@ -1,5 +1,7 @@
-import { TextInput, View, type TextInputProps } from 'react-native';
-import { Text, useTheme } from '@base/mobile-design-system';
+import { TextInput, type TextInputProps } from 'react-native';
+import { useTheme } from '@base/mobile-design-system';
+
+import { LabeledControl } from '../patterns/LabeledControl';
 
 export type FormFieldProps = TextInputProps & {
   label: string;
@@ -21,16 +23,7 @@ export function FormField({
   const hasError = Boolean(error);
 
   return (
-    <View style={{ marginBottom: theme.spacing.x5 }}>
-      <Text variant="label" tone="primary" style={{ marginBottom: theme.spacing.x2 }}>
-        {label}
-        {required ? (
-          <Text variant="label" tone="interactive">
-            {' '}
-            *
-          </Text>
-        ) : null}
-      </Text>
+    <LabeledControl label={label} hint={hint} error={error} required={required}>
       <TextInput
         multiline={multiline}
         placeholderTextColor={theme.colors.text.muted}
@@ -51,15 +44,6 @@ export function FormField({
         ]}
         {...inputProps}
       />
-      {error ? (
-        <Text variant="caption" tone="primary" style={{ color: theme.colors.status.error, marginTop: theme.spacing.x2 }}>
-          {error}
-        </Text>
-      ) : hint ? (
-        <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x2 }}>
-          {hint}
-        </Text>
-      ) : null}
-    </View>
+    </LabeledControl>
   );
 }

@@ -2,14 +2,22 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
+  Badge,
   Button,
+  Divider,
+  EmptyState,
+  HStack,
+  IconButton,
+  ScreenHeader,
   Stack,
   Surface,
   Text,
   textVariants,
   useTheme,
+  VStack,
   type TextVariant,
 } from '@base/mobile-design-system';
+import { ListRow } from '@base/mobile-ui';
 import { GlassSurface, useGlassTone } from '@base/mobile-ui';
 
 const typographyVariants = Object.keys(textVariants) as TextVariant[];
@@ -29,14 +37,11 @@ export function DesignComponentsDemoScreen() {
         gap: theme.spacing.x6,
       }}
       keyboardShouldPersistTaps="handled">
-      <Stack gap="x2">
-        <Text variant="display" tone="primary">
-          Design Components
-        </Text>
-        <Text variant="body" tone="secondary">
-          @base/mobile-design-system · @base/mobile-ui
-        </Text>
-      </Stack>
+      <ScreenHeader
+        title="Design Components"
+        subtitle="@base/mobile-design-system · @base/mobile-ui patterns"
+        style={{ marginBottom: theme.spacing.x2 }}
+      />
 
       <Section title="Typography">
         <Surface variant="elevated" radius="xl" padding="x5">
@@ -47,6 +52,47 @@ export function DesignComponentsDemoScreen() {
               </Text>
             ))}
           </Stack>
+        </Surface>
+      </Section>
+
+      <Section title="Layout · HStack / Divider">
+        <Surface variant="elevated" radius="xl" padding="x5">
+          <VStack gap="x3">
+            <HStack gap="x2" align="center">
+              <Badge label="NEW" variant="primary" />
+              <Badge label="Beta" variant="neutral" />
+              <Badge label="OK" variant="success" />
+            </HStack>
+            <Divider />
+            <HStack gap="x3" align="center" justify="space-between">
+              <Text variant="body" tone="primary">
+                ListRow 패턴
+              </Text>
+              <IconButton accessibilityLabel="더 보기" onPress={() => {}}>
+                <Text variant="title" tone="muted">
+                  ⋯
+                </Text>
+              </IconButton>
+            </HStack>
+          </VStack>
+        </Surface>
+      </Section>
+
+      <Section title="EmptyState">
+        <Surface variant="default" radius="xl" padding="none">
+          <EmptyState
+            title="항목 없음"
+            message="새로 만들거나 필터를 바꿔 보세요."
+            actionLabel="새로 만들기"
+            onAction={() => {}}
+          />
+        </Surface>
+      </Section>
+
+      <Section title="ListRow (@base/mobile-ui)">
+        <Surface variant="elevated" radius="xl" padding="none">
+          <ListRow title="일반 행" subtitle="subtitle" onPress={() => {}} />
+          <ListRow title="값 표시" value="v1.0" showChevron={false} showSeparator={false} />
         </Surface>
       </Section>
 

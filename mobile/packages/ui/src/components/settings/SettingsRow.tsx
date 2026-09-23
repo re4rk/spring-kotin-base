@@ -1,5 +1,5 @@
 import { Pressable, Switch, View, type ViewStyle } from 'react-native';
-import { Text, useTheme } from '@base/mobile-design-system';
+import { Divider, Text, useTheme } from '@base/mobile-design-system';
 
 export type SettingsRowProps = {
   label: string;
@@ -85,15 +85,7 @@ export function SettingsRow({
       ) : (
         rowContent
       )}
-      {showSeparator ? (
-        <View
-          style={{
-            height: 1,
-            backgroundColor: theme.colors.border.muted,
-            marginLeft: theme.spacing.x5,
-          }}
-        />
-      ) : null}
+      {showSeparator ? <Divider insetStart="x5" /> : null}
     </View>
   );
 }

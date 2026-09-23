@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { FormActions, FormField, FormScreen, FormSection } from '@base/mobile-ui';
+import {
+  FormActions,
+  FormField,
+  FormScreen,
+  FormSection,
+  NativeField,
+  NativePicker,
+} from '@base/mobile-ui';
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -12,6 +19,7 @@ export function FormDemoScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [bio, setBio] = useState('');
+  const [fruit, setFruit] = useState('apple');
   const [submitting, setSubmitting] = useState(false);
   const [emailError, setEmailError] = useState<string | undefined>();
 
@@ -63,6 +71,19 @@ export function FormDemoScreen() {
           error={emailError}
           style={{ marginBottom: 0 }}
         />
+      </FormSection>
+
+      <FormSection title="네이티브" footer="NativeField + NativePicker · DS 라벨 + community">
+        <NativeField label="좋아하는 과일" hint="NativePicker">
+          <NativePicker
+            selectedValue={fruit}
+            onValueChange={(value) => typeof value === 'string' && setFruit(value)}
+            items={[
+              { label: '사과', value: 'apple' },
+              { label: '바나나', value: 'banana' },
+            ]}
+          />
+        </NativeField>
       </FormSection>
 
       <FormSection title="추가">
