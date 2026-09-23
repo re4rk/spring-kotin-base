@@ -20,6 +20,28 @@ export type {
 } from './components/menu';
 
 export {
+  NativeBottomSheet,
+  NativeBottomSheetContent,
+  NativeBottomSheetModal,
+  NativeBottomSheetProvider,
+  NativeDateTimePicker,
+  NativePicker,
+  NativeSegmentedControl,
+  NativeSlider,
+} from './components/native';
+export type {
+  NativeBottomSheetContentProps,
+  NativeBottomSheetModalProps,
+  NativeBottomSheetProps,
+  NativeBottomSheetRef,
+  NativeDateTimePickerProps,
+  NativePickerItem,
+  NativePickerProps,
+  NativeSegmentedControlProps,
+  NativeSliderProps,
+} from './components/native';
+
+export {
   SettingsRow,
   SettingsScreen,
   SettingsSection,

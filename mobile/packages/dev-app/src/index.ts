@@ -14,4 +14,5 @@ export type { DevRouter } from './navigation';
 export { DesignComponentsDemoScreen } from './screens/DesignComponentsDemoScreen';
 export { FormDemoScreen } from './screens/FormDemoScreen';
 export { MenuDemoScreen } from './screens/MenuDemoScreen';
+export { NativeUiDemoScreen } from './screens/NativeUiDemoScreen';
 export { SettingsDemoScreen } from './screens/SettingsDemoScreen';

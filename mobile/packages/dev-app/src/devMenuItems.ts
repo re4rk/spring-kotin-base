@@ -30,6 +30,12 @@ const demoDefinitions = [
     description: 'NativeMenu (@expo/ui) · PopoverMenu',
     segment: 'menu',
   },
+  {
+    id: 'native-ui',
+    title: '네이티브 UI',
+    description: 'Slider · SegmentedControl · Picker · DateTime · BottomSheet',
+    segment: 'native-ui',
+  },
 ] as const;
 
 /** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under another host app */

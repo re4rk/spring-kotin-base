@@ -8,7 +8,7 @@ Expo 앱 여러 개가 공유하는 **React Native UI·훅** 패키지입니다.
 src/
   hooks/       useInfiniteScroll (페이지네이션 상태)
   glass/       isLiquidGlassReady, useGlassTone (expo-glass-effect)
-  components/  form/*, settings/*, GlassSurface, InfiniteScrollView, LiquidGlassScreen
+  components/  form/*, settings/*, menu/*, native/* (@expo/ui), GlassSurface, …
 ```
 
 `expo-glass-effect`는 이 패키지 **dependencies**에만 둡니다. Expo 앱 루트 `package.json`에는 넣지 않아도 workspace 설치 시 hoisting 됩니다.
@@ -45,6 +45,19 @@ import { FormScreen, FormSection, FormField, FormActions } from '@base/mobile-ui
   <FormActions primaryLabel="저장" onPrimaryPress={submit} />
 </FormScreen>
 ```
+
+`@expo/ui` community 래퍼 (`components/native/`):
+
+| Export | `@expo/ui` |
+|--------|------------|
+| `NativeSlider` | `community/slider` |
+| `NativeSegmentedControl` | `community/segmented-control` |
+| `NativePicker` | `community/picker` (`items` 배열 API) |
+| `NativeDateTimePicker` | `community/datetime-picker` |
+| `NativeBottomSheet` / `NativeBottomSheetModal` | `community/bottom-sheet` |
+| `NativeMenu` | `community/menu` |
+
+Dev 앱에서 **설정 → 컴포넌트 & 템플릿 → Dev → 네이티브 UI** (`/dev/native-ui`)로 확인할 수 있습니다.
 
 네이티브 메뉴 (iOS SwiftUI Menu):
 
