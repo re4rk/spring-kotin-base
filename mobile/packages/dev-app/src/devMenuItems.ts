@@ -38,11 +38,40 @@ const demoDefinitions = [
   },
 ] as const;
 
+const exampleDefinitions = [
+  {
+    id: 'example-profile',
+    title: '예시 · 프로필 편집',
+    description: 'Avatar · Form · NativePicker · DateTime',
+    segment: 'examples/profile',
+  },
+  {
+    id: 'example-notifications',
+    title: '예시 · 알림',
+    description: 'SegmentedControl · SettingsRow · ListRow',
+    segment: 'examples/notifications',
+  },
+  {
+    id: 'example-reader',
+    title: '예시 · 독서',
+    description: 'Slider · EmptyState · 테마 세그먼트',
+    segment: 'examples/reader',
+  },
+  {
+    id: 'example-quick-actions',
+    title: '예시 · 빠른 작업',
+    description: 'NativeMenu · BottomSheetModal',
+    segment: 'examples/quick-actions',
+  },
+] as const;
+
+const allDefinitions = [...demoDefinitions, ...exampleDefinitions];
+
 /** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under another host app */
 export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
   const base = routePrefix.replace(/\/$/, '');
 
-  return demoDefinitions.map((item) => ({
+  return allDefinitions.map((item) => ({
     id: item.id,
     title: item.title,
     description: item.description,

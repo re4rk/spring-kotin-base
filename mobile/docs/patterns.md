@@ -56,3 +56,12 @@
 ```
 
 Dev: `/dev/design-components`, `/dev/form`, `/dev/settings`.
+
+## 예시 화면 (`packages/dev-app/src/screens/examples/`)
+
+| Dev 경로 | 내용 |
+|----------|------|
+| `/dev/examples/profile` | 프로필 편집 · Avatar · NativePicker · DateTime |
+| `/dev/examples/notifications` | 알림 · Segmented · SettingsRow · ListRow |
+| `/dev/examples/reader` | 독서 설정 · Slider · EmptyState |
+| `/dev/examples/quick-actions` | 문서 목록 · NativeMenu · BottomSheet |

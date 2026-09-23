@@ -37,6 +37,9 @@ export type { EmptyStateProps } from './components/EmptyState';
 export { IconButton } from './components/IconButton';
 export type { IconButtonProps } from './components/IconButton';
 
+export { AvatarPlaceholder } from './components/AvatarPlaceholder';
+export type { AvatarPlaceholderProps } from './components/AvatarPlaceholder';
+
 export { spacing } from './tokens/spacing';
 export type { SpacingToken } from './tokens/spacing';
 
