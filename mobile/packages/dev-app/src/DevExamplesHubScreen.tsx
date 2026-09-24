@@ -9,7 +9,7 @@ export function DevExamplesHubScreen({ routePrefix = '/dev' }: DevExamplesHubScr
   return (
     <DevHubScreen
       title="예시"
-      subtitle="프로필 · 알림 · 글쓰기 등 화면 흐름"
+      subtitle="스플래시 · 로그인 · 홈 · 결제 등 화면 카탈로그"
       menuItems={getDevExampleMenuItems(routePrefix)}
       sectionFooter="실서비스 UX를 DS + Native로 재구성한 데모"
     />

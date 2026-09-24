@@ -1,3 +1,5 @@
+import { getFlowExampleMenuDefinitions } from './flowExampleRegistry';
+
 export type DevMenuItem = {
   id: string;
   title: string;
@@ -47,7 +49,7 @@ const exampleDefinitions = [
   },
   {
     id: 'example-notifications',
-    title: '예시 · 알림',
+    title: '알림',
     description: 'SegmentedControl · SettingsRow · ListRow',
     segment: 'examples/notifications',
   },
@@ -69,6 +71,7 @@ const exampleDefinitions = [
     description: '사진 · Segmented · 가격 · 카테고리 · 동네',
     segment: 'examples/carrot-write',
   },
+  ...getFlowExampleMenuDefinitions(),
 ] as const;
 
 function mapDefinitions(
