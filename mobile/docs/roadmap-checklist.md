@@ -38,7 +38,7 @@
 | `/dev` 임베드 (`__DEV__`, 설정 → Dev) | [x] | `packages/dev-app` |
 | Dev 허브 목록 (`getDevMenuItems`) | [x] | 5항목 |
 | Standalone `apps/dev` (선택) | [x] | 동일 데모 re-export |
-| `/dev/feed`, `/dev/liquid-glass` 라우트 | [~] | 파일 있음, 허브 미등록 |
+| `/dev/feed`, `/dev/liquid-glass` 라우트 | [-] | 미구현 (필요 시 재도입) |
 
 ---
 
@@ -103,9 +103,8 @@
 
 | 항목 | 상태 | 비고 |
 |------|------|------|
-| `GlassSurface` · `LiquidGlassScreen` | [x] | `expo-glass-effect` ui 패키지만 |
+| `GlassSurface` | [x] | `expo-glass-effect` ui 패키지만 |
 | `useGlassTone` | [x] | DS text tone 연동 |
-| InfiniteScrollView · hook | [x] | `/dev/feed` (허브外) |
 
 ---
 
@@ -125,7 +124,7 @@
 | 항목 | 상태 | 비고 |
 |------|------|------|
 | `npm run lint` | [x] | |
-| `npm run typecheck` | [~] | `settings.tsx` DevRouter, `useClientOnlyValue.web.ts` 등 |
+| `npm run typecheck` | [~] | `settings.tsx` DevRouter 등 |
 | Android / iOS Dev 수동 QA 체크리스트 | [~] | 에뮬 `Medium_Phone_API_36.1` 등 — 문서만 |
 
 ---
@@ -134,8 +133,7 @@
 
 1. **FormField** — iOS/Android에서 `@expo/ui` TextField 또는 community + DS 라벨 패턴  
 2. **`useNativeBrand.destructive`** → `NativeMenu` / 행 destructive와 가이드 한 줄  
-3. **Dev 허브** — `feed`, `liquid-glass` 등록 또는 라우트 정리  
-4. **typecheck** 깨진 2건 수정  
+3. **typecheck** 깨진 2건 수정  
 5. **swift-ui Form 1화면** — `BrandedNativeHost` + platform split 샘플 (설정 하위 화면 후보)
 
 ---

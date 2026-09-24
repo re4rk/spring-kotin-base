@@ -6,8 +6,8 @@ Expo 앱 여러 개가 공유하는 **React Native UI·훅** 패키지입니다.
 
 ```
 src/
-  hooks/       useInfiniteScroll (페이지네이션 상태)
-  glass/       isLiquidGlassReady, useGlassTone (expo-glass-effect)
+  glass/       isLiquidGlassReady (내부), useGlassTone (expo-glass-effect)
+  layout/      screenInsets, ScreenInsetsContext
   components/  patterns/*, form/*, settings/*, menu/*, native/*, GlassSurface, …
 ```
 
@@ -16,22 +16,6 @@ src/
 앱별 화면·API·mock 데이터는 각 Expo 앱(`mobile/app/` 또는 추후 `mobile/apps/*`)에 둡니다.
 
 ## 사용
-
-```tsx
-import { InfiniteScrollView, LiquidGlassScreen, useInfiniteScroll } from '@base/mobile-ui';
-import { useGlassTone } from '@base/mobile-ui';
-
-const infinite = useInfiniteScroll({
-  pageSize: 16,
-  fetchPage: (page, size) => myApi.list({ page, size }),
-});
-
-<InfiniteScrollView
-  infinite={infinite}
-  keyExtractor={(item) => item.id}
-  renderItem={({ item }) => <Row item={item} />}
-/>
-```
 
 공통 패턴 (`components/patterns/`): `ContentScreen`, `Section` (`FormSection` / `SettingsSection` alias), `LabeledControl`, `NativeField`, `ListRow`. Inset SSOT → `layout/screenInsets.ts`. 상세 → [`docs/patterns.md`](../../docs/patterns.md).
 

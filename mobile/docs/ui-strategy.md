@@ -69,7 +69,7 @@ API:
 1. **Settings / Form 템플릿**으로 섹션·라벨·간격 (DS)
 2. **값 입력·선택 UI**는 `Native*` (community)
 3. **전체가 OS Form/List여야 하는 화면**만 `BrandedNativeHost` + platform 파일 (`.ios.tsx` / `.android.tsx`)
-4. **Liquid Glass**는 iOS 26+ 보조 수단 (`GlassSurface`, `LiquidGlassScreen`) — 네이티브 컨trol 대체 아님
+4. **Liquid Glass**는 iOS 26+ 보조 수단 (`GlassSurface`) — 네이티브 컨trol 대체 아님
 
 ---
 

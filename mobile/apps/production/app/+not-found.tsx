@@ -1,17 +1,19 @@
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { Text, View } from '@/components/Themed';
+import { StyleSheet, View } from 'react-native';
+import { Text, useTheme } from '@base/mobile-design-system';
 
 export default function NotFoundScreen() {
+  const theme = useTheme();
+
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
-      <View style={styles.container}>
-        <Text style={styles.title}>This screen does not exist.</Text>
-
-        <Link href="/(tabs)" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+      <Stack.Screen options={{ title: 'Not found' }} />
+      <View style={[styles.container, { padding: theme.spacing.x6 }]}>
+        <Text variant="title">화면을 찾을 수 없습니다.</Text>
+        <Link href="/(tabs)">
+          <Text variant="body" tone="interactive">
+            홈으로
+          </Text>
         </Link>
       </View>
     </>
@@ -21,20 +23,6 @@ export default function NotFoundScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
+    gap: 16,
   },
 });
