@@ -10,6 +10,7 @@
   "dependencies": {
     "@base/mobile-design-system": "*",
     "@base/mobile-ui": "*",
+    "@base/mobile-utils": "*",
     "@expo/ui": "~57.0.19"
   },
   "peerDependencies": {

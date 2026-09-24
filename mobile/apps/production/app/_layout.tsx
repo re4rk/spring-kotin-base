@@ -46,6 +46,7 @@ function RootLayoutNav() {
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="login" options={{ title: '로그인', presentation: 'modal' }} />
           <Stack.Screen name="dev" options={{ headerShown: false }} />
         </Stack>
       </ThemeProvider>

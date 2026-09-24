@@ -7,6 +7,8 @@
     "@base/mobile-design-system": "*",
     "@base/mobile-dev-app": "*",
     "@base/mobile-ui": "*",
+    "@base/mobile-utils": "*",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@expo/ui": "~57.0.19",
     "expo": "~57.0.24",
     "expo-constants": "~57.0.19",

@@ -89,13 +89,14 @@ mobile/
     design-system/       @base/mobile-design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/mobile-ui              ← 영역 1 (패턴·Native*·inset)
     dev-app/             @base/mobile-dev-app         ← 데모·카탈로그 (공통 lib 아님)
+    utils/               @base/mobile-utils           ← 영역 3 (format · validate · log · storage)
 ```
 
 | 영역 | `@base/*` | 상태 | 비고 |
 |------|-----------|------|------|
 | **1 UI / DS** | `mobile-design-system`, `mobile-ui` | **구축됨** | DS / UI **2패키지 분리** 권장 유지. 상세 → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
 | **2 API** | (없음) | **미구현** | `.env` base URL만. 웹 `frontend/packages/api`와 **타입·에러 규약 공유** 검토 |
-| **3 Utils** | (없음) | **미구현** | repo 공유 `@base/shared-utils` 또는 mobile 전용 thin package |
+| **3 Utils** | `mobile-utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
 | **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/mobile-native` 분리 |
 | **5 Store / Auth** | (없음) | **미구현** | 로그인 시 `@base/mobile-auth` + interceptor와 한 세트 |
 
@@ -125,8 +126,7 @@ mobile/
    - `createClient`, `ApiError`, auth header, (후속) refresh queue  
    - React Query provider는 **앱 `_layout`**, hook은 feature/screen 근처도 OK  
 
-2. **공유 utils**  
-   - `formatDate`, `formatKRW`, 공통 Zod — 웹과 같이 쓰면 `packages/` 루트 공유  
+2. ~~**공유 utils**~~ → **`@base/mobile-utils`** (mobile/packages/utils)  
 
 3. **로그인 붙일 때 `@base/mobile-auth`**  
    - token storage (SecureStore/MMKV), `useSession`, api interceptor 연동  
@@ -156,3 +156,4 @@ mobile/
 | [patterns.md](./patterns.md) | ContentScreen, Section, Form/Settings 조합 |
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
+| [../packages/utils/README.md](../packages/utils/README.md) | `@base/mobile-utils` API 요약 |
