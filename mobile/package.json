@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "start": "yarn workspace @base/app start",
+    "start:tunnel": "yarn workspace @base/app start:tunnel",
     "start:dev": "yarn workspace @base/dev start",
     "android": "yarn workspace @base/app android",
     "ios": "yarn workspace @base/app ios",
