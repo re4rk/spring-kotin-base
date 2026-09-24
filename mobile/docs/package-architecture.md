@@ -90,6 +90,7 @@ mobile/
     ui/                  @base/mobile-ui              ← 영역 1 (패턴·Native*·inset)
     dev-app/             @base/mobile-dev-app         ← 데모·카탈로그 (공통 lib 아님)
     utils/               @base/mobile-utils           ← 영역 3 (format · validate · log · storage)
+    store/               @base/mobile-store           ← 영역 5 (auth + global config)
 ```
 
 | 영역 | `@base/*` | 상태 | 비고 |
@@ -98,7 +99,7 @@ mobile/
 | **2 API** | (없음) | **미구현** | `.env` base URL만. 웹 `frontend/packages/api`와 **타입·에러 규약 공유** 검토 |
 | **3 Utils** | `mobile-utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
 | **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/mobile-native` 분리 |
-| **5 Store / Auth** | (없음) | **미구현** | 로그인 시 `@base/mobile-auth` + interceptor와 한 세트 |
+| **5 Store / Auth** | `mobile-store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `AppStoreProvider`. JWT는 API와 |
 
 **의도적으로 넣지 않은 것**
 
@@ -128,8 +129,7 @@ mobile/
 
 2. ~~**공유 utils**~~ → **`@base/mobile-utils`** (mobile/packages/utils)  
 
-3. **로그인 붙일 때 `@base/mobile-auth`**  
-   - token storage (SecureStore/MMKV), `useSession`, api interceptor 연동  
+3. ~~**`@base/mobile-store`**~~ — ✅ auth + global config (토큰·refresh는 API 패키지와)  
 
 4. **Expo 네이티브 surface 증가 시 `@base/mobile-native`**  
    - permissions, haptics, linking — ui 패키지 비대화 방지  
@@ -157,3 +157,4 @@ mobile/
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
 | [../packages/utils/README.md](../packages/utils/README.md) | `@base/mobile-utils` API 요약 |
+| [../packages/store/README.md](../packages/store/README.md) | `@base/mobile-store` |

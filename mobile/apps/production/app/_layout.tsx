@@ -4,7 +4,11 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/components/useColorScheme';
+import {
+  AppStoreProvider,
+  useResolvedColorScheme,
+  useSettingsStore,
+} from '@base/mobile-store';
 import { DesignSystemProvider } from '@base/mobile-design-system';
 
 export {
@@ -39,16 +43,23 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
+  const colorScheme = useResolvedColorScheme();
+  const settingsHydrated = useSettingsStore((s) => s.hasHydrated);
+
+  if (!settingsHydrated) {
+    return null;
+  }
 
   return (
-    <DesignSystemProvider colorScheme={colorScheme === 'dark' ? 'dark' : 'light'}>
+    <DesignSystemProvider colorScheme={colorScheme}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="login" options={{ title: '로그인', presentation: 'modal' }} />
-          <Stack.Screen name="dev" options={{ headerShown: false }} />
-        </Stack>
+        <AppStoreProvider authStorage={{ keyPrefix: '@base/mobile-app/' }}>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="login" options={{ title: '로그인', presentation: 'modal' }} />
+            <Stack.Screen name="dev" options={{ headerShown: false }} />
+          </Stack>
+        </AppStoreProvider>
       </ThemeProvider>
     </DesignSystemProvider>
   );

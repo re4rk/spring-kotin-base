@@ -1,14 +1,21 @@
-import { createAsyncStorage, createLogger } from '@base/mobile-utils';
+import {
+  createAsyncStorage,
+  createLogger,
+  type KeyValueStorage,
+} from '@base/mobile-utils';
+
+import type { AuthSession, AuthStorageConfig } from './types';
 
 const log = createLogger('AuthSession');
-const storage = createAsyncStorage({ keyPrefix: '@base/mobile-app/' });
-
 const SESSION_KEY = 'session';
 
-export type AuthSession = {
-  email: string;
-  loggedInAt: string;
-};
+let storage: KeyValueStorage = createAsyncStorage({ keyPrefix: '@base/mobile-store/' });
+
+export function configureAuthStorage(config: AuthStorageConfig = {}): void {
+  storage = createAsyncStorage({
+    keyPrefix: config.keyPrefix ?? '@base/mobile-store/',
+  });
+}
 
 export async function readAuthSession(): Promise<AuthSession | null> {
   const raw = await storage.getItem(SESSION_KEY);

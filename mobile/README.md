@@ -11,6 +11,7 @@ mobile/
     design-system/    @base/mobile-design-system
     ui/               @base/mobile-ui
     utils/            @base/mobile-utils — format · validate · log · storage
+    store/            @base/mobile-store — auth + global config (Zustand)
     dev-app/          @base/mobile-dev-app — /dev 데모 화면 (production에 포함)
 ```
 

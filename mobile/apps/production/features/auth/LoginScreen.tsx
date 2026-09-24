@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useAuth } from '@base/mobile-store';
 import { Button, Text, VStack } from '@base/mobile-design-system';
 import { FormActions, FormField, FormScreen, FormSection } from '@base/mobile-ui';
 import {
@@ -10,8 +11,6 @@ import {
   passwordSchema,
 } from '@base/mobile-utils';
 
-import { writeAuthSession } from '@/lib/authSession';
-
 const log = createLogger('Login');
 
 function firstZodMessage(error: { issues: { message: string }[] }): string {
@@ -20,6 +19,7 @@ function firstZodMessage(error: { issues: { message: string }[] }): string {
 
 export function LoginScreen() {
   const router = useRouter();
+  const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState<string>();
@@ -46,7 +46,7 @@ export function LoginScreen() {
 
     setSubmitting(true);
     try {
-      const session = await writeAuthSession(email.trim());
+      const session = await signIn(email.trim());
       Alert.alert(
         '로그인 (임시)',
         `${session.email}\n${formatDate(session.loggedInAt, { dateStyle: 'medium', timeStyle: 'short' })}`,
@@ -61,8 +61,8 @@ export function LoginScreen() {
   };
 
   return (
-    <FormScreen title="로그인" subtitle="임시 · @base/mobile-utils 검증 + AsyncStorage">
-      <FormSection title="계정" footer="서버 없음. Zod 통과 시 기기에 세션만 저장합니다.">
+    <FormScreen title="로그인" subtitle="임시 · mobile-utils + mobile-store">
+      <FormSection title="계정" footer="서버 없음. Zod 통과 시 @base/mobile-store 세션 저장.">
         <FormField
           label="이메일"
           value={email}

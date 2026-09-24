@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
 import { Alert, Linking } from 'react-native';
 import Constants from 'expo-constants';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
+import { useAuth, useSettings, type ThemePreference } from '@base/mobile-store';
 import { DEV_HUB_PATH, isDevMenuEnabled } from '@base/mobile-dev-app';
 import {
   SettingsRow,
@@ -9,29 +9,34 @@ import {
   SettingsSection,
 } from '@base/mobile-ui';
 
-import { clearAuthSession, readAuthSession, type AuthSession } from '@/lib/authSession';
+const THEME_LABELS: Record<ThemePreference, string> = {
+  system: '시스템',
+  light: '라이트',
+  dark: '다크',
+};
+
+const THEME_CYCLE: ThemePreference[] = ['system', 'light', 'dark'];
+
+function nextTheme(current: ThemePreference): ThemePreference {
+  const index = THEME_CYCLE.indexOf(current);
+  return THEME_CYCLE[(index + 1) % THEME_CYCLE.length] ?? 'system';
+}
 
 export default function SettingsScreenRoute() {
   const router = useRouter();
-  const [pushEnabled, setPushEnabled] = useState(true);
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
-  const [session, setSession] = useState<AuthSession | null>(null);
+  const { session, signOut } = useAuth();
+  const {
+    themePreference,
+    locale,
+    pushEnabled,
+    analyticsEnabled,
+    setThemePreference,
+    setLocale,
+    setPushEnabled,
+    setAnalyticsEnabled,
+  } = useSettings();
 
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
-
-  useFocusEffect(
-    useCallback(() => {
-      let active = true;
-      void readAuthSession().then((value) => {
-        if (active) {
-          setSession(value);
-        }
-      });
-      return () => {
-        active = false;
-      };
-    }, []),
-  );
 
   const onLogout = () => {
     Alert.alert('로그아웃', '기기에 저장된 임시 세션을 삭제합니다.', [
@@ -40,10 +45,7 @@ export default function SettingsScreenRoute() {
         text: '로그아웃',
         style: 'destructive',
         onPress: () => {
-          void clearAuthSession().then(() => {
-            setSession(null);
-            router.push('/login');
-          });
+          void signOut().then(() => router.push('/login'));
         },
       },
     ]);
@@ -62,7 +64,17 @@ export default function SettingsScreenRoute() {
         </SettingsSection>
       ) : null}
 
-      <SettingsSection title="일반">
+      <SettingsSection title="일반" footer="@base/mobile-store · Zustand persist">
+        <SettingsRow
+          label="화면 테마"
+          value={THEME_LABELS[themePreference]}
+          onPress={() => setThemePreference(nextTheme(themePreference))}
+        />
+        <SettingsRow
+          label="언어"
+          value={locale === 'ko' ? '한국어' : 'English'}
+          onPress={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
+        />
         <SettingsRow
           label="알림"
           description="푸시 및 인앱 알림"
@@ -79,7 +91,7 @@ export default function SettingsScreenRoute() {
         title="계정"
         footer={
           session
-            ? '임시 세션 · @base/mobile-utils + AsyncStorage'
+            ? '임시 세션 · @base/mobile-store'
             : '로그인하면 이메일이 여기 표시됩니다.'
         }>
         {session ? (
