@@ -10,7 +10,9 @@ mobile/
   packages/
     design-system/    @base/design-system
     ui/               @base/ui
-    api/core/        @base/api-core — auth mock (TODO HTTP)
+    api/
+      core/          @base/api-core — auth mock (TODO HTTP)
+      gemini/        @base/api-gemini — Gemini 채팅
     native/           @base/native — haptics · linking · device (permissions TODO)
     utils/            @base/utils — format · validate · log · storage
     store/            @base/store — auth + global config (Zustand)
@@ -51,9 +53,16 @@ Expo Go 앱 설치 후 QR 스캔. 터널은 Expo 계정 로그인을 묻는 경�
 
 `__DEV__` → **설정 → 컴포넌트 & 템플릿** → `/dev` · 하단 탭 **디자인 시스템** / **예시**.
 
-## API URL
+## API URL · AI 채팅
 
 `apps/production/.env.example` → `.env`
+
+| 변수 | 용도 |
+|------|------|
+| `EXPO_PUBLIC_API_URL` | 백엔드 (TODO) |
+| `EXPO_PUBLIC_GEMINI_API_KEY` | 탭 **채팅** — [Google AI Studio](https://aistudio.google.com/apikey) 무료 키. 없으면 mock |
+
+EAS Update만 쓸 때는 expo.dev **Environment variables** (preview/production)에 동일 키 이름으로 등록.
 
 ## EAS Update (Expo Go · 로컬 Metro 없이 JS 배포)
 

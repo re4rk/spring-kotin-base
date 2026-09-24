@@ -89,7 +89,9 @@ mobile/
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
     dev-app/             @base/dev-app         ← 데모·카탈로그 (공통 lib 아님)
-    api/core/           @base/api-core             ← 영역 2 (auth mock · TODO HTTP)
+    api/
+      core/             @base/api-core             ← 영역 2 (에러·client·auth mock · TODO HTTP)
+      gemini/           @base/api-gemini           ← 영역 2 (Gemini 채팅 REST)
     utils/               @base/utils           ← 영역 3 (format · validate · log · storage)
     native/              @base/native           ← 영역 4 (haptics · linking · device · permissions)
     store/               @base/store           ← 영역 5 (auth + global config)
@@ -98,7 +100,7 @@ mobile/
 | 영역 | `@base/*` | 상태 | 비고 |
 |------|-----------|------|------|
 | **1 UI / DS** | `@base/design-system`, `@base/ui` | **구축됨** | DS / UI 2패키지. `@base/ui`의 `Native*` = **@expo/ui 컨트rol** 래퍼 (영역 4 아님). → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
-| **2 API** | `@base/api-core` | **mock** | auth login/register/me in-memory. TODO: HTTP · web `frontend/packages/api`와 엔드포인트·타입 공유 |
+| **2 API** | `@base/api-core`, `@base/api-gemini` | **mock + Gemini** | core: auth in-memory · TODO HTTP. gemini: 채팅 REST · web `frontend/packages/api`와 엔드포인트·타입 공유(TODO) |
 | **3 Utils** | `@base/utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
 | **4 Native bridge** | `@base/native` | **초기** | 햅틱, deep link, device info. permissions TODO. **UI 패키지와 분리** |
 | **5 Store / Auth** | `@base/store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `signIn`/`signUp` → `@base/api-core` |
@@ -183,6 +185,8 @@ expo-haptics ──► @base/native      (햅틱·링킹·디바이스)
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
 | [../packages/native/README.md](../packages/native/README.md) | `@base/native` bridge |
+| [../packages/api/README.md](../packages/api/README.md) | `packages/api` 워크스페이스 개요 |
 | [../packages/api/core/README.md](../packages/api/core/README.md) | `@base/api-core` mock auth |
+| [../packages/api/gemini/README.md](../packages/api/gemini/README.md) | `@base/api-gemini` 채팅 |
 | [../packages/utils/README.md](../packages/utils/README.md) | `@base/utils` API 요약 |
 | [../packages/store/README.md](../packages/store/README.md) | `@base/store` |

@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "@base/api-core": "*",
+    "@base/api-gemini": "*",
     "@base/design-system": "*",
     "@base/dev-app": "*",
     "@base/native": "*",

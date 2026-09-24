@@ -36,6 +36,13 @@ export default function TabLayout() {
           md="photo_camera"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="chat" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>채팅</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'bubble.left', selected: 'bubble.left.and.bubble.right.fill' }}
+          md="chat"
+        />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings" disableTransparentOnScrollEdge>
         <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
