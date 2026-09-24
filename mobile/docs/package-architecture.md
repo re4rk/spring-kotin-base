@@ -91,15 +91,16 @@ mobile/
     dev-app/             @base/dev-app         ← 데모·카탈로그 (공통 lib 아님)
     api/                 @base/api             ← 영역 2 (auth mock · TODO HTTP)
     utils/               @base/utils           ← 영역 3 (format · validate · log · storage)
+    native/              @base/native           ← 영역 4 (haptics · linking · device · permissions)
     store/               @base/store           ← 영역 5 (auth + global config)
 ```
 
 | 영역 | `@base/*` | 상태 | 비고 |
 |------|-----------|------|------|
-| **1 UI / DS** | `mobile-design-system`, `mobile-ui` | **구축됨** | DS / UI **2패키지 분리** 권장 유지. 상세 → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
+| **1 UI / DS** | `@base/design-system`, `@base/ui` | **구축됨** | DS / UI 2패키지. `@base/ui`의 `Native*` = **@expo/ui 컨트rol** 래퍼 (영역 4 아님). → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
 | **2 API** | `@base/api` | **mock** | auth login/register/me in-memory. TODO: HTTP · web `frontend/packages/api`와 엔드포인트·타입 공유 |
-| **3 Utils** | `mobile-utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
-| **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/native` 분리 |
+| **3 Utils** | `@base/utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
+| **4 Native bridge** | `@base/native` | **초기** | 햅틱, deep link, device info. permissions TODO. **UI 패키지와 분리** |
 | **5 Store / Auth** | `@base/store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `signIn`/`signUp` → `@base/api` |
 
 **의도적으로 넣지 않은 것**
@@ -117,8 +118,14 @@ mobile/
 |--------|------|
 | `@base/design-system` | tokens, theme, `Text`, `Button`, `Surface`, `Stack`, … |
 | `@base/ui` | `ContentScreen`, `Section`, Form/Settings 레시피, `@expo/ui` `Native*`, inset SSOT |
+| `@base/native` | `haptics`, `openExternalUrl`, `getDeviceSummary`, (TODO) permissions |
 
-앱 화면은 보통 **둘 다 import**: 셸·리스트·폼 = ui, 타이포·CTA·카드 = DS.
+앱 화면은 보통 **DS + ui** import. OS 피드백·링크·권한은 **`@base/native`** (UI 컨trol과 별도).
+
+```text
+@expo/ui  ──► @base/ui Native*     (슬라이더·피커 등 UI 컨trol)
+expo-haptics ──► @base/native      (햅틱·링킹·디바이스)
+```
 
 ---
 
@@ -132,8 +139,8 @@ mobile/
 
 3. ~~**`@base/store`**~~ — ✅ auth + global config (토큰·refresh는 API 패키지와)  
 
-4. **Expo 네이티브 surface 증가 시 `@base/native`**  
-   - permissions, haptics, linking — ui 패키지 비대화 방지  
+4. ~~**`@base/native`**~~ — ✅ haptics · linking · device (permissions TODO)  
+   - `@base/ui` `Native*`와 **역할 분리** 유지  
 
 5. **Turborepo / Nx**  
    - 앱·패키지 수가 더 늘 때 빌드/캐시 최적화용. 지금은 npm workspaces로 충분  
@@ -157,6 +164,7 @@ mobile/
 | [patterns.md](./patterns.md) | ContentScreen, Section, Form/Settings 조합 |
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
+| [../packages/native/README.md](../packages/native/README.md) | `@base/native` bridge |
 | [../packages/api/README.md](../packages/api/README.md) | `@base/api` mock auth |
 | [../packages/utils/README.md](../packages/utils/README.md) | `@base/utils` API 요약 |
 | [../packages/store/README.md](../packages/store/README.md) | `@base/store` |

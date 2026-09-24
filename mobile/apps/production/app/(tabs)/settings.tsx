@@ -1,6 +1,6 @@
-import { Alert, Linking } from 'react-native';
-import Constants from 'expo-constants';
+import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
+import { getAppVersion, openExternalUrl } from '@base/native';
 import { useAuth, useSettings, type ThemePreference } from '@base/store';
 import { DEV_HUB_PATH, isDevMenuEnabled } from '@base/dev-app';
 import {
@@ -36,7 +36,7 @@ export default function SettingsScreenRoute() {
     setAnalyticsEnabled,
   } = useSettings();
 
-  const appVersion = Constants.expoConfig?.version ?? '1.0.0';
+  const appVersion = getAppVersion();
 
   const onLogout = () => {
     Alert.alert('로그아웃', '기기에 저장된 임시 세션을 삭제합니다.', [
@@ -118,7 +118,7 @@ export default function SettingsScreenRoute() {
       <SettingsSection title="정보">
         <SettingsRow
           label="문서"
-          onPress={() => void Linking.openURL('https://docs.expo.dev/')}
+          onPress={() => void openExternalUrl('https://docs.expo.dev/')}
         />
         <SettingsRow label="버전" value={appVersion} showSeparator={false} />
       </SettingsSection>

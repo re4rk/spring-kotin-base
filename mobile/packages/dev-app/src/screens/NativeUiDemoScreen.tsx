@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Alert, Platform, Pressable, Text as RNText, View } from 'react-native';
 import { Button, Text, useTheme } from '@base/design-system';
+import { haptics } from '@base/native';
 import {
   NativeBottomSheetModal,
   NativeBottomSheetProvider,
@@ -10,6 +11,7 @@ import {
   NativePicker,
   NativeSegmentedControl,
   NativeSlider,
+  SettingsRow,
   SettingsScreen,
   SettingsSection,
   useNativeBrand,
@@ -53,6 +55,19 @@ export function NativeUiDemoScreen() {
       <SettingsScreen
         title="네이티브 UI"
         subtitle="@expo/ui community · DS accent 자동 적용">
+        <SettingsSection
+          title="@base/native"
+          footer="영역 4 bridge · @base/ui Native*(@expo/ui)와 별개">
+          <SettingsRow label="Selection" onPress={() => void haptics.selection()} />
+          <SettingsRow label="Impact light" onPress={() => void haptics.light()} />
+          <SettingsRow label="Success" onPress={() => void haptics.success()} />
+          <SettingsRow
+            label="Error"
+            onPress={() => void haptics.error()}
+            showSeparator={false}
+          />
+        </SettingsSection>
+
         <SettingsSection
           title="브랜드"
           footer="useNativeBrand() · Native* 기본 tint · swift-ui/Compose는 BrandedNativeHost">

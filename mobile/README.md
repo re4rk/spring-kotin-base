@@ -11,6 +11,7 @@ mobile/
     design-system/    @base/design-system
     ui/               @base/ui
     api/              @base/api — auth mock (TODO HTTP)
+    native/           @base/native — haptics · linking · device (permissions TODO)
     utils/            @base/utils — format · validate · log · storage
     store/            @base/store — auth + global config (Zustand)
     dev-app/          @base/dev-app — /dev 데모 화면 (production에 포함)

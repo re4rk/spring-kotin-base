@@ -1,6 +1,7 @@
 import { Alert, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { isApiError } from '@base/api';
+import { haptics } from '@base/native';
 import { useAuth } from '@base/store';
 import { Text, VStack } from '@base/design-system';
 import {
@@ -29,6 +30,7 @@ export function LoginScreen() {
         email: values.email.trim(),
         password: values.password,
       });
+      await haptics.success();
       Alert.alert(
         '로그인',
         `${session.name} (${session.email})\n${formatDate(session.loggedInAt, { dateStyle: 'medium', timeStyle: 'short' })}`,
@@ -36,6 +38,7 @@ export function LoginScreen() {
       );
     } catch (e) {
       log.error('login failed', e);
+      await haptics.error();
       const message = isApiError(e) ? e.message : '로그인에 실패했습니다.';
       Alert.alert('로그인 실패', message);
     }

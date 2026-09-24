@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@base/design-system": "*",
+    "@base/native": "*",
     "@base/ui": "*",
     "@base/utils": "*",
     "@expo/ui": "~57.0.19"

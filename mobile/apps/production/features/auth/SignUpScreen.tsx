@@ -1,6 +1,7 @@
 import { Alert, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { isApiError } from '@base/api';
+import { haptics } from '@base/native';
 import { useAuth } from '@base/store';
 import { Text, VStack } from '@base/design-system';
 import {
@@ -30,11 +31,13 @@ export function SignUpScreen() {
         email: values.email.trim(),
         password: values.password,
       });
+      await haptics.success();
       Alert.alert('가입 완료', `${session.name}님, 환영합니다.`, [
         { text: '확인', onPress: () => router.replace('/(tabs)') },
       ]);
     } catch (e) {
       log.error('signup failed', e);
+      await haptics.error();
       const message = isApiError(e) ? e.message : '회원가입에 실패했습니다.';
       Alert.alert('회원가입 실패', message);
     }
