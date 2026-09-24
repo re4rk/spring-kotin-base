@@ -1,3 +1,5 @@
+import { authApi } from '@base/api';
+import type { LoginRequest, RegisterRequest } from '@base/api';
 import { create } from 'zustand';
 
 import {
@@ -11,12 +13,13 @@ export type AuthStoreState = {
   session: AuthSession | null;
   isLoading: boolean;
   hydrate: () => Promise<void>;
-  signIn: (email: string) => Promise<AuthSession>;
+  signIn: (credentials: LoginRequest) => Promise<AuthSession>;
+  signUp: (input: RegisterRequest) => Promise<AuthSession>;
   signOut: () => Promise<void>;
   refreshSession: () => Promise<void>;
 };
 
-export const useAuthStore = create<AuthStoreState>((set) => ({
+export const useAuthStore = create<AuthStoreState>((set, get) => ({
   session: null,
   isLoading: true,
 
@@ -30,10 +33,17 @@ export const useAuthStore = create<AuthStoreState>((set) => ({
     }
   },
 
-  signIn: async (email) => {
-    const session = await writeAuthSession(email);
+  signIn: async (credentials) => {
+    const tokens = await authApi.login(credentials);
+    const user = await authApi.me(tokens.accessToken);
+    const session = await writeAuthSession(user, tokens);
     set({ session });
     return session;
+  },
+
+  signUp: async (input) => {
+    await authApi.register(input);
+    return get().signIn({ email: input.email, password: input.password });
   },
 
   signOut: async () => {

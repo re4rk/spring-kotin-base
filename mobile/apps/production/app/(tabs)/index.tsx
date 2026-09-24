@@ -30,7 +30,7 @@ export default function HomeScreen() {
           </Text>
           {!isLoading && isAuthenticated && session ? (
             <Text variant="caption" tone="muted">
-              로그인됨 · {session.email}
+              로그인됨 · {session.name} ({session.email})
             </Text>
           ) : !isLoading ? (
             <Text variant="caption" tone="muted">

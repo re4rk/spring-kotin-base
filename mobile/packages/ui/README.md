@@ -22,14 +22,24 @@ src/
 폼 템플릿:
 
 ```tsx
-import { FormScreen, FormSection, FormField, FormActions } from '@base/ui';
+import {
+  FormScreen,
+  FormSection,
+  FormField,
+  FormFieldControl,
+  FormActions,
+  useAppForm,
+} from '@base/ui';
+import { z } from 'zod';
 
-<FormScreen title="프로필" subtitle="…">
-  <FormSection title="기본">
-    <FormField label="이름" required value={name} onChangeText={setName} />
-  </FormSection>
-  <FormActions primaryLabel="저장" onPrimaryPress={submit} />
-</FormScreen>
+// controlled (데모·필드 1~2개)
+<FormField label="이름" value={name} onChangeText={setName} />
+
+// Zod + react-hook-form
+const schema = z.object({ email: z.string().email() });
+const form = useAppForm(schema, { defaultValues: { email: '' } });
+<FormFieldControl control={form.control} name="email" label="이메일" />
+<FormActions primaryLabel="저장" onPrimaryPress={() => void form.handleSubmit(onValid)()} />
 ```
 
 `@expo/ui` community 래퍼 (`components/native/`):

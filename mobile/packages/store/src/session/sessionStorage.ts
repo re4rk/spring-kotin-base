@@ -1,3 +1,4 @@
+import type { TokenResponse, UserResponse } from '@base/api';
 import {
   createAsyncStorage,
   createLogger,
@@ -17,13 +18,31 @@ export function configureAuthStorage(config: AuthStorageConfig = {}): void {
   });
 }
 
+function isAuthSession(value: unknown): value is AuthSession {
+  if (typeof value !== 'object' || value == null) {
+    return false;
+  }
+  const s = value as AuthSession;
+  return (
+    typeof s.email === 'string' &&
+    typeof s.accessToken === 'string' &&
+    typeof s.userId === 'number'
+  );
+}
+
 export async function readAuthSession(): Promise<AuthSession | null> {
   const raw = await storage.getItem(SESSION_KEY);
   if (!raw) {
     return null;
   }
   try {
-    return JSON.parse(raw) as AuthSession;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isAuthSession(parsed)) {
+      log.warn('legacy or invalid session payload, clearing');
+      await storage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return parsed;
   } catch {
     log.warn('invalid session payload, clearing');
     await storage.removeItem(SESSION_KEY);
@@ -31,13 +50,21 @@ export async function readAuthSession(): Promise<AuthSession | null> {
   }
 }
 
-export async function writeAuthSession(email: string): Promise<AuthSession> {
+export async function writeAuthSession(
+  user: UserResponse,
+  tokens: TokenResponse,
+): Promise<AuthSession> {
   const session: AuthSession = {
-    email,
+    userId: user.id,
+    email: user.email,
+    name: user.name,
+    roles: user.roles,
+    accessToken: tokens.accessToken,
+    refreshToken: tokens.refreshToken,
     loggedInAt: new Date().toISOString(),
   };
   await storage.setItem(SESSION_KEY, JSON.stringify(session));
-  log.info('signed in', email);
+  log.info('signed in', user.email);
   return session;
 }
 

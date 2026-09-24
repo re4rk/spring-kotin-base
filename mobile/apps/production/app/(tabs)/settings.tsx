@@ -91,8 +91,8 @@ export default function SettingsScreenRoute() {
         title="계정"
         footer={
           session
-            ? '임시 세션 · @base/store'
-            : '로그인하면 이메일이 여기 표시됩니다.'
+            ? '@base/api mock · @base/store persist'
+            : '로그인하면 계정이 여기 표시됩니다.'
         }>
         {session ? (
           <>

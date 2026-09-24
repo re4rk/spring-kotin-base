@@ -10,7 +10,10 @@
   "dependencies": {
     "@base/design-system": "*",
     "@expo/ui": "~57.0.19",
-    "expo-glass-effect": "~57.0.3"
+    "@hookform/resolvers": "^5.0.1",
+    "expo-glass-effect": "~57.0.3",
+    "react-hook-form": "^7.55.0",
+    "zod": "^3.24.2"
   },
   "peerDependencies": {
     "expo": ">=57",

@@ -89,6 +89,7 @@ mobile/
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
     dev-app/             @base/dev-app         ← 데모·카탈로그 (공통 lib 아님)
+    api/                 @base/api             ← 영역 2 (auth mock · TODO HTTP)
     utils/               @base/utils           ← 영역 3 (format · validate · log · storage)
     store/               @base/store           ← 영역 5 (auth + global config)
 ```
@@ -96,10 +97,10 @@ mobile/
 | 영역 | `@base/*` | 상태 | 비고 |
 |------|-----------|------|------|
 | **1 UI / DS** | `mobile-design-system`, `mobile-ui` | **구축됨** | DS / UI **2패키지 분리** 권장 유지. 상세 → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
-| **2 API** | (없음) | **미구현** | `.env` base URL만. 웹 `frontend/packages/api`와 **타입·에러 규약 공유** 검토 |
+| **2 API** | `@base/api` | **mock** | auth login/register/me in-memory. TODO: HTTP · web `frontend/packages/api`와 엔드포인트·타입 공유 |
 | **3 Utils** | `mobile-utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
 | **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/native` 분리 |
-| **5 Store / Auth** | `mobile-store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `AppStoreProvider`. JWT는 API와 |
+| **5 Store / Auth** | `@base/store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `signIn`/`signUp` → `@base/api` |
 
 **의도적으로 넣지 않은 것**
 
@@ -123,8 +124,8 @@ mobile/
 
 ## 추천 도입 순서 (Dev → Production)
 
-1. **`@base/api`** (또는 repo 공유 client + mobile wrapper)  
-   - `createClient`, `ApiError`, auth header, (후속) refresh queue  
+1. **`@base/api`** — ✅ mock auth · TODO HTTP  
+   - `createClient`, Bearer, refresh queue, `EXPO_PUBLIC_API_URL`  
    - React Query provider는 **앱 `_layout`**, hook은 feature/screen 근처도 OK  
 
 2. ~~**공유 utils**~~ → **`@base/utils`** (mobile/packages/utils)  
@@ -156,5 +157,6 @@ mobile/
 | [patterns.md](./patterns.md) | ContentScreen, Section, Form/Settings 조합 |
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
+| [../packages/api/README.md](../packages/api/README.md) | `@base/api` mock auth |
 | [../packages/utils/README.md](../packages/utils/README.md) | `@base/utils` API 요약 |
 | [../packages/store/README.md](../packages/store/README.md) | `@base/store` |

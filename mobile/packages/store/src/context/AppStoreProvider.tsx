@@ -5,13 +5,16 @@ import type { AuthStorageConfig } from '../session/types';
 import { useAuthStore } from '../store/authStore';
 import { useSettingsStore } from '../store/settingsStore';
 
+import type { LoginRequest, RegisterRequest } from '@base/api';
+
 import type { AuthSession } from '../session/types';
 
 export type AuthContextValue = {
   session: AuthSession | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  signIn: (email: string) => Promise<AuthSession>;
+  signIn: (credentials: LoginRequest) => Promise<AuthSession>;
+  signUp: (input: RegisterRequest) => Promise<AuthSession>;
   signOut: () => Promise<void>;
   refreshSession: () => Promise<void>;
 };
@@ -46,6 +49,7 @@ export function useAuth(): AuthContextValue {
   const session = useAuthStore((s) => s.session);
   const isLoading = useAuthStore((s) => s.isLoading);
   const signIn = useAuthStore((s) => s.signIn);
+  const signUp = useAuthStore((s) => s.signUp);
   const signOut = useAuthStore((s) => s.signOut);
   const refreshSession = useAuthStore((s) => s.refreshSession);
 
@@ -54,6 +58,7 @@ export function useAuth(): AuthContextValue {
     isAuthenticated: session != null,
     isLoading,
     signIn,
+    signUp,
     signOut,
     refreshSession,
   };

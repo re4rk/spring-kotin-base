@@ -48,12 +48,17 @@
 ### 권장 조합
 
 ```tsx
-// 폼
+// 폼 (간단 · 데모)
 <FormScreen title="프로필" keyboardAvoiding>
   <FormSection title="기본">
     <FormField label="이름" value={name} onChangeText={setName} />
   </FormSection>
 </FormScreen>
+
+// 폼 (Zod + react-hook-form — 프로덕션 auth 등)
+const form = useAppForm(schema, { defaultValues: { … } });
+<FormFieldControl control={form.control} name="email" label="이메일" />
+<FormActions onPrimaryPress={() => void form.handleSubmit(onValid)()} primaryLoading={form.formState.isSubmitting} />
 
 // 설정 · 리스트
 <SettingsScreen title="설정" horizontalInset="none">

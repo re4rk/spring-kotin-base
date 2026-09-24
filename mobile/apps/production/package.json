@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "@base/api": "*",
     "@base/design-system": "*",
     "@base/dev-app": "*",
     "@base/ui": "*",

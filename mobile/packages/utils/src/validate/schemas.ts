@@ -1,5 +1,11 @@
 import { z } from 'zod';
 
+export const nameSchema = z
+  .string()
+  .trim()
+  .min(1, '이름을 입력해 주세요.')
+  .max(50, '이름은 50자 이하여야 합니다.');
+
 export const emailSchema = z
   .string()
   .trim()

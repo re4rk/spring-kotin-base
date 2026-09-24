@@ -1,5 +1,10 @@
 export type AuthSession = {
+  userId: number;
   email: string;
+  name: string;
+  roles: ('ADMIN' | 'USER')[];
+  accessToken: string;
+  refreshToken: string;
   loggedInAt: string;
 };
 
