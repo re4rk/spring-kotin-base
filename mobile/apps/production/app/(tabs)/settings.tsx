@@ -91,7 +91,7 @@ export default function SettingsScreenRoute() {
         title="계정"
         footer={
           session
-            ? '@base/api mock · @base/store persist'
+            ? '@base/api-core mock · @base/store persist'
             : '로그인하면 계정이 여기 표시됩니다.'
         }>
         {session ? (

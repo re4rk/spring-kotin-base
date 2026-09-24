@@ -1,6 +1,6 @@
 import { Alert, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { isApiError } from '@base/api';
+import { isApiError } from '@base/api-core';
 import { haptics } from '@base/native';
 import { useAuth } from '@base/store';
 import { Text, VStack } from '@base/design-system';
@@ -47,7 +47,7 @@ export function LoginScreen() {
   const { isSubmitting } = form.formState;
 
   return (
-    <FormScreen title="로그인" subtitle="@base/api mock · useAppForm + Zod">
+    <FormScreen title="로그인" subtitle="@base/api-core mock · useAppForm + Zod">
       <FormSection
         title="계정"
         footer="데모: demo@example.com / demo1234 · TODO: HTTP /auth/login">

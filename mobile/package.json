@@ -5,7 +5,8 @@
   "packageManager": "yarn@1.22.22",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "packages/api/*"
   ],
   "scripts": {
     "start": "yarn workspace @base/app start",

@@ -5,7 +5,7 @@ import type { AuthStorageConfig } from '../session/types';
 import { useAuthStore } from '../store/authStore';
 import { useSettingsStore } from '../store/settingsStore';
 
-import type { LoginRequest, RegisterRequest } from '@base/api';
+import type { LoginRequest, RegisterRequest } from '@base/api-core';
 
 import type { AuthSession } from '../session/types';
 

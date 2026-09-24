@@ -89,7 +89,7 @@ mobile/
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
     dev-app/             @base/dev-app         ← 데모·카탈로그 (공통 lib 아님)
-    api/                 @base/api             ← 영역 2 (auth mock · TODO HTTP)
+    api/core/           @base/api-core             ← 영역 2 (auth mock · TODO HTTP)
     utils/               @base/utils           ← 영역 3 (format · validate · log · storage)
     native/              @base/native           ← 영역 4 (haptics · linking · device · permissions)
     store/               @base/store           ← 영역 5 (auth + global config)
@@ -98,10 +98,10 @@ mobile/
 | 영역 | `@base/*` | 상태 | 비고 |
 |------|-----------|------|------|
 | **1 UI / DS** | `@base/design-system`, `@base/ui` | **구축됨** | DS / UI 2패키지. `@base/ui`의 `Native*` = **@expo/ui 컨트rol** 래퍼 (영역 4 아님). → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
-| **2 API** | `@base/api` | **mock** | auth login/register/me in-memory. TODO: HTTP · web `frontend/packages/api`와 엔드포인트·타입 공유 |
+| **2 API** | `@base/api-core` | **mock** | auth login/register/me in-memory. TODO: HTTP · web `frontend/packages/api`와 엔드포인트·타입 공유 |
 | **3 Utils** | `@base/utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
 | **4 Native bridge** | `@base/native` | **초기** | 햅틱, deep link, device info. permissions TODO. **UI 패키지와 분리** |
-| **5 Store / Auth** | `@base/store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `signIn`/`signUp` → `@base/api` |
+| **5 Store / Auth** | `@base/store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `signIn`/`signUp` → `@base/api-core` |
 
 **의도적으로 넣지 않은 것**
 
@@ -118,8 +118,8 @@ Yarn workspaces(npm과 동일하게)에는 Gradle **`api` / `implementation` 구
 | Gradle (비유) | 이 레포 규칙 |
 |---------------|--------------|
 | `implementation(project(":api"))` — 내 코드에서만 사용 | **`import`하는 모든 `@base/*`를 그 패키지·앱의 `package.json`에 직접 선언** |
-| `api(project(":api"))` — 내 API 표면에 노출 | `@base/store`가 `@base/api` 타입을 **re-export**할 때만 소비자가 `@base/api`를 추가 (가능하면 피하고 store 타입만 쓰기) |
-| transitive로 upstream 타입 쓰기 | **금지** — `@base/app`이 `@base/api`를 쓰면 `@base/store`에만 의존하지 말고 **`@base/api`도 dependencies에 명시** |
+| `api(project(":api"))` — 내 API 표면에 노출 | `@base/store`가 `@base/api-core` 타입을 **re-export**할 때만 소비자가 `@base/api-core`를 추가 (가능하면 피하고 store 타입만 쓰기) |
+| transitive로 upstream 타입 쓰기 | **금지** — `@base/app`이 `@base/api-core`를 쓰면 `@base/store`에만 의존하지 말고 **`@base/api-core`도 dependencies에 명시** |
 
 **앱(`@base/app`)** — 코드에서 import하는 `@base/*`만 dependencies (Expo/RN 셸 제외).  
 **패키지** — 예: `@base/ui` → `@base/design-system`만 직접 의존, `@base/utils`는 ui가 import하지 않으면 넣지 않음.
@@ -149,7 +149,7 @@ expo-haptics ──► @base/native      (햅틱·링킹·디바이스)
 
 ## 추천 도입 순서 (Dev → Production)
 
-1. **`@base/api`** — ✅ mock auth · TODO HTTP  
+1. **`@base/api-core`** — ✅ mock auth · TODO HTTP  
    - `createClient`, Bearer, refresh queue, `EXPO_PUBLIC_API_URL`  
    - React Query provider는 **앱 `_layout`**, hook은 feature/screen 근처도 OK  
 
@@ -183,6 +183,6 @@ expo-haptics ──► @base/native      (햅틱·링킹·디바이스)
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
 | [../packages/native/README.md](../packages/native/README.md) | `@base/native` bridge |
-| [../packages/api/README.md](../packages/api/README.md) | `@base/api` mock auth |
+| [../packages/api/core/README.md](../packages/api/core/README.md) | `@base/api-core` mock auth |
 | [../packages/utils/README.md](../packages/utils/README.md) | `@base/utils` API 요약 |
 | [../packages/store/README.md](../packages/store/README.md) | `@base/store` |

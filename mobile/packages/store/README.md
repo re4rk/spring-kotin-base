@@ -23,8 +23,8 @@ import {
 </AppStoreProvider>
 ```
 
-- **`useAuth()`** — 세션·signIn/signUp/signOut (`@base/api` 호출 후 persist)  
+- **`useAuth()`** — 세션·signIn/signUp/signOut (`@base/api-core` 호출 후 persist)  
 - **`useSettings()`** — global config  
 - **`useResolvedColorScheme()`** — DS / Navigation color scheme  
 
-HTTP 연동: `@base/api`의 `authApi` mock → TODO real client. 세션에 access/refresh 토큰 저장.
+HTTP 연동: `@base/api-core`의 `authApi` mock → TODO real client. 세션에 access/refresh 토큰 저장.

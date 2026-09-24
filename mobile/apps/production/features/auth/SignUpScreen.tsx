@@ -1,6 +1,6 @@
 import { Alert, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { isApiError } from '@base/api';
+import { isApiError } from '@base/api-core';
 import { haptics } from '@base/native';
 import { useAuth } from '@base/store';
 import { Text, VStack } from '@base/design-system';
@@ -46,7 +46,7 @@ export function SignUpScreen() {
   const { isSubmitting } = form.formState;
 
   return (
-    <FormScreen title="회원가입" subtitle="@base/api mock · useAppForm">
+    <FormScreen title="회원가입" subtitle="@base/api-core mock · useAppForm">
       <FormSection
         title="계정"
         footer="TODO: 실제 /auth/register HTTP 연동. 지금은 메모리 mock 저장.">

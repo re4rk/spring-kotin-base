@@ -1,5 +1,5 @@
-import { authApi } from '@base/api';
-import type { LoginRequest, RegisterRequest } from '@base/api';
+import { authApi } from '@base/api-core';
+import type { LoginRequest, RegisterRequest } from '@base/api-core';
 import { create } from 'zustand';
 
 import {

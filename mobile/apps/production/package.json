@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@base/api": "*",
+    "@base/api-core": "*",
     "@base/design-system": "*",
     "@base/dev-app": "*",
     "@base/native": "*",

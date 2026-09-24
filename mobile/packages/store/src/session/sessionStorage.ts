@@ -1,4 +1,4 @@
-import type { TokenResponse, UserResponse } from '@base/api';
+import type { TokenResponse, UserResponse } from '@base/api-core';
 import {
   createAsyncStorage,
   createLogger,

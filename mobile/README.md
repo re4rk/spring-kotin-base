@@ -10,7 +10,7 @@ mobile/
   packages/
     design-system/    @base/design-system
     ui/               @base/ui
-    api/              @base/api — auth mock (TODO HTTP)
+    api/core/        @base/api-core — auth mock (TODO HTTP)
     native/           @base/native — haptics · linking · device (permissions TODO)
     utils/            @base/utils — format · validate · log · storage
     store/            @base/store — auth + global config (Zustand)
