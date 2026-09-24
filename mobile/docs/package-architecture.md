@@ -1,0 +1,158 @@
+# 모노레포 공통 패키지 구성
+
+React Native / Expo 앱을 **모노레포(npm workspaces 등)** 로 만들 때, 아래 **5개 영역**을 내부 라이브러리로 미리 나누면 재사용·테스트·앱 간 일관성이 좋아집니다.
+
+이 문서는 일반적인 모범 사례를 정리하고, **`mobile/` 레포(`@base/mobile-*`)에서의 현재 상태·추천 이름·도입 순서**를 함께 적어 둡니다.
+
+---
+
+## 5가지 핵심 영역
+
+### 1. UI / Design System
+
+디자인 통일과 컴포넌트 재사용의 중심.
+
+| 포함 | 예 |
+|------|-----|
+| Design tokens | color, typography, spacing, radius, shadow |
+| Core primitives | `Button`, `Text`, `Surface`, `Input`, `Modal`, skeleton |
+| Layout | `Stack`, `Spacer`, flex 래퍼 |
+| (선택) 스타일 스택 | NativeWind, Restyle, Tamagui 등 |
+
+**이 레포 방향:** Tailwind 계열 대신 **토큰 + `useTheme()`** (`@base/mobile-design-system`). 시스템 컨트rol은 `@expo/ui` → `@base/mobile-ui` `Native*`.
+
+### 2. API / Network Client
+
+서버 규약·페칭·에러 모델을 한곳에.
+
+| 포함 | 예 |
+|------|-----|
+| HTTP base | base URL, timeout, 공통 에러 타입 |
+| Auth interceptor | JWT 주입, refresh queue |
+| Data fetching | TanStack Query 래퍼, endpoint별 hook |
+| Types | OpenAPI/Swagger 생성 Request/Response |
+
+### 3. Core Utilities
+
+플랫폼 무관 순수 TS/JS.
+
+| 포함 | 예 |
+|------|-----|
+| Formatters | 날짜, 통화, 전화번호 |
+| Validators | Zod 스키마, 이메일·비밀번호 규칙 |
+| Logger | dev / prod 분기, Sentry 연동 |
+| Storage | AsyncStorage, MMKV, SecureStore 추상화 |
+
+### 4. Bridge / Native Modules
+
+RN에서 디바이스·OS 기능 추상화.
+
+| 포함 | 예 |
+|------|-----|
+| Permissions | camera, photos, location, notifications |
+| Device info | app version, device id, OS |
+| Haptics | 공통 햅틱 API |
+| Deep link | scheme, universal link 파싱 |
+
+### 5. State / Auth Core
+
+전역 상태·인증·설정.
+
+| 포함 | 예 |
+|------|-----|
+| Auth | 로그인 여부, 토큰, 프로필 스냅샷 |
+| Global config | dark mode, locale, 푸시 동의 |
+| Persistence | MMKV 등 hydrate |
+
+---
+
+## 일반적인 패키지 이름 (참고)
+
+| 패키지 | 역할 | 흔한 dependencies |
+|--------|------|-------------------|
+| `@repo/ui` | DS + 공통 UI | NativeWind, icon set |
+| `@repo/api` | client, interceptor, query hooks | axios, `@tanstack/react-query` |
+| `@repo/utils` | format, storage, zod | dayjs, zod, mmkv |
+| `@repo/native` | permissions, linking, haptics | expo-* modules |
+| `@repo/store` | auth, settings, persist | zustand |
+
+---
+
+## `mobile/` 에서의 매핑 (현재)
+
+```
+mobile/
+  apps/
+    production/          @base/mobile-app
+    dev/                 @base/mobile-dev
+  packages/
+    design-system/       @base/mobile-design-system   ← 영역 1 (토큰·프리미티브)
+    ui/                  @base/mobile-ui              ← 영역 1 (패턴·Native*·inset)
+    dev-app/             @base/mobile-dev-app         ← 데모·카탈로그 (공통 lib 아님)
+```
+
+| 영역 | `@base/*` | 상태 | 비고 |
+|------|-----------|------|------|
+| **1 UI / DS** | `mobile-design-system`, `mobile-ui` | **구축됨** | DS / UI **2패키지 분리** 권장 유지. 상세 → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
+| **2 API** | (없음) | **미구현** | `.env` base URL만. 웹 `frontend/packages/api`와 **타입·에러 규약 공유** 검토 |
+| **3 Utils** | (없음) | **미구현** | repo 공유 `@base/shared-utils` 또는 mobile 전용 thin package |
+| **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/mobile-native` 분리 |
+| **5 Store / Auth** | (없음) | **미구현** | 로그인 시 `@base/mobile-auth` + interceptor와 한 세트 |
+
+**의도적으로 넣지 않은 것**
+
+- **`dev-app`을 공통 UI 패키지로 취급하지 않음** — production/dev 앱이 dev용 화면만 import.
+- **NativeWind/Tamagui를 DS와 병행하지 않음** — 이중 테마·inset SSOT와 충돌하기 쉬움.
+
+---
+
+## UI 레이어 (이 레포만의 쪼개기)
+
+가이드의 단일 `@repo/ui` 대신 **역할 분리**:
+
+| 패키지 | 책임 |
+|--------|------|
+| `@base/mobile-design-system` | tokens, theme, `Text`, `Button`, `Surface`, `Stack`, … |
+| `@base/mobile-ui` | `ContentScreen`, `Section`, Form/Settings 레시피, `@expo/ui` `Native*`, inset SSOT |
+
+앱 화면은 보통 **둘 다 import**: 셸·리스트·폼 = ui, 타이포·CTA·카드 = DS.
+
+---
+
+## 추천 도입 순서 (Dev → Production)
+
+1. **`@base/mobile-api`** (또는 repo 공유 client + mobile wrapper)  
+   - `createClient`, `ApiError`, auth header, (후속) refresh queue  
+   - React Query provider는 **앱 `_layout`**, hook은 feature/screen 근처도 OK  
+
+2. **공유 utils**  
+   - `formatDate`, `formatKRW`, 공통 Zod — 웹과 같이 쓰면 `packages/` 루트 공유  
+
+3. **로그인 붙일 때 `@base/mobile-auth`**  
+   - token storage (SecureStore/MMKV), `useSession`, api interceptor 연동  
+
+4. **Expo 네이티브 surface 증가 시 `@base/mobile-native`**  
+   - permissions, haptics, linking — ui 패키지 비대화 방지  
+
+5. **Turborepo / Nx**  
+   - 앱·패키지 수가 더 늘 때 빌드/캐시 최적화용. 지금은 npm workspaces로 충분  
+
+---
+
+## API 패키지 설계 메모
+
+- 패키지 안에 **모든 `useGetX` hook**을 넣을 필요 없음.  
+  - 패키지: client, error, query key factory, (선택) openapi types  
+  - 앱/feature: 화면별 `useQuery` 조합  
+- OpenAPI 생성 타입은 **백엔드 단일 소스** → web api / mobile api 동일 스키마 참조  
+
+---
+
+## 관련 문서
+
+| 문서 | 내용 |
+|------|------|
+| [ui-strategy.md](./ui-strategy.md) | 시스템 UI + DS 브랜드, 레이어 다이어그램 |
+| [patterns.md](./patterns.md) | ContentScreen, Section, Form/Settings 조합 |
+| [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
+| [../README.md](../README.md) | 모노레포 디렉터리 개요 |

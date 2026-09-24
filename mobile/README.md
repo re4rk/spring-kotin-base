@@ -16,7 +16,7 @@ mobile/
 ## UI 방향
 
 **시스템 UI(`@expo/ui`) 최대화 + DS 토큰으로 브랜드 통일.**  
-원칙·체크리스트·최종 목표 → [`docs/README.md`](./docs/README.md).
+원칙·체크리스트·패키지 구성 → [`docs/README.md`](./docs/README.md) · [package-architecture.md](./docs/package-architecture.md).
 
 ## 화면 회전
 
