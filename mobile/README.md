@@ -70,8 +70,9 @@ JS·에셋을 Expo CDN에 올리고, **Expo Go**에서 expo.dev **Preview QR**�
 
 ```bash
 cd mobile
-yarn update:preview              # branch: preview
-# yarn update:production         # branch: production
+yarn update:preview              # --auto → 최근 git 커밋 메시지를 update message로
+# yarn update:production
+# 커스텀 메시지: cd apps/production && yarn eas update --branch preview --environment preview --message "설명"
 ```
 
 1. [expo.dev](https://expo.dev) → 프로젝트 **base** → **Updates** → 해당 업데이트 **Preview** QR  
