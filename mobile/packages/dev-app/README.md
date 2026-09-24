@@ -26,4 +26,4 @@ import { isDevMenuEnabled, navigateToDevHub } from '@base/dev-app';
 
 ## Standalone `apps/dev` (선택)
 
-별도 Expo 앱이 필요할 때만 `npm run start:dev`. 일반 개발은 production 하나면 됩니다.
+별도 Expo 앱이 필요할 때만 `yarn start:dev`. 일반 개발은 production 하나면 됩니다.

@@ -14,7 +14,7 @@ cp backend/.env.example backend/.env
 # 3. 실행
 cd backend && ./gradlew :api:bootRun
 cd frontend && npm install && npm run dev
-cd mobile && npm install && npm start   # Expo: apps/production
+cd mobile && yarn install && yarn start   # Expo: apps/production
 ```
 
 Frontend 추가 설정이 필요하면 `frontend/.env.example`을 참고해 `.env.local`을 만드세요.  

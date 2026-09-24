@@ -1,6 +1,6 @@
 # mobile
 
-Expo 모노레포.
+Expo 모노레포. **패키지 매니저: Yarn 1 (Classic) workspaces** — `yarn.lock` 커밋, `mobile/`에서 `npm install` 사용하지 않음.
 
 ```
 mobile/
@@ -32,11 +32,11 @@ mobile/
 
 ```bash
 cd mobile
-npm install
-npm start              # production 하나면 충분
-npm run android        # 에뮬/기기 (Metro 8081 사용 중이면 포트 분리 또는 기존 Metro에 `a`)
-npm run lint
-npm run typecheck
+yarn install
+yarn start              # production 하나면 충분
+yarn android            # 에뮬/기기 (Metro 8081 사용 중이면 포트 분리 또는 기존 Metro에 `a`)
+yarn lint
+yarn typecheck
 ```
 
 `__DEV__` → **설정 → 컴포넌트 & 템플릿** → `/dev` · 하단 탭 **디자인 시스템** / **예시**.

@@ -2,17 +2,18 @@
   "name": "mobile",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "yarn@1.22.22",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "start": "npm run start -w @base/app",
-    "start:dev": "npm run start -w @base/dev",
-    "android": "npm run android -w @base/app",
-    "ios": "npm run ios -w @base/app",
-    "web": "npm run web -w @base/app",
-    "typecheck": "npm run typecheck -w @base/app && npm run typecheck -w @base/dev",
-    "lint": "npm run lint -w @base/app && npm run lint -w @base/dev"
+    "start": "yarn workspace @base/app start",
+    "start:dev": "yarn workspace @base/dev start",
+    "android": "yarn workspace @base/app android",
+    "ios": "yarn workspace @base/app ios",
+    "web": "yarn workspace @base/app web",
+    "typecheck": "yarn workspace @base/app typecheck && yarn workspace @base/dev typecheck",
+    "lint": "yarn workspace @base/app lint && yarn workspace @base/dev lint"
   }
 }

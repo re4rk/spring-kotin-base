@@ -21,7 +21,7 @@
    - `FormScreen` / `SettingsScreen`이 “라벨 DS + 컨trol Native” 조합의 **기본 레시피** 문서화·데모 반영
 
 4. **품질**  
-   - `npm run lint` 유지  
+   - `yarn lint` 유지  
    - `typecheck` 기존 이슈 해소 (Expo Router `DevRouter`, web hook 등)  
    - iOS · Android 실기/에뮬에서 `/dev/native-ui` 회귀 확인
 
@@ -123,8 +123,8 @@
 
 | 항목 | 상태 | 비고 |
 |------|------|------|
-| `npm run lint` | [x] | |
-| `npm run typecheck` | [~] | `settings.tsx` DevRouter 등 |
+| `yarn lint` | [x] | |
+| `yarn typecheck` | [~] | `settings.tsx` DevRouter 등 |
 | Android / iOS Dev 수동 QA 체크리스트 | [~] | 에뮬 `Medium_Phone_API_36.1` 등 — 문서만 |
 
 ---

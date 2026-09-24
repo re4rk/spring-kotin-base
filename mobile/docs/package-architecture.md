@@ -1,6 +1,6 @@
 # 모노레포 공통 패키지 구성
 
-React Native / Expo 앱을 **모노레포(npm workspaces 등)** 로 만들 때, 아래 **5개 영역**을 내부 라이브러리로 미리 나누면 재사용·테스트·앱 간 일관성이 좋아집니다.
+React Native / Expo 앱을 **모노레포(Yarn workspaces 등)** 로 만들 때, 아래 **5개 영역**을 내부 라이브러리로 미리 나누면 재사용·테스트·앱 간 일관성이 좋아집니다.
 
 이 문서는 일반적인 모범 사례를 정리하고, **`mobile/` 레포(`@base/*` 워크스페이스)에서의 현재 상태·추천 이름·도입 순서**를 함께 적어 둡니다.
 
@@ -112,7 +112,7 @@ mobile/
 
 ## `@base/*` 의존성 규칙 (전이 금지)
 
-npm workspaces에는 Gradle **`api` / `implementation` 구분이 없습니다.**  
+Yarn workspaces(npm과 동일하게)에는 Gradle **`api` / `implementation` 구분이 없습니다.**  
 `node_modules`에 설치만 되어 있으면 TypeScript·Metro가 **다른 패키지 경유(transitive)로도 import가 “될 수”** 있습니다. 그건 Kotlin에서 `implementation`인데 우연히 classpath에 올라온 것과 비슷하고, **의도된 설계가 아닙니다.**
 
 | Gradle (비유) | 이 레포 규칙 |
@@ -161,7 +161,7 @@ expo-haptics ──► @base/native      (햅틱·링킹·디바이스)
    - `@base/ui` `Native*`와 **역할 분리** 유지  
 
 5. **Turborepo / Nx**  
-   - 앱·패키지 수가 더 늘 때 빌드/캐시 최적화용. 지금은 npm workspaces로 충분  
+   - 앱·패키지 수가 더 늘 때 빌드/캐시 최적화용. 지금은 Yarn workspaces로 충분  
 
 ---
 
