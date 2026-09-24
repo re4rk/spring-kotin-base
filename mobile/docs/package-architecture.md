@@ -110,6 +110,24 @@ mobile/
 
 ---
 
+## `@base/*` 의존성 규칙 (전이 금지)
+
+npm workspaces에는 Gradle **`api` / `implementation` 구분이 없습니다.**  
+`node_modules`에 설치만 되어 있으면 TypeScript·Metro가 **다른 패키지 경유(transitive)로도 import가 “될 수”** 있습니다. 그건 Kotlin에서 `implementation`인데 우연히 classpath에 올라온 것과 비슷하고, **의도된 설계가 아닙니다.**
+
+| Gradle (비유) | 이 레포 규칙 |
+|---------------|--------------|
+| `implementation(project(":api"))` — 내 코드에서만 사용 | **`import`하는 모든 `@base/*`를 그 패키지·앱의 `package.json`에 직접 선언** |
+| `api(project(":api"))` — 내 API 표면에 노출 | `@base/store`가 `@base/api` 타입을 **re-export**할 때만 소비자가 `@base/api`를 추가 (가능하면 피하고 store 타입만 쓰기) |
+| transitive로 upstream 타입 쓰기 | **금지** — `@base/app`이 `@base/api`를 쓰면 `@base/store`에만 의존하지 말고 **`@base/api`도 dependencies에 명시** |
+
+**앱(`@base/app`)** — 코드에서 import하는 `@base/*`만 dependencies (Expo/RN 셸 제외).  
+**패키지** — 예: `@base/ui` → `@base/design-system`만 직접 의존, `@base/utils`는 ui가 import하지 않으면 넣지 않음.
+
+Expo 네이티브 모듈(`expo-image-picker` 등)은 **`@base/native` dependencies**에 두고, 앱은 `@base/native` + autolinking으로 충분 (앱 `package.json`에 중복 나열하지 않음).
+
+---
+
 ## UI 레이어 (이 레포만의 쪼개기)
 
 가이드의 단일 `@repo/ui` 대신 **역할 분리**:

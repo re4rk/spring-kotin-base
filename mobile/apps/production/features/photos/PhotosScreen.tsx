@@ -148,7 +148,7 @@ export function PhotosScreen() {
               ]}>
               <Image
                 source={{ uri: photo.uri }}
-                style={StyleSheet.absoluteFillObject}
+                style={StyleSheet.absoluteFill}
                 resizeMode="cover"
               />
               <View style={[styles.caption, { backgroundColor: theme.colors.background.primary }]}>
