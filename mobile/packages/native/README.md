@@ -16,7 +16,13 @@ await haptics.selection();
 await haptics.success();
 await openExternalUrl('https://docs.expo.dev/');
 const info = getDeviceSummary();
+
+await captureAndStorePhoto(); // 카메라 → documentDirectory/photos
+await pickAndStorePhotosFromLibrary({ allowsMultipleSelection: true });
+const photos = await listStoredPhotos();
 ```
+
+Expo Go에서 카메라·저장 가능 (`expo-image-picker` + `expo-file-system/legacy`).
 
 ## TODO
 

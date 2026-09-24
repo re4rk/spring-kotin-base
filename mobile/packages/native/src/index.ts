@@ -10,3 +10,16 @@ export {
   type NativePermissionKind,
   type PermissionStatus,
 } from './permissions';
+
+export {
+  captureAndStorePhoto,
+  capturePhotoFromCamera,
+  deleteStoredPhoto,
+  listStoredPhotos,
+  pickAndStorePhotosFromLibrary,
+  pickPhotosFromLibrary,
+  type CapturePhotoOptions,
+  type CapturePhotoResult,
+  type PickPhotoOptions,
+  type StoredPhoto,
+} from './media';

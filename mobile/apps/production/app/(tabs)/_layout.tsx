@@ -29,6 +29,13 @@ export default function TabLayout() {
           md="home"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="photos" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>사진</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'camera', selected: 'camera.fill' }}
+          md="photo_camera"
+        />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings" disableTransparentOnScrollEdge>
         <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
