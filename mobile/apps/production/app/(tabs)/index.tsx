@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useAuth } from '@base/mobile-store';
-import { Button, Stack, Text, useTheme } from '@base/mobile-design-system';
+import { useAuth } from '@base/store';
+import { Button, Stack, Text, useTheme } from '@base/design-system';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -26,7 +26,7 @@ export default function HomeScreen() {
             base
           </Text>
           <Text variant="body" tone="secondary">
-            프로덕션 Expo 앱 (`@base/mobile-app`)입니다.
+            프로덕션 Expo 앱 (`@base/app`)입니다.
           </Text>
           {!isLoading && isAuthenticated && session ? (
             <Text variant="caption" tone="muted">

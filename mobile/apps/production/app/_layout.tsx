@@ -8,8 +8,8 @@ import {
   AppStoreProvider,
   useResolvedColorScheme,
   useSettingsStore,
-} from '@base/mobile-store';
-import { DesignSystemProvider } from '@base/mobile-design-system';
+} from '@base/store';
+import { DesignSystemProvider } from '@base/design-system';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -53,7 +53,7 @@ function RootLayoutNav() {
   return (
     <DesignSystemProvider colorScheme={colorScheme}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <AppStoreProvider authStorage={{ keyPrefix: '@base/mobile-app/' }}>
+        <AppStoreProvider authStorage={{ keyPrefix: '@base/app/' }}>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ title: '로그인', presentation: 'modal' }} />

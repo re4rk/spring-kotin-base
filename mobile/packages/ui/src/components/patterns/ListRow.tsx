@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
-import { Divider, Text, useTheme } from '@base/mobile-design-system';
+import { Divider, Text, useTheme } from '@base/design-system';
 
 export type ListRowProps = {
   title: string;

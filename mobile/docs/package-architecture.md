@@ -2,7 +2,7 @@
 
 React Native / Expo 앱을 **모노레포(npm workspaces 등)** 로 만들 때, 아래 **5개 영역**을 내부 라이브러리로 미리 나누면 재사용·테스트·앱 간 일관성이 좋아집니다.
 
-이 문서는 일반적인 모범 사례를 정리하고, **`mobile/` 레포(`@base/mobile-*`)에서의 현재 상태·추천 이름·도입 순서**를 함께 적어 둡니다.
+이 문서는 일반적인 모범 사례를 정리하고, **`mobile/` 레포(`@base/*` 워크스페이스)에서의 현재 상태·추천 이름·도입 순서**를 함께 적어 둡니다.
 
 ---
 
@@ -19,7 +19,7 @@ React Native / Expo 앱을 **모노레포(npm workspaces 등)** 로 만들 때, 
 | Layout | `Stack`, `Spacer`, flex 래퍼 |
 | (선택) 스타일 스택 | NativeWind, Restyle, Tamagui 등 |
 
-**이 레포 방향:** Tailwind 계열 대신 **토큰 + `useTheme()`** (`@base/mobile-design-system`). 시스템 컨트rol은 `@expo/ui` → `@base/mobile-ui` `Native*`.
+**이 레포 방향:** Tailwind 계열 대신 **토큰 + `useTheme()`** (`@base/design-system`). 시스템 컨트rol은 `@expo/ui` → `@base/ui` `Native*`.
 
 ### 2. API / Network Client
 
@@ -83,14 +83,14 @@ RN에서 디바이스·OS 기능 추상화.
 ```
 mobile/
   apps/
-    production/          @base/mobile-app
-    dev/                 @base/mobile-dev
+    production/          @base/app
+    dev/                 @base/dev
   packages/
-    design-system/       @base/mobile-design-system   ← 영역 1 (토큰·프리미티브)
-    ui/                  @base/mobile-ui              ← 영역 1 (패턴·Native*·inset)
-    dev-app/             @base/mobile-dev-app         ← 데모·카탈로그 (공통 lib 아님)
-    utils/               @base/mobile-utils           ← 영역 3 (format · validate · log · storage)
-    store/               @base/mobile-store           ← 영역 5 (auth + global config)
+    design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
+    ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
+    dev-app/             @base/dev-app         ← 데모·카탈로그 (공통 lib 아님)
+    utils/               @base/utils           ← 영역 3 (format · validate · log · storage)
+    store/               @base/store           ← 영역 5 (auth + global config)
 ```
 
 | 영역 | `@base/*` | 상태 | 비고 |
@@ -98,7 +98,7 @@ mobile/
 | **1 UI / DS** | `mobile-design-system`, `mobile-ui` | **구축됨** | DS / UI **2패키지 분리** 권장 유지. 상세 → [ui-strategy.md](./ui-strategy.md), [patterns.md](./patterns.md) |
 | **2 API** | (없음) | **미구현** | `.env` base URL만. 웹 `frontend/packages/api`와 **타입·에러 규약 공유** 검토 |
 | **3 Utils** | `mobile-utils` | **구축됨** | `format*` · Zod · `createLogger` · `createAsyncStorage`. README → `packages/utils` |
-| **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/mobile-native` 분리 |
+| **4 Native bridge** | `mobile-ui` 내부 | **부분** | `Native*`, glass, header, `useNativeBrand`. 커지면 `@base/native` 분리 |
 | **5 Store / Auth** | `mobile-store` | **구축됨** | Zustand `useAuthStore` + `useSettingsStore`. `AppStoreProvider`. JWT는 API와 |
 
 **의도적으로 넣지 않은 것**
@@ -114,8 +114,8 @@ mobile/
 
 | 패키지 | 책임 |
 |--------|------|
-| `@base/mobile-design-system` | tokens, theme, `Text`, `Button`, `Surface`, `Stack`, … |
-| `@base/mobile-ui` | `ContentScreen`, `Section`, Form/Settings 레시피, `@expo/ui` `Native*`, inset SSOT |
+| `@base/design-system` | tokens, theme, `Text`, `Button`, `Surface`, `Stack`, … |
+| `@base/ui` | `ContentScreen`, `Section`, Form/Settings 레시피, `@expo/ui` `Native*`, inset SSOT |
 
 앱 화면은 보통 **둘 다 import**: 셸·리스트·폼 = ui, 타이포·CTA·카드 = DS.
 
@@ -123,15 +123,15 @@ mobile/
 
 ## 추천 도입 순서 (Dev → Production)
 
-1. **`@base/mobile-api`** (또는 repo 공유 client + mobile wrapper)  
+1. **`@base/api`** (또는 repo 공유 client + mobile wrapper)  
    - `createClient`, `ApiError`, auth header, (후속) refresh queue  
    - React Query provider는 **앱 `_layout`**, hook은 feature/screen 근처도 OK  
 
-2. ~~**공유 utils**~~ → **`@base/mobile-utils`** (mobile/packages/utils)  
+2. ~~**공유 utils**~~ → **`@base/utils`** (mobile/packages/utils)  
 
-3. ~~**`@base/mobile-store`**~~ — ✅ auth + global config (토큰·refresh는 API 패키지와)  
+3. ~~**`@base/store`**~~ — ✅ auth + global config (토큰·refresh는 API 패키지와)  
 
-4. **Expo 네이티브 surface 증가 시 `@base/mobile-native`**  
+4. **Expo 네이티브 surface 증가 시 `@base/native`**  
    - permissions, haptics, linking — ui 패키지 비대화 방지  
 
 5. **Turborepo / Nx**  
@@ -156,5 +156,5 @@ mobile/
 | [patterns.md](./patterns.md) | ContentScreen, Section, Form/Settings 조합 |
 | [roadmap-checklist.md](./roadmap-checklist.md) | UI·Native·Glass 등 진행 체크리스트 |
 | [../README.md](../README.md) | 모노레포 디렉터리 개요 |
-| [../packages/utils/README.md](../packages/utils/README.md) | `@base/mobile-utils` API 요약 |
-| [../packages/store/README.md](../packages/store/README.md) | `@base/mobile-store` |
+| [../packages/utils/README.md](../packages/utils/README.md) | `@base/utils` API 요약 |
+| [../packages/store/README.md](../packages/store/README.md) | `@base/store` |

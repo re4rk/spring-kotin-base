@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { useTheme } from '@base/mobile-design-system';
+import { useTheme } from '@base/design-system';
 
 import { resolveScreenInsets, type ScreenInsets } from './screenInsets';
 

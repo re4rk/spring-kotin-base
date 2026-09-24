@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
-import { Button, Text, useTheme } from '@base/mobile-design-system';
-import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
+import { Button, Text, useTheme } from '@base/design-system';
+import { ContentScreen, Section, ListRow } from '@base/ui';
 
 const OPTIONS = ['택배 배송', '새벽 배송', '매장 픽업'] as const;
 

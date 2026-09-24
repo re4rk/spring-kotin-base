@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ContentScreen, Section, ListRow, NativeSegmentedControl } from '@base/mobile-ui';
+import { ContentScreen, Section, ListRow, NativeSegmentedControl } from '@base/ui';
 
 const FILTERS = ['전체', '진행중', '완료'];
 

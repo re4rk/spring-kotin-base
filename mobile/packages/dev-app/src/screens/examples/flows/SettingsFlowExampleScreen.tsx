@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { ContentScreen, Section, ListRow, SettingsRow } from '@base/mobile-ui';
+import { ContentScreen, Section, ListRow, SettingsRow } from '@base/ui';
 
 export function SettingsFlowExampleScreen() {
   const [push, setPush] = useState(true);

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Text, useTheme } from '@base/mobile-design-system';
+import { Text, useTheme } from '@base/design-system';
 import {
   FormField,
   FormScreen,
@@ -12,7 +12,7 @@ import {
   NativePicker,
   NativeSegmentedControl,
   useNativeHeaderScreen,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const DEAL_TYPES = ['판매', '나눔', '구매'] as const;
 

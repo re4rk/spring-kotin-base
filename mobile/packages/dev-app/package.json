@@ -1,5 +1,5 @@
 {
-  "name": "@base/mobile-dev-app",
+  "name": "@base/dev-app",
   "version": "0.0.0",
   "private": true,
   "main": "./src/index.ts",
@@ -8,9 +8,9 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@base/mobile-design-system": "*",
-    "@base/mobile-ui": "*",
-    "@base/mobile-utils": "*",
+    "@base/design-system": "*",
+    "@base/ui": "*",
+    "@base/utils": "*",
     "@expo/ui": "~57.0.19"
   },
   "peerDependencies": {

@@ -1,5 +1,5 @@
 {
-  "name": "@base/mobile-ui",
+  "name": "@base/ui",
   "version": "0.0.0",
   "private": true,
   "main": "./src/index.ts",
@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@base/mobile-design-system": "*",
+    "@base/design-system": "*",
     "@expo/ui": "~57.0.19",
     "expo-glass-effect": "~57.0.3"
   },

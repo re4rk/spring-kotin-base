@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
-import { Text } from '@base/mobile-design-system';
+import { Text } from '@base/design-system';
 
 import { getFlowExampleEntry, isFlowExampleSlug } from './flowExampleRegistry';
 

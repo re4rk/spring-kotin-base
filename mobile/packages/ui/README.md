@@ -1,6 +1,6 @@
-# @base/mobile-ui
+# @base/ui
 
-Expo 앱 여러 개가 공유하는 **React Native UI·훅** 패키지입니다. `@base/mobile-design-system` 위에 올립니다.
+Expo 앱 여러 개가 공유하는 **React Native UI·훅** 패키지입니다. `@base/design-system` 위에 올립니다.
 
 ## 구조
 
@@ -22,7 +22,7 @@ src/
 폼 템플릿:
 
 ```tsx
-import { FormScreen, FormSection, FormField, FormActions } from '@base/mobile-ui';
+import { FormScreen, FormSection, FormField, FormActions } from '@base/ui';
 
 <FormScreen title="프로필" subtitle="…">
   <FormSection title="기본">
@@ -52,7 +52,7 @@ community **8종**은 위로 커버됩니다. `@expo/ui/swift-ui` · `jetpack-co
 `DesignSystemProvider` 안에서 `useNativeBrand()`가 DS `interactive.primary` 등을 네이티브 tint로 매핑합니다. `NativeSlider` · `NativeSegmentedControl` · `NativeDateTimePicker`는 prop을 생략하면 자동 적용됩니다. SwiftUI/Compose 블록은 `BrandedNativeHost`(`seedColor`)로 감쌉니다.
 
 ```tsx
-import { useNativeBrand, BrandedNativeHost, NativeSlider } from '@base/mobile-ui';
+import { useNativeBrand, BrandedNativeHost, NativeSlider } from '@base/ui';
 
 const brand = useNativeBrand();
 <NativeSlider value={0.5} onValueChange={setV} />
@@ -64,7 +64,7 @@ Dev 앱에서 **설정 → 컴포넌트 & 템플릿 → Dev → 네이티브 UI*
 네이티브 메뉴 (iOS SwiftUI Menu):
 
 ```tsx
-import { NativeMenu } from '@base/mobile-ui';
+import { NativeMenu } from '@base/ui';
 
 <NativeMenu
   actions={[
@@ -80,7 +80,7 @@ import { NativeMenu } from '@base/mobile-ui';
 설정 화면 템플릿:
 
 ```tsx
-import { SettingsScreen, SettingsSection, SettingsRow } from '@base/mobile-ui';
+import { SettingsScreen, SettingsSection, SettingsRow } from '@base/ui';
 
 <SettingsScreen subtitle="…">
   <SettingsSection title="일반">
@@ -89,4 +89,4 @@ import { SettingsScreen, SettingsSection, SettingsRow } from '@base/mobile-ui';
 </SettingsScreen>
 ```
 
-다른 앱에서 쓰려면 workspace에 `"@base/mobile-ui": "*"`를 추가하고 Metro `watchFolders`에 `packages/`가 포함되면 됩니다.
+다른 앱에서 쓰려면 workspace에 `"@base/ui": "*"`를 추가하고 Metro `watchFolders`에 `packages/`가 포함되면 됩니다.

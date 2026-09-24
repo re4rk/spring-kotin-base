@@ -17,14 +17,14 @@ import {
   useTheme,
   VStack,
   type TextVariant,
-} from '@base/mobile-design-system';
+} from '@base/design-system';
 import {
   GlassSurface,
   ListRow,
   NativeHeaderTextButton,
   useGlassTone,
   useNativeHeaderScreen,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const typographyVariants = Object.keys(textVariants) as TextVariant[];
 
@@ -119,7 +119,7 @@ export function DesignComponentsDemoScreen() {
         </Surface>
       </Section>
 
-      <Section title="ListRow (@base/mobile-ui)">
+      <Section title="ListRow (@base/ui)">
         <Surface variant="elevated" radius="xl" padding="none">
           <ListRow title="일반 행" subtitle="subtitle" onPress={() => {}} />
           <ListRow title="값 표시" value="v1.0" showChevron={false} showSeparator={false} />

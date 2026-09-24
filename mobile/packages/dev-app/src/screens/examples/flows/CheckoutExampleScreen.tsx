@@ -7,7 +7,7 @@ import {
   FormSection,
   NativeSegmentedControl,
   SettingsRow,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const PAYMENTS = ['카드', '계좌', '간편결제'];
 

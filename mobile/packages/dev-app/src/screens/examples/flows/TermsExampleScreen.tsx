@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Button, Text, useTheme } from '@base/mobile-design-system';
+import { Button, Text, useTheme } from '@base/design-system';
 
 const TERMS = `제1조 (목적)
 본 약관은 base 서비스(이하 "서비스")의 이용과 관련하여 회사와 이용자 간 권리·의무를 정합니다.

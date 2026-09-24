@@ -8,7 +8,7 @@ import {
   FormField,
   FormScreen,
   FormSection,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 type RequiredConsentKey = 'terms' | 'privacy' | 'age';
 

@@ -4,6 +4,6 @@ export type AuthSession = {
 };
 
 export type AuthStorageConfig = {
-  /** AsyncStorage key prefix (default `@base/mobile-store/`) */
+  /** AsyncStorage key prefix (default `@base/store/`) */
   keyPrefix?: string;
 };

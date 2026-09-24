@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
-import { DesignSystemProvider } from '@base/mobile-design-system';
+import { DesignSystemProvider } from '@base/design-system';
 
 export { ErrorBoundary } from 'expo-router';
 

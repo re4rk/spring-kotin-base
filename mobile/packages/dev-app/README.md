@@ -1,4 +1,4 @@
-# @base/mobile-dev-app
+# @base/dev-app
 
 공용 **데모 화면** 패키지 (디자인 컴포넌트 · 폼 · 설정 템플릿).  
 **같은 Expo 앱 안**에서 `/dev` 라우트로 열도록 설계했습니다.
@@ -10,7 +10,7 @@
 설정 등에서:
 
 ```tsx
-import { isDevMenuEnabled, navigateToDevHub } from '@base/mobile-dev-app';
+import { isDevMenuEnabled, navigateToDevHub } from '@base/dev-app';
 
 {isDevMenuEnabled() ? (
   <SettingsRow label="컴포넌트 & 템플릿" onPress={() => navigateToDevHub(router)} />

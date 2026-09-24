@@ -1,7 +1,7 @@
 # 로드맵 · 체크리스트
 
 > 상태: **완료** `[x]` · **부분** `[~]` · **미착수** `[ ]`  
-> 마지막 정리: 코드베이스 기준 (Dev 허브 + `@base/mobile-ui` export)
+> 마지막 정리: 코드베이스 기준 (Dev 허브 + `@base/ui` export)
 
 ---
 
@@ -42,7 +42,7 @@
 
 ---
 
-## B. Design System (`@base/mobile-design-system`)
+## B. Design System (`@base/design-system`)
 
 | 항목 | 상태 | 비고 |
 |------|------|------|
@@ -87,7 +87,7 @@
 
 ---
 
-## E. UI 템플릿 (`@base/mobile-ui`)
+## E. UI 템플릿 (`@base/ui`)
 
 | 항목 | 상태 | 비고 |
 |------|------|------|
@@ -114,7 +114,7 @@
 |------|------|------|
 | `BrandedNativeHost` + 단일 Button 데모 | [x] | Dev only |
 | 예시 Form/List 화면 (platform split) | [ ] | “설정형” 1화면 목표 |
-| `@base/mobile-ui` thin wrapper (Form, Toggle, …) | [ ] | 필요 시 — community 우선 |
+| `@base/ui` thin wrapper (Form, Toggle, …) | [ ] | 필요 시 — community 우선 |
 | Web 전략 (DS fallback) | [~] | 문서화됨, 화면별 정책 미정 |
 
 ---

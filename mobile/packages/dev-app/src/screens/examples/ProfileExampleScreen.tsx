@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { AvatarPlaceholder, Badge, HStack, useTheme } from '@base/mobile-design-system';
+import { AvatarPlaceholder, Badge, HStack, useTheme } from '@base/design-system';
 import {
   FormActions,
   FormField,
@@ -12,7 +12,7 @@ import {
   NativeHeaderTextButton,
   NativePicker,
   useNativeHeaderScreen,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const ROLES = [
   { label: '독자', value: 'reader' },

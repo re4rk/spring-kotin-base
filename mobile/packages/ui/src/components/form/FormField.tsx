@@ -1,5 +1,5 @@
 import { TextInput, type TextInputProps } from 'react-native';
-import { useTheme } from '@base/mobile-design-system';
+import { useTheme } from '@base/design-system';
 
 import { LabeledControl } from '../patterns/LabeledControl';
 

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
-import { IconButton, Text, useTheme } from '@base/mobile-design-system';
+import { IconButton, Text, useTheme } from '@base/design-system';
 import {
   ContentScreen,
   Section,
@@ -10,7 +10,7 @@ import {
   NativeBottomSheetProvider,
   NativeMenu,
   type NativeBottomSheetRef,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const ITEMS = [
   { id: 'a', title: 'Weekly note', meta: '초안' },

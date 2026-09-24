@@ -8,7 +8,7 @@ import {
   FormSection,
   NativeField,
   NativePicker,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());

@@ -2,7 +2,7 @@
 
 ## 한 줄 목표
 
-**컨트롤·인터랙션은 OS 네이티브(`@expo/ui`)에 맡기고, 앱이 “우리 제품”처럼 보이게 하는 것은 `@base/mobile-design-system` 토큰으로 통일한다.**
+**컨트롤·인터랙션은 OS 네이티브(`@expo/ui`)에 맡기고, 앱이 “우리 제품”처럼 보이게 하는 것은 `@base/design-system` 토큰으로 통일한다.**
 
 픽셀 단위로 iOS/Android/Web을 한 컴포넌트로 똑같이 만드는 것이 아니라, **같은 primary 색·같은 문구 계층·같은 간격**을 유지하면서 **행·피커·슬라이더 실루엣은 플랫폼에 맡긴다.**
 
@@ -14,10 +14,10 @@
 ┌─────────────────────────────────────────────────────────┐
 │  앱 화면 (apps/production)                               │
 ├─────────────────────────────────────────────────────────┤
-│  @base/mobile-ui — 템플릿·래퍼·Glass·무한스크롤          │
+│  @base/ui — 템플릿·래퍼·Glass·무한스크롤          │
 │    Form* / Settings* / Native* / BrandedNativeHost      │
 ├─────────────────────────────────────────────────────────┤
-│  @base/mobile-design-system — 토큰·Text·Button·Surface  │
+│  @base/design-system — 토큰·Text·Button·Surface  │
 │    (브랜드 계약의 단일 출처)                               │
 ├─────────────────────────────────────────────────────────┤
 │  @expo/ui community — Slider, Picker, Menu, …           │
@@ -34,7 +34,7 @@
 ### 2. 단일 컨트rol · 시스템 동작 → **`@expo/ui` community + `Native*`**
 
 - Slider, SegmentedControl, Picker, DateTimePicker, Menu, BottomSheet, PagerView, MaskedView
-- `@base/mobile-ui`의 `Native*`는 **import 경로·이름 통일** + **`useNativeBrand()` 기본 tint**
+- `@base/ui`의 `Native*`는 **import 경로·이름 통일** + **`useNativeBrand()` 기본 tint**
 
 ### 3. “설정 앱 같은” 덩어리 UI (선택) → **SwiftUI / Compose + `BrandedNativeHost`**
 

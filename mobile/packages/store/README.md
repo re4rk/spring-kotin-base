@@ -1,4 +1,4 @@
-# @base/mobile-store
+# @base/store
 
 앱 **전역 상태** (Zustand): 인증 세션 + global config (테마, locale, 알림·분석).
 
@@ -16,9 +16,9 @@ import {
   useResolvedColorScheme,
   useSettings,
   useSettingsStore,
-} from '@base/mobile-store';
+} from '@base/store';
 
-<AppStoreProvider authStorage={{ keyPrefix: '@base/mobile-app/' }}>
+<AppStoreProvider authStorage={{ keyPrefix: '@base/app/' }}>
   …
 </AppStoreProvider>
 ```
@@ -27,4 +27,4 @@ import {
 - **`useSettings()`** — global config  
 - **`useResolvedColorScheme()`** — DS / Navigation color scheme  
 
-JWT·API 연동은 `@base/mobile-api` 추가 후 `useAuthStore` 확장.
+JWT·API 연동은 `@base/api` 추가 후 `useAuthStore` 확장.

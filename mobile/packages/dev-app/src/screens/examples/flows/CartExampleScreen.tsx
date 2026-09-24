@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
-import { Button, HStack, Text, useTheme } from '@base/mobile-design-system';
-import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
+import { Button, HStack, Text, useTheme } from '@base/design-system';
+import { ContentScreen, Section, ListRow } from '@base/ui';
 
 const ITEMS = [
   { id: '1', name: '무선 이어폰 Pro', price: 89000, qty: 1 },

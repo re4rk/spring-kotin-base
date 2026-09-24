@@ -1,5 +1,5 @@
 import { Button, Text } from '@expo/ui/jetpack-compose';
-import { BrandedNativeHost } from '@base/mobile-ui';
+import { BrandedNativeHost } from '@base/ui';
 
 export function NativeBrandHostDemo() {
   return (

@@ -5,14 +5,14 @@ Expo 모노레포.
 ```
 mobile/
   apps/
-    production/     @base/mobile-app   ← 일반 개발·실행
-    dev/              @base/mobile-dev   (선택, standalone QA 클라이언트)
+    production/     @base/app   ← 일반 개발·실행
+    dev/              @base/dev   (선택, standalone QA 클라이언트)
   packages/
-    design-system/    @base/mobile-design-system
-    ui/               @base/mobile-ui
-    utils/            @base/mobile-utils — format · validate · log · storage
-    store/            @base/mobile-store — auth + global config (Zustand)
-    dev-app/          @base/mobile-dev-app — /dev 데모 화면 (production에 포함)
+    design-system/    @base/design-system
+    ui/               @base/ui
+    utils/            @base/utils — format · validate · log · storage
+    store/            @base/store — auth + global config (Zustand)
+    dev-app/          @base/dev-app — /dev 데모 화면 (production에 포함)
 ```
 
 ## UI 방향
@@ -24,7 +24,7 @@ mobile/
 
 `apps/*/app.json` — `orientation: "default"` + iOS 4방향 `infoPlist`.  
 **네이티브 반영**은 dev client / `expo prebuild` 후 **재빌드**가 필요할 수 있습니다 (Expo Go는 호스트 앱 설정을 따를 수 있음).  
-반응형 분기: `useLayoutMetrics()` (`@base/mobile-design-system`).
+반응형 분기: `useLayoutMetrics()` (`@base/design-system`).
 
 ## 실행
 

@@ -1,4 +1,4 @@
-import { useTheme } from '@base/mobile-design-system';
+import { useTheme } from '@base/design-system';
 import { useNavigation } from 'expo-router';
 import { useLayoutEffect, useMemo } from 'react';
 
@@ -9,7 +9,7 @@ import {
 
 /**
  * 화면에서 Expo Router 스택 **네이티브 헤더** 옵션 적용.
- * `@base/mobile-design-system` TopNavigation(RN View) 대신 사용.
+ * `@base/design-system` TopNavigation(RN View) 대신 사용.
  */
 export function useNativeHeaderScreen(config: NativeHeaderOptionsConfig) {
   const theme = useTheme();

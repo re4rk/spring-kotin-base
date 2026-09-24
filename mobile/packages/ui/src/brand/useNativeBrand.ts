@@ -1,4 +1,4 @@
-import { useTheme, type ColorScheme, type Theme } from '@base/mobile-design-system';
+import { useTheme, type ColorScheme, type Theme } from '@base/design-system';
 
 /** DS 토큰 → @expo/ui community / Host tint 매핑 */
 export type NativeBrand = {

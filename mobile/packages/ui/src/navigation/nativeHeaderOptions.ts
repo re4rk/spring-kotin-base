@@ -1,4 +1,4 @@
-import type { Theme } from '@base/mobile-design-system';
+import type { Theme } from '@base/design-system';
 import type { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 
 export type NativeHeaderOptionsConfig = {

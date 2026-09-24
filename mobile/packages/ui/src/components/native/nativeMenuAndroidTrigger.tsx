@@ -1,4 +1,4 @@
-import { IconButton } from '@base/mobile-design-system';
+import { IconButton } from '@base/design-system';
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
 

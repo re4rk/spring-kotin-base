@@ -1,6 +1,6 @@
 import { Alert, Pressable, View } from 'react-native';
-import { Surface, Text, useTheme } from '@base/mobile-design-system';
-import { NativeMenu, SettingsScreen, SettingsSection } from '@base/mobile-ui';
+import { Surface, Text, useTheme } from '@base/design-system';
+import { NativeMenu, SettingsScreen, SettingsSection } from '@base/ui';
 
 type DemoRow = {
   id: string;

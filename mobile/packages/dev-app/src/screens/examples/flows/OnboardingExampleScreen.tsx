@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Surface, Text, useTheme, VStack } from '@base/mobile-design-system';
+import { Button, Surface, Text, useTheme, VStack } from '@base/design-system';
 
 const STEPS = [
   { title: '한곳에서 관리', body: '주문·알림·설정을 DS 패턴으로 통일해 보세요.' },

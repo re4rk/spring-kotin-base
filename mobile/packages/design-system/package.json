@@ -1,5 +1,5 @@
 {
-  "name": "@base/mobile-design-system",
+  "name": "@base/design-system",
   "version": "0.0.0",
   "private": true,
   "main": "./src/index.ts",

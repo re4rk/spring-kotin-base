@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { SettingsDemoScreen } from '@base/mobile-dev-app';
+import { SettingsDemoScreen } from '@base/dev-app';
 
 export default function DevSettingsRoute() {
   return (

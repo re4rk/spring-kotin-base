@@ -1,13 +1,13 @@
 import { Alert, Linking } from 'react-native';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { useAuth, useSettings, type ThemePreference } from '@base/mobile-store';
-import { DEV_HUB_PATH, isDevMenuEnabled } from '@base/mobile-dev-app';
+import { useAuth, useSettings, type ThemePreference } from '@base/store';
+import { DEV_HUB_PATH, isDevMenuEnabled } from '@base/dev-app';
 import {
   SettingsRow,
   SettingsScreen,
   SettingsSection,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: '시스템',
@@ -64,7 +64,7 @@ export default function SettingsScreenRoute() {
         </SettingsSection>
       ) : null}
 
-      <SettingsSection title="일반" footer="@base/mobile-store · Zustand persist">
+      <SettingsSection title="일반" footer="@base/store · Zustand persist">
         <SettingsRow
           label="화면 테마"
           value={THEME_LABELS[themePreference]}
@@ -91,7 +91,7 @@ export default function SettingsScreenRoute() {
         title="계정"
         footer={
           session
-            ? '임시 세션 · @base/mobile-store'
+            ? '임시 세션 · @base/store'
             : '로그인하면 이메일이 여기 표시됩니다.'
         }>
         {session ? (

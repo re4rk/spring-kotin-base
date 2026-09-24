@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { CarrotWriteExampleScreen } from '@base/mobile-dev-app';
+import { CarrotWriteExampleScreen } from '@base/dev-app';
 
 export default function ExampleCarrotWriteRoute() {
   return (

@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { MenuDemoScreen } from '@base/mobile-dev-app';
+import { MenuDemoScreen } from '@base/dev-app';
 
 export default function DevMenuRoute() {
   return (

@@ -1,4 +1,4 @@
-import { DesignComponentsDemoScreen } from '@base/mobile-dev-app';
+import { DesignComponentsDemoScreen } from '@base/dev-app';
 
 export default function DesignComponentsRoute() {
   return <DesignComponentsDemoScreen />;

@@ -1,5 +1,5 @@
 import { Pressable, Text as RNText, type TextStyle } from 'react-native';
-import { useTheme } from '@base/mobile-design-system';
+import { useTheme } from '@base/design-system';
 
 export type NativeHeaderTextButtonProps = {
   label: string;

@@ -1,5 +1,5 @@
 import { View, type ViewProps } from 'react-native';
-import { Text, useTheme } from '@base/mobile-design-system';
+import { Text, useTheme } from '@base/design-system';
 
 import { useScreenInsets } from '../../layout/ScreenInsetsContext';
 

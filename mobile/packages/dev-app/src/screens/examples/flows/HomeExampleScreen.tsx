@@ -1,6 +1,6 @@
 import { Alert, Pressable } from 'react-native';
-import { Badge, HStack, Surface, Text, useTheme } from '@base/mobile-design-system';
-import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
+import { Badge, HStack, Surface, Text, useTheme } from '@base/design-system';
+import { ContentScreen, Section, ListRow } from '@base/ui';
 
 const FEED = [
   { title: '오늘의 추천', subtitle: '리퀴드 글래스 · 네이티브 탭', badge: 'NEW' },

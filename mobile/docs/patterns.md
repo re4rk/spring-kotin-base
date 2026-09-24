@@ -17,7 +17,7 @@
 - `keyboardAvoiding` — 폼 키보드 (`FormScreen` 기본)
 - `includeTopInset` — 상단 safe area (`SettingsScreen` 기본)
 
-## Design System (`@base/mobile-design-system`)
+## Design System (`@base/design-system`)
 
 | 패턴 | 컴포넌트 | 용도 |
 |------|----------|------|
@@ -31,7 +31,7 @@
 | CTA | `Button` | primary / secondary / ghost |
 | 상단 바 | `useNativeHeaderScreen` · `NativeHeaderTextButton` | Expo Router 네이티브 stack header |
 
-## Mobile UI (`@base/mobile-ui`)
+## Mobile UI (`@base/ui`)
 
 | 패턴 | 컴포넌트 | 용도 |
 |------|----------|------|

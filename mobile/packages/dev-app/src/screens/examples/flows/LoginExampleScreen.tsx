@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { Button, Text, VStack } from '@base/mobile-design-system';
-import { FormActions, FormField, FormScreen, FormSection } from '@base/mobile-ui';
-import { createLogger, emailSchema, passwordSchema } from '@base/mobile-utils';
+import { Button, Text, VStack } from '@base/design-system';
+import { FormActions, FormField, FormScreen, FormSection } from '@base/ui';
+import { createLogger, emailSchema, passwordSchema } from '@base/utils';
 
 const log = createLogger('LoginExample');
 
@@ -31,7 +31,7 @@ export function LoginExampleScreen() {
   };
 
   return (
-    <FormScreen title="로그인" subtitle="@base/mobile-utils · Zod 검증 (저장 없음)">
+    <FormScreen title="로그인" subtitle="@base/utils · Zod 검증 (저장 없음)">
       <FormSection title="계정">
         <FormField
           label="이메일"

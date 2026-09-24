@@ -1,5 +1,5 @@
 import { View, type ViewProps } from 'react-native';
-import { Button, useTheme } from '@base/mobile-design-system';
+import { Button, useTheme } from '@base/design-system';
 
 export type FormActionsProps = ViewProps & {
   primaryLabel?: string;

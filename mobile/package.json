@@ -7,12 +7,12 @@
     "packages/*"
   ],
   "scripts": {
-    "start": "npm run start -w @base/mobile-app",
-    "start:dev": "npm run start -w @base/mobile-dev",
-    "android": "npm run android -w @base/mobile-app",
-    "ios": "npm run ios -w @base/mobile-app",
-    "web": "npm run web -w @base/mobile-app",
-    "typecheck": "npm run typecheck -w @base/mobile-app && npm run typecheck -w @base/mobile-dev",
-    "lint": "npm run lint -w @base/mobile-app && npm run lint -w @base/mobile-dev"
+    "start": "npm run start -w @base/app",
+    "start:dev": "npm run start -w @base/dev",
+    "android": "npm run android -w @base/app",
+    "ios": "npm run ios -w @base/app",
+    "web": "npm run web -w @base/app",
+    "typecheck": "npm run typecheck -w @base/app && npm run typecheck -w @base/dev",
+    "lint": "npm run lint -w @base/app && npm run lint -w @base/dev"
   }
 }

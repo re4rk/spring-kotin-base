@@ -1,4 +1,4 @@
-# @base/mobile-design-system
+# @base/design-system
 
 React Native(Expo)용 디자인 시스템입니다. 흔히 쓰는 **토큰 → 테마 → 프리미티브 컴포넌트** 구조입니다.
 
@@ -21,7 +21,7 @@ import {
   Button,
   Stack,
   useTheme,
-} from '@base/mobile-design-system';
+} from '@base/design-system';
 
 // app/_layout.tsx
 <DesignSystemProvider>

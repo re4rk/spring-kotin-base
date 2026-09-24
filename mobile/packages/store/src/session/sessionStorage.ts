@@ -2,18 +2,18 @@ import {
   createAsyncStorage,
   createLogger,
   type KeyValueStorage,
-} from '@base/mobile-utils';
+} from '@base/utils';
 
 import type { AuthSession, AuthStorageConfig } from './types';
 
 const log = createLogger('AuthSession');
 const SESSION_KEY = 'session';
 
-let storage: KeyValueStorage = createAsyncStorage({ keyPrefix: '@base/mobile-store/' });
+let storage: KeyValueStorage = createAsyncStorage({ keyPrefix: '@base/store/' });
 
 export function configureAuthStorage(config: AuthStorageConfig = {}): void {
   storage = createAsyncStorage({
-    keyPrefix: config.keyPrefix ?? '@base/mobile-store/',
+    keyPrefix: config.keyPrefix ?? '@base/store/',
   });
 }
 

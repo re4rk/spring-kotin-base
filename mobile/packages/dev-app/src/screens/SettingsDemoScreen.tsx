@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Linking } from 'react-native';
 import Constants from 'expo-constants';
-import { SettingsRow, SettingsScreen, SettingsSection } from '@base/mobile-ui';
+import { SettingsRow, SettingsScreen, SettingsSection } from '@base/ui';
 
 export function SettingsDemoScreen() {
   const [pushEnabled, setPushEnabled] = useState(true);

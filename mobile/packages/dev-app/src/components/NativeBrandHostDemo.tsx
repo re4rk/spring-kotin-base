@@ -1,4 +1,4 @@
-import { Text } from '@base/mobile-design-system';
+import { Text } from '@base/design-system';
 
 /** Web 등 Host 미지원 플랫폼 */
 export function NativeBrandHostDemo() {

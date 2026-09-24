@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { FormActions, FormField, FormScreen, FormSection } from '@base/mobile-ui';
+import { FormActions, FormField, FormScreen, FormSection } from '@base/ui';
 
 export function PasswordExampleScreen() {
   const [current, setCurrent] = useState('');

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Pressable } from 'react-native';
-import { HStack, Text } from '@base/mobile-design-system';
-import { FormActions, FormField, FormScreen, FormSection } from '@base/mobile-ui';
+import { HStack, Text } from '@base/design-system';
+import { FormActions, FormField, FormScreen, FormSection } from '@base/ui';
 
 const STARS = [1, 2, 3, 4, 5] as const;
 

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Button, EmptyState, Text, useTheme, VStack } from '@base/mobile-design-system';
+import { Button, EmptyState, Text, useTheme, VStack } from '@base/design-system';
 
 export function SuccessExampleScreen() {
   const theme = useTheme();

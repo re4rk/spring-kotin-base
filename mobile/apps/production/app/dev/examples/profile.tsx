@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { ProfileExampleScreen } from '@base/mobile-dev-app';
+import { ProfileExampleScreen } from '@base/dev-app';
 
 export default function DevExampleProfileRoute() {
   return (

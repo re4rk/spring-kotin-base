@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FormField, ContentScreen, Section, ListRow } from '@base/mobile-ui';
+import { FormField, ContentScreen, Section, ListRow } from '@base/ui';
 
 const RECENT = ['무선 이어폰', '키보드', '모니터 암'];
 const TRENDING = ['에어팟', '맥북', '캠핑 의자'];

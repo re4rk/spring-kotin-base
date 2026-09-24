@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
-import { Button, EmptyState, Text, useTheme } from '@base/mobile-design-system';
+import { Button, EmptyState, Text, useTheme } from '@base/design-system';
 import {
   ContentScreen,
   FormSection,
   NativeSlider,
   NativeSegmentedControl,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const MODES = ['시스템', '라이트', '다크'];
 

@@ -1,5 +1,5 @@
 import { useRouter, type Href } from 'expo-router';
-import { SettingsRow, SettingsScreen, SettingsSection } from '@base/mobile-ui';
+import { SettingsRow, SettingsScreen, SettingsSection } from '@base/ui';
 
 import { embeddedDevMenuItems, type DevMenuItem } from './devMenuItems';
 
@@ -14,7 +14,7 @@ export function DevHubScreen({
   menuItems = embeddedDevMenuItems,
   title = 'Dev',
   subtitle = '템플릿 · 예시 · @expo/ui',
-  sectionFooter = '다른 Expo 앱은 @base/mobile-dev-app + getDevMenuItems()로 동일 목록을 쓸 수 있습니다.',
+  sectionFooter = '다른 Expo 앱은 @base/dev-app + getDevMenuItems()로 동일 목록을 쓸 수 있습니다.',
 }: DevHubScreenProps) {
   const router = useRouter();
 

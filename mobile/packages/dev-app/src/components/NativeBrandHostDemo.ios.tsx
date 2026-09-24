@@ -1,6 +1,6 @@
 import { Button } from '@expo/ui/swift-ui';
 import { buttonStyle, controlSize } from '@expo/ui/swift-ui/modifiers';
-import { BrandedNativeHost } from '@base/mobile-ui';
+import { BrandedNativeHost } from '@base/ui';
 
 export function NativeBrandHostDemo() {
   return (

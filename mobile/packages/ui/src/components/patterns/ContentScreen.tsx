@@ -11,7 +11,7 @@ import {
   Text,
   useLayoutMetrics,
   useTheme,
-} from '@base/mobile-design-system';
+} from '@base/design-system';
 
 import { ScreenInsetsProvider } from '../../layout/ScreenInsetsContext';
 import { resolveScreenInsets, type HorizontalInset } from '../../layout/screenInsets';

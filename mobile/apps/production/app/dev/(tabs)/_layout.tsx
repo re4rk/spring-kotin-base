@@ -1,6 +1,6 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { DynamicColorIOS, Platform } from 'react-native';
-import { useTheme } from '@base/mobile-design-system';
+import { useTheme } from '@base/design-system';
 
 export default function DevTabLayout() {
   const theme = useTheme();

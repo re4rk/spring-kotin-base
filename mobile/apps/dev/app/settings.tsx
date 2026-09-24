@@ -1,4 +1,4 @@
-import { SettingsDemoScreen } from '@base/mobile-dev-app';
+import { SettingsDemoScreen } from '@base/dev-app';
 
 export default function SettingsRoute() {
   return <SettingsDemoScreen />;

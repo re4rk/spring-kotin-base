@@ -1,4 +1,4 @@
-import type { TextTone } from '@base/mobile-design-system';
+import type { TextTone } from '@base/design-system';
 
 import { isLiquidGlassReady } from './isLiquidGlassReady';
 

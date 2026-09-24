@@ -1,4 +1,4 @@
-# @base/mobile-utils
+# @base/utils
 
 앱 전역 **순수 유틸** (포맷 · Zod 검증 · 로거 · storage 추상화). React UI에 의존하지 않습니다.
 
@@ -13,7 +13,7 @@ import {
   formatDate,
   formatPhoneKR,
   passwordSchema,
-} from '@base/mobile-utils';
+} from '@base/utils';
 
 formatDate(new Date(), { dateStyle: 'long' });
 formatCurrency(12900);

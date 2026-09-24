@@ -1,6 +1,6 @@
 import { Link, Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { Text, useTheme } from '@base/mobile-design-system';
+import { Text, useTheme } from '@base/design-system';
 
 export default function NotFoundScreen() {
   const theme = useTheme();

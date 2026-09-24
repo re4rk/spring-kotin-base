@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Alert, Platform, Pressable, Text as RNText, View } from 'react-native';
-import { Button, Text, useTheme } from '@base/mobile-design-system';
+import { Button, Text, useTheme } from '@base/design-system';
 import {
   NativeBottomSheetModal,
   NativeBottomSheetProvider,
@@ -15,7 +15,7 @@ import {
   useNativeBrand,
   type NativeBottomSheetRef,
   type NativePagerViewRef,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 import { NativeBrandHostDemo } from '../components/NativeBrandHostDemo';
 

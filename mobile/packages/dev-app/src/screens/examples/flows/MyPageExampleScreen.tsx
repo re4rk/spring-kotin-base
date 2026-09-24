@@ -1,6 +1,6 @@
 import { Alert } from 'react-native';
-import { AvatarPlaceholder, HStack, Text, useTheme, VStack } from '@base/mobile-design-system';
-import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
+import { AvatarPlaceholder, HStack, Text, useTheme, VStack } from '@base/design-system';
+import { ContentScreen, Section, ListRow } from '@base/ui';
 
 export function MyPageExampleScreen() {
   const theme = useTheme();

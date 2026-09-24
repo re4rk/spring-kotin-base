@@ -1,6 +1,6 @@
 import { ActivityIndicator, View } from 'react-native';
-import { Button, Surface, Text, useTheme, VStack } from '@base/mobile-design-system';
-import { ContentScreen, Section } from '@base/mobile-ui';
+import { Button, Surface, Text, useTheme, VStack } from '@base/design-system';
+import { ContentScreen, Section } from '@base/ui';
 
 export function LoadingExampleScreen() {
   const theme = useTheme();

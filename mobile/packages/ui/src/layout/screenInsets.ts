@@ -1,5 +1,5 @@
-import type { SpacingToken } from '@base/mobile-design-system';
-import type { useTheme } from '@base/mobile-design-system';
+import type { SpacingToken } from '@base/design-system';
+import type { useTheme } from '@base/design-system';
 
 export type HorizontalInset = SpacingToken | 'none';
 

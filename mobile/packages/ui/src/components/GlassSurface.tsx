@@ -4,7 +4,7 @@ import {
   useTheme,
   type RadiusToken,
   type SpacingToken,
-} from '@base/mobile-design-system';
+} from '@base/design-system';
 
 import { isLiquidGlassReady } from '../glass/isLiquidGlassReady';
 

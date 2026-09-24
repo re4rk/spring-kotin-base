@@ -6,7 +6,7 @@ import {
   ListRow,
   NativeSegmentedControl,
   SettingsRow,
-} from '@base/mobile-ui';
+} from '@base/ui';
 
 const FILTERS = ['전체', '멘션', '없음'];
 

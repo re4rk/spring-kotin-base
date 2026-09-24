@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { QuickActionsExampleScreen } from '@base/mobile-dev-app';
+import { QuickActionsExampleScreen } from '@base/dev-app';
 
 export default function DevExampleQuickActionsRoute() {
   return (
