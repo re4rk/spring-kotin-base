@@ -3,7 +3,7 @@ import { Alert, View } from 'react-native';
 import { Button, EmptyState, Text, useTheme } from '@base/mobile-design-system';
 import {
   ContentScreen,
-  ContentSection,
+  FormSection,
   NativeSlider,
   NativeSegmentedControl,
 } from '@base/mobile-ui';
@@ -20,7 +20,7 @@ export function ReaderExampleScreen() {
 
   return (
     <ContentScreen variant="settings" title="독서" subtitle="EmptyState · Slider · Segmented · CTA">
-      <ContentSection variant="form" title="표시">
+      <FormSection title="표시">
         <Text variant="label" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>
           테마
         </Text>
@@ -56,9 +56,9 @@ export function ReaderExampleScreen() {
             {sampleTitle} — 권력과 부는 절대로 같이 갈 수 없다.
           </Text>
         </View>
-      </ContentSection>
+      </FormSection>
 
-      <ContentSection variant="form" title="북마크">
+      <FormSection title="북마크">
         {bookmarks.length === 0 ? (
           <EmptyState
             title="저장한 구절 없음"
@@ -80,7 +80,7 @@ export function ReaderExampleScreen() {
             />
           </View>
         )}
-      </ContentSection>
+      </FormSection>
 
       <Button
         label="읽기 시작 (데모)"

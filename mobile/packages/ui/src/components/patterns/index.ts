@@ -2,7 +2,7 @@ export { ContentScreen } from './ContentScreen';
 export type { ContentScreenProps, ContentScreenVariant } from './ContentScreen';
 
 export { ContentSection } from './ContentSection';
-export type { ContentSectionProps, ContentSectionVariant } from './ContentSection';
+export type { ContentSectionProps } from './ContentSection';
 
 export { LabeledControl } from './LabeledControl';
 export type { LabeledControlProps } from './LabeledControl';

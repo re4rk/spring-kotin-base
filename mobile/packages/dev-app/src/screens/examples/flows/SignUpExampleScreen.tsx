@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { FormActions, FormField, FormScreen, FormSection, SettingsRow } from '@base/mobile-ui';
+import {
+  ContentSection,
+  FormActions,
+  FormField,
+  FormScreen,
+  FormSection,
+  SettingsRow,
+} from '@base/mobile-ui';
 
 export function SignUpExampleScreen() {
   const [name, setName] = useState('');
@@ -30,7 +37,7 @@ export function SignUpExampleScreen() {
           required
         />
       </FormSection>
-      <FormSection title="동의">
+      <ContentSection variant="settings" title="동의">
         <SettingsRow
           label="이용약관 및 개인정보 처리방침"
           switch={{ value: terms, onValueChange: setTerms }}
@@ -40,7 +47,7 @@ export function SignUpExampleScreen() {
           switch={{ value: marketing, onValueChange: setMarketing }}
           showSeparator={false}
         />
-      </FormSection>
+      </ContentSection>
       <FormActions
         primaryLabel="가입하기"
         onPrimaryPress={() => {

@@ -21,7 +21,8 @@
 | 패턴 | 컴포넌트 | 용도 |
 |------|----------|------|
 | 스크롤 화면 | `ContentScreen` | `variant`: form · settings · scroll |
-| 그룹 섹션 | `ContentSection` | `variant`: form · settings (= Form/SettingsSection) |
+| 폼 섹션 | `FormSection` | 제목·푸터 + 필드 **나열** (흰 박스 없음) |
+| 리스트 그룹 | `ContentSection` | `SettingsRow` / `ListRow` 흰 그룹 + hairline |
 | 라벨 + 슬롯 | `LabeledControl` | hint / error / required |
 | 네이티브 필드 | `NativeField` | LabeledControl + `NativePicker` 등 |
 | 목록 행 | `ListRow` | leading/trailing/chevron |

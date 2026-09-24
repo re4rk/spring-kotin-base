@@ -1,17 +1,15 @@
 import { View, type ViewProps } from 'react-native';
-import { Surface, Text, useTheme } from '@base/mobile-design-system';
-
-export type ContentSectionVariant = 'form' | 'settings';
+import { Text, useTheme } from '@base/mobile-design-system';
 
 export type ContentSectionProps = ViewProps & {
-  variant?: ContentSectionVariant;
+  /** @default settings — 리스트·스위치 행 묶음 */
+  variant?: 'settings';
   title?: string;
   footer?: string;
 };
 
-/** FormSection / SettingsSection 공통 — grouped surface + title/footer */
+/** SettingsRow · ListRow용 흰 그룹(hairline, lg radius). 폼 필드는 `FormSection`. */
 export function ContentSection({
-  variant = 'form',
   title,
   footer,
   children,
@@ -19,35 +17,49 @@ export function ContentSection({
   ...props
 }: ContentSectionProps) {
   const theme = useTheme();
-  const isSettings = variant === 'settings';
+
+  const contentInset = theme.spacing.x4;
+  const bleedOut = theme.spacing.x6 - contentInset;
 
   return (
-    <View style={[{ marginBottom: theme.spacing.x6 }, style]} {...props}>
+    <View
+      style={[
+        {
+          marginBottom: theme.spacing.x5,
+          marginHorizontal: bleedOut > 0 ? -bleedOut : 0,
+        },
+        style,
+      ]}
+      {...props}>
       {title ? (
         <Text
-          variant={isSettings ? 'caption' : 'label'}
-          tone={isSettings ? 'muted' : 'secondary'}
+          variant="caption"
+          tone="muted"
           style={{
-            marginBottom: theme.spacing.x3,
-            marginHorizontal: theme.spacing.x1,
-            ...(isSettings ? { fontWeight: '600' as const } : null),
+            marginBottom: theme.spacing.x2,
+            paddingHorizontal: contentInset,
+            fontWeight: '600',
           }}>
           {title}
         </Text>
       ) : null}
-      <Surface
-        variant={isSettings ? 'elevated' : 'default'}
-        radius="xl"
-        padding={isSettings ? 'none' : 'x5'}>
+      <View
+        style={{
+          backgroundColor: theme.colors.surface.default,
+          borderRadius: theme.radius.lg,
+          borderWidth: 1,
+          borderColor: theme.colors.border.muted,
+          overflow: 'hidden',
+        }}>
         {children}
-      </Surface>
+      </View>
       {footer ? (
         <Text
           variant="caption"
           tone="muted"
           style={{
             marginTop: theme.spacing.x2,
-            marginHorizontal: isSettings ? theme.spacing.x2 : theme.spacing.x1,
+            paddingHorizontal: contentInset,
           }}>
           {footer}
         </Text>

@@ -4,6 +4,7 @@ import { IconButton, Text, useTheme } from '@base/mobile-design-system';
 import {
   ContentScreen,
   ContentSection,
+  FormSection,
   ListRow,
   NativeBottomSheetModal,
   NativeBottomSheetProvider,
@@ -59,13 +60,13 @@ export function QuickActionsExampleScreen() {
           ))}
         </ContentSection>
 
-        <ContentSection variant="form" title="팁" footer="행 탭 → 시트 · ⋯ → NativeMenu">
+        <FormSection title="팁" footer="행 탭 → 시트 · ⋯ → NativeMenu">
           <Pressable onPress={() => Alert.alert('팁', '실제 앱에서는 ListRow만 쓰거나 메뉴만 쓰면 됩니다.')}>
             <Text variant="body" tone="secondary">
               두 패턴을 한 화면에 모아 둔 예시입니다.
             </Text>
           </Pressable>
-        </ContentSection>
+        </FormSection>
       </ContentScreen>
 
       <NativeBottomSheetModal

@@ -24,7 +24,7 @@ export function LabeledControl({
   const hasError = Boolean(error);
 
   return (
-    <View style={[{ marginBottom: theme.spacing.x5 }, style]} {...props}>
+    <View style={[{ marginBottom: theme.spacing.x4 }, style]} {...props}>
       <Text variant="label" tone="primary" style={{ marginBottom: theme.spacing.x2 }}>
         {label}
         {required ? (

@@ -9,7 +9,6 @@ export type {
   ContentScreenProps,
   ContentScreenVariant,
   ContentSectionProps,
-  ContentSectionVariant,
   LabeledControlProps,
   ListRowProps,
   NativeFieldProps,
