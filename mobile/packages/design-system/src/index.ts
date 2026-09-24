@@ -52,3 +52,5 @@ export type { TextVariant } from './tokens/typography';
 
 export { darkTheme, getTheme, lightTheme } from './theme';
 export type { ColorScheme, Theme, ThemeColors } from './theme';
+
+export { useLayoutMetrics } from './layout/useLayoutMetrics';

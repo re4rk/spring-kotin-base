@@ -18,6 +18,12 @@ mobile/
 **시스템 UI(`@expo/ui`) 최대화 + DS 토큰으로 브랜드 통일.**  
 원칙·체크리스트·최종 목표 → [`docs/README.md`](./docs/README.md).
 
+## 화면 회전
+
+`apps/*/app.json` — `orientation: "default"` + iOS 4방향 `infoPlist`.  
+**네이티브 반영**은 dev client / `expo prebuild` 후 **재빌드**가 필요할 수 있습니다 (Expo Go는 호스트 앱 설정을 따를 수 있음).  
+반응형 분기: `useLayoutMetrics()` (`@base/mobile-design-system`).
+
 ## 실행
 
 ```bash

@@ -5,7 +5,12 @@ import {
   type ScrollViewProps,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ScreenHeader, Text, useTheme } from '@base/mobile-design-system';
+import {
+  ScreenHeader,
+  Text,
+  useLayoutMetrics,
+  useTheme,
+} from '@base/mobile-design-system';
 
 export type ContentScreenVariant = 'form' | 'settings' | 'scroll';
 
@@ -30,6 +35,7 @@ export function ContentScreen({
 }: ContentScreenProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { contentMaxWidth } = useLayoutMetrics();
 
   const paddingTop =
     (includeTopInset ? insets.top : 0) + (variant === 'settings' ? theme.spacing.x4 : theme.spacing.x4);
@@ -42,6 +48,9 @@ export function ContentScreen({
           paddingTop,
           paddingBottom: insets.bottom + theme.spacing.x8,
           paddingHorizontal: theme.spacing.x6,
+          width: '100%',
+          maxWidth: contentMaxWidth,
+          alignSelf: contentMaxWidth ? 'center' : undefined,
         },
         contentContainerStyle,
       ]}
