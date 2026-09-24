@@ -1,18 +1,26 @@
 export {
+  ConsentBlock,
+  ConsentRow,
   ContentScreen,
-  ContentSection,
   LabeledControl,
   ListRow,
   NativeField,
+  Section,
 } from './components/patterns';
 export type {
+  ConsentBlockKind,
+  ConsentBlockProps,
+  ConsentRowProps,
   ContentScreenProps,
-  ContentScreenVariant,
-  ContentSectionProps,
   LabeledControlProps,
   ListRowProps,
   NativeFieldProps,
+  SectionAppearance,
+  SectionProps,
 } from './components/patterns';
+
+export { resolveScreenInsets, type HorizontalInset, type ScreenInsets } from './layout/screenInsets';
+export { ScreenInsetsProvider, useScreenInsets } from './layout/ScreenInsetsContext';
 
 export {
   FormActions,

@@ -1,12 +1,16 @@
 import type { ViewProps } from 'react-native';
 
-import { ContentSection } from '../patterns/ContentSection';
+import { Section, type SectionAppearance, type SectionProps } from '../patterns/Section';
 
 export type SettingsSectionProps = ViewProps & {
   title?: string;
   footer?: string;
+  appearance?: SectionAppearance;
 };
 
-export function SettingsSection(props: SettingsSectionProps) {
-  return <ContentSection variant="settings" {...props} />;
+export function SettingsSection({
+  appearance = 'grouped',
+  ...props
+}: SettingsSectionProps) {
+  return <Section appearance={appearance} {...(props as SectionProps)} />;
 }

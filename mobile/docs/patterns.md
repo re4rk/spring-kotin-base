@@ -2,6 +2,21 @@
 
 자주 쓰는 조합. **껍데기 = DS**, **컨trol = Native***, **조립 = mobile-ui patterns**.
 
+## 레이아웃 SSOT
+
+| 층 | 컴포넌트 | 역할 |
+|----|----------|------|
+| Screen shell | `ContentScreen` | Safe area, 스크롤, `horizontalInset`, `ScreenInsetsProvider` |
+| Inset (px) | `resolveScreenInsets` · `useScreenInsets` | 스크롤 패딩 ↔ grouped `Section` bleed **한 소스** |
+| Section | `Section` | `appearance`: **plain** (필드 나열) · **grouped** (흰 리스트 박스) |
+| 레시피 alias | `FormSection` · `SettingsSection` | plain / grouped thin wrapper |
+
+`ContentScreen` props:
+
+- `horizontalInset`: `'x6' \| 'none' \| …` — 스크롤 가로 패딩
+- `keyboardAvoiding` — 폼 키보드 (`FormScreen` 기본)
+- `includeTopInset` — 상단 safe area (`SettingsScreen` 기본)
+
 ## Design System (`@base/mobile-design-system`)
 
 | 패턴 | 컴포넌트 | 용도 |
@@ -14,15 +29,15 @@
 | 아이콘 탭 | `IconButton` | 44pt 터치 · ghost / filled |
 | 카드 | `Surface` | default / elevated / glassFallback |
 | CTA | `Button` | primary / secondary / ghost |
-| 상단 바 | `useNativeHeaderScreen` · `NativeHeaderTextButton` | Expo Router **네이티브** stack header (DS TopNavigation ❌) |
+| 상단 바 | `useNativeHeaderScreen` · `NativeHeaderTextButton` | Expo Router 네이티브 stack header |
 
 ## Mobile UI (`@base/mobile-ui`)
 
 | 패턴 | 컴포넌트 | 용도 |
 |------|----------|------|
-| 스크롤 화면 | `ContentScreen` | `variant`: form · settings · scroll |
-| 폼 섹션 | `FormSection` | 제목·푸터 + 필드 **나열** (흰 박스 없음) |
-| 리스트 그룹 | `ContentSection` | `SettingsRow` / `ListRow` 흰 그룹 + hairline |
+| 스크롤 화면 | `ContentScreen` | shell + inset provider |
+| 섹션 | `Section` | plain · grouped |
+| 필수 · 선택 동의 | `ConsentBlock` + `ConsentRow` | grouped Section |
 | 라벨 + 슬롯 | `LabeledControl` | hint / error / required |
 | 네이티브 필드 | `NativeField` | LabeledControl + `NativePicker` 등 |
 | 목록 행 | `ListRow` | leading/trailing/chevron |
@@ -33,27 +48,25 @@
 ### 권장 조합
 
 ```tsx
-// 폼 — 텍스트
-<FormScreen title="프로필">
+// 폼
+<FormScreen title="프로필" keyboardAvoiding>
   <FormSection title="기본">
     <FormField label="이름" value={name} onChangeText={setName} />
   </FormSection>
 </FormScreen>
 
-// 폼 — 네이티브 피커
-<FormScreen title="프로필">
-  <FormSection title="선호">
-    <NativeField label="과일" required>
-      <NativePicker selectedValue={v} onValueChange={setV} items={items} />
-    </NativeField>
-  </FormSection>
-</FormScreen>
+// 설정 · 리스트
+<SettingsScreen title="설정" horizontalInset="none">
+  <SettingsSection title="일반">
+    <SettingsRow label="알림" switch={{ value, onValueChange: setV }} />
+  </SettingsSection>
+</SettingsScreen>
 
-// 커스텀 스크롤 화면
-<ContentScreen variant="scroll" title="목록">
-  <ContentSection variant="settings" title="섹션">
+// 또는 Section 직접
+<ContentScreen title="목록">
+  <Section appearance="grouped" title="섹션">
     <ListRow title="항목" onPress={…} />
-  </ContentSection>
+  </Section>
 </ContentScreen>
 ```
 

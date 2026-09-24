@@ -70,7 +70,7 @@ export const FLOW_EXAMPLE_ENTRIES: FlowExampleEntry[] = [
     slug: 'signup',
     id: 'flow-signup',
     title: '회원가입',
-    description: '약관 동의 · 가입 폼',
+    description: '필수 · 선택 동의 · 가입 폼',
     segment: 'examples/signup',
     stackTitle: '회원가입',
     Screen: SignUpExampleScreen,

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FormField, ContentScreen, ContentSection, ListRow } from '@base/mobile-ui';
+import { FormField, ContentScreen, Section, ListRow } from '@base/mobile-ui';
 
 const RECENT = ['무선 이어폰', '키보드', '모니터 암'];
 const TRENDING = ['에어팟', '맥북', '캠핑 의자'];
@@ -16,7 +16,7 @@ export function SearchExampleScreen() {
         placeholder="상품, 브랜드, 카테고리"
         autoFocus
       />
-      <ContentSection title="최근 검색" variant="settings">
+      <Section title="최근 검색">
         {RECENT.map((term, i) => (
           <ListRow
             key={term}
@@ -25,8 +25,8 @@ export function SearchExampleScreen() {
             showSeparator={i < RECENT.length - 1}
           />
         ))}
-      </ContentSection>
-      <ContentSection title="인기 검색어" variant="settings">
+      </Section>
+      <Section title="인기 검색어">
         {TRENDING.map((term, i) => (
           <ListRow
             key={term}
@@ -36,7 +36,7 @@ export function SearchExampleScreen() {
             showSeparator={i < TRENDING.length - 1}
           />
         ))}
-      </ContentSection>
+      </Section>
     </ContentScreen>
   );
 }

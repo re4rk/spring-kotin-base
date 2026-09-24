@@ -1,13 +1,13 @@
 import { ActivityIndicator, View } from 'react-native';
 import { Button, Surface, Text, useTheme, VStack } from '@base/mobile-design-system';
-import { ContentScreen, ContentSection } from '@base/mobile-ui';
+import { ContentScreen, Section } from '@base/mobile-ui';
 
 export function LoadingExampleScreen() {
   const theme = useTheme();
 
   return (
     <ContentScreen title="로딩" subtitle="전체 · 인라인">
-      <ContentSection title="전체 화면형">
+      <Section title="전체 화면형">
         <View
           style={{
             minHeight: 160,
@@ -20,8 +20,8 @@ export function LoadingExampleScreen() {
             데이터를 불러오는 중…
           </Text>
         </View>
-      </ContentSection>
-      <ContentSection title="카드 인라인">
+      </Section>
+      <Section title="카드 인라인">
         <Surface radius="lg" padding="x5" bordered>
           <VStack gap="x3" align="center">
             <ActivityIndicator color={theme.colors.interactive.primary} />
@@ -30,7 +30,7 @@ export function LoadingExampleScreen() {
             </Text>
           </VStack>
         </Surface>
-      </ContentSection>
+      </Section>
       <Button label="새로고침 (데모)" variant="secondary" onPress={() => undefined} />
     </ContentScreen>
   );

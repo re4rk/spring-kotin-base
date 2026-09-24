@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ContentScreen, ContentSection, ListRow, NativeSegmentedControl } from '@base/mobile-ui';
+import { ContentScreen, Section, ListRow, NativeSegmentedControl } from '@base/mobile-ui';
 
 const FILTERS = ['전체', '진행중', '완료'];
 
@@ -21,7 +21,7 @@ export function ListExampleScreen() {
         onSelectedIndexChange={setFilter}
         style={{ marginBottom: 16 }}
       />
-      <ContentSection variant="settings" title={`${FILTERS[filter]} (${ROWS.length})`}>
+      <Section title={`${FILTERS[filter]} (${ROWS.length})`}>
         {ROWS.map((row, i) => (
           <ListRow
             key={row.title}
@@ -31,7 +31,7 @@ export function ListExampleScreen() {
             showSeparator={i < ROWS.length - 1}
           />
         ))}
-      </ContentSection>
+      </Section>
     </ContentScreen>
   );
 }

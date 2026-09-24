@@ -1,6 +1,6 @@
 import { Alert, Pressable } from 'react-native';
 import { Badge, HStack, Surface, Text, useTheme } from '@base/mobile-design-system';
-import { ContentScreen, ContentSection, ListRow } from '@base/mobile-ui';
+import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
 
 const FEED = [
   { title: '오늘의 추천', subtitle: '리퀴드 글래스 · 네이티브 탭', badge: 'NEW' },
@@ -13,7 +13,7 @@ export function HomeExampleScreen() {
 
   return (
     <ContentScreen title="홈" subtitle="섹션 · 카드 · ListRow">
-      <ContentSection title="바로가기">
+      <Section title="바로가기">
         <HStack gap="x3">
           {(['검색', '알림', '장바구니'] as const).map((label) => (
             <Pressable
@@ -26,8 +26,8 @@ export function HomeExampleScreen() {
             </Pressable>
           ))}
         </HStack>
-      </ContentSection>
-      <ContentSection title="피드">
+      </Section>
+      <Section title="피드">
         {FEED.map((item, index) => (
           <ListRow
             key={item.title}
@@ -42,7 +42,7 @@ export function HomeExampleScreen() {
             }
           />
         ))}
-      </ContentSection>
+      </Section>
       <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x4 }}>
         가로 회전 시 ContentScreen maxWidth 적용
       </Text>

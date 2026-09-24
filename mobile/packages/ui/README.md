@@ -33,7 +33,7 @@ const infinite = useInfiniteScroll({
 />
 ```
 
-공통 패턴 (`components/patterns/`): `ContentScreen`, `ContentSection`, `LabeledControl`, `NativeField`, `ListRow`. 상세 → [`docs/patterns.md`](../../docs/patterns.md).
+공통 패턴 (`components/patterns/`): `ContentScreen`, `Section` (`FormSection` / `SettingsSection` alias), `LabeledControl`, `NativeField`, `ListRow`. Inset SSOT → `layout/screenInsets.ts`. 상세 → [`docs/patterns.md`](../../docs/patterns.md).
 
 폼 템플릿:
 

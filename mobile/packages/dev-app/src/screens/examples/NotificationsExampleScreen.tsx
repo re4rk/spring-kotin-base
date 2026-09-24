@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import {
   ContentScreen,
-  ContentSection,
+  Section,
   ListRow,
   NativeSegmentedControl,
   SettingsRow,
@@ -18,17 +18,17 @@ export function NotificationsExampleScreen() {
   const [sound, setSound] = useState(true);
 
   return (
-    <ContentScreen variant="settings" title="알림" subtitle="Settings + ListRow + NativeSegmentedControl">
-      <ContentSection variant="settings" title="요약 필터" footer="NativeSegmentedControl · DS brand tint">
+    <ContentScreen title="알림" subtitle="Settings + ListRow + NativeSegmentedControl">
+      <Section title="요약 필터" footer="NativeSegmentedControl · DS brand tint">
         <NativeSegmentedControl
           values={[...FILTERS]}
           selectedIndex={filterIndex}
           onSelectedIndexChange={setFilterIndex}
           style={{ margin: 12 }}
         />
-      </ContentSection>
+      </Section>
 
-      <ContentSection variant="settings" title="채널">
+      <Section title="채널">
         <SettingsRow
           label="푸시 알림"
           description="기기에서 바로 받기"
@@ -44,9 +44,9 @@ export function NotificationsExampleScreen() {
           switch={{ value: sound, onValueChange: setSound }}
           showSeparator={false}
         />
-      </ContentSection>
+      </Section>
 
-      <ContentSection variant="settings" title="기타">
+      <Section title="기타">
         <SettingsRow
           label="마케팅"
           switch={{ value: marketing, onValueChange: setMarketing }}
@@ -62,7 +62,7 @@ export function NotificationsExampleScreen() {
           onPress={() => Alert.alert('완료', '모든 알림을 읽음 처리했습니다.')}
           showSeparator={false}
         />
-      </ContentSection>
+      </Section>
     </ContentScreen>
   );
 }

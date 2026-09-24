@@ -19,8 +19,8 @@ export function DevHubScreen({
   const router = useRouter();
 
   return (
-    <SettingsScreen title={title} subtitle={subtitle}>
-      <SettingsSection title="목록" footer={sectionFooter}>
+    <SettingsScreen title={title} subtitle={subtitle} horizontalInset="none">
+      <SettingsSection title="목록" footer={sectionFooter} appearance="plain">
         {menuItems.map((item, index) => (
           <SettingsRow
             key={item.id}

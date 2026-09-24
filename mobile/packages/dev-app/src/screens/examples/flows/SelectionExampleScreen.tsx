@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { Button, Text, useTheme } from '@base/mobile-design-system';
-import { ContentScreen, ContentSection, ListRow } from '@base/mobile-ui';
+import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
 
 const OPTIONS = ['택배 배송', '새벽 배송', '매장 픽업'] as const;
 
@@ -18,7 +18,7 @@ export function SelectionExampleScreen() {
 
   return (
     <ContentScreen title="선택" subtitle="단일 · 다중 선택 ListRow">
-      <ContentSection title="배송 방법" variant="settings">
+      <Section title="배송 방법">
         {OPTIONS.map((opt, i) => (
           <ListRow
             key={opt}
@@ -29,8 +29,8 @@ export function SelectionExampleScreen() {
             showSeparator={i < OPTIONS.length - 1}
           />
         ))}
-      </ContentSection>
-      <ContentSection title="수신 채널 (다중)" variant="settings">
+      </Section>
+      <Section title="수신 채널 (다중)">
         {['알림', 'SMS', '이메일'].map((label, i) => (
           <ListRow
             key={label}
@@ -41,7 +41,7 @@ export function SelectionExampleScreen() {
             showSeparator={i < 2}
           />
         ))}
-      </ContentSection>
+      </Section>
       <View style={{ marginTop: theme.spacing.x6 }}>
         <Button
           label="선택 완료"

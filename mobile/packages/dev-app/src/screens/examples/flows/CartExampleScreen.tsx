@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
 import { Button, HStack, Text, useTheme } from '@base/mobile-design-system';
-import { ContentScreen, ContentSection, ListRow } from '@base/mobile-ui';
+import { ContentScreen, Section, ListRow } from '@base/mobile-ui';
 
 const ITEMS = [
   { id: '1', name: '무선 이어폰 Pro', price: 89000, qty: 1 },
@@ -19,7 +19,7 @@ export function CartExampleScreen() {
 
   return (
     <ContentScreen title="장바구니" subtitle="수량 · 합계">
-      <ContentSection variant="settings">
+      <Section>
         {ITEMS.map((item, i) => (
           <ListRow
             key={item.id}
@@ -55,7 +55,7 @@ export function CartExampleScreen() {
             showSeparator={i < ITEMS.length - 1}
           />
         ))}
-      </ContentSection>
+      </Section>
       <View
         style={{
           marginTop: theme.spacing.x6,

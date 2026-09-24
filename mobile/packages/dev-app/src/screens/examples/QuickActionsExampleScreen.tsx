@@ -3,7 +3,7 @@ import { Alert, Pressable, View } from 'react-native';
 import { IconButton, Text, useTheme } from '@base/mobile-design-system';
 import {
   ContentScreen,
-  ContentSection,
+  Section,
   FormSection,
   ListRow,
   NativeBottomSheetModal,
@@ -25,8 +25,8 @@ export function QuickActionsExampleScreen() {
 
   return (
     <NativeBottomSheetProvider>
-      <ContentScreen variant="settings" title="빠른 작업" subtitle="NativeMenu · BottomSheetModal · ListRow">
-        <ContentSection variant="settings" title="문서">
+      <ContentScreen title="빠른 작업" subtitle="NativeMenu · BottomSheetModal · ListRow">
+        <Section title="문서">
           {ITEMS.map((item, index) => (
             <View
               key={item.id}
@@ -58,7 +58,7 @@ export function QuickActionsExampleScreen() {
               </NativeMenu>
             </View>
           ))}
-        </ContentSection>
+        </Section>
 
         <FormSection title="팁" footer="행 탭 → 시트 · ⋯ → NativeMenu">
           <Pressable onPress={() => Alert.alert('팁', '실제 앱에서는 ListRow만 쓰거나 메뉴만 쓰면 됩니다.')}>

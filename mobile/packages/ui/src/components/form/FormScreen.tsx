@@ -8,5 +8,5 @@ export type FormScreenProps = ScrollViewProps & {
 };
 
 export function FormScreen(props: FormScreenProps) {
-  return <ContentScreen variant="form" includeTopInset={false} {...props} />;
+  return <ContentScreen keyboardAvoiding includeTopInset={false} {...props} />;
 }

@@ -19,7 +19,7 @@ export function ReaderExampleScreen() {
   const sampleTitle = '별 헤는 밤';
 
   return (
-    <ContentScreen variant="settings" title="독서" subtitle="EmptyState · Slider · Segmented · CTA">
+    <ContentScreen includeTopInset title="독서" subtitle="EmptyState · Slider · Segmented · CTA">
       <FormSection title="표시">
         <Text variant="label" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>
           테마
