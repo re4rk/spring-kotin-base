@@ -15,6 +15,7 @@
     "expo-font": "~57.0.4",
     "expo-router": "~57.0.22",
     "expo-splash-screen": "~57.0.9",
+    "expo-updates": "~57.0.23",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
@@ -39,6 +40,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "eas": "eas"
+    "eas": "eas",
+    "update:preview": "eas update --branch preview --environment preview --non-interactive",
+    "update:production": "eas update --branch production --environment production --non-interactive"
   }
 }

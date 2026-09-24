@@ -55,17 +55,22 @@ Expo Go 앱 설치 후 QR 스캔. 터널은 Expo 계정 로그인을 묻는 경�
 
 `apps/production/.env.example` → `.env`
 
-## EAS (나중에 — dev client / 스토어)
+## EAS Update (Expo Go · 로컬 Metro 없이 JS 배포)
 
-| 목적 | 명령 |
-|------|------|
-| **일상 개발 (지금)** | `yarn start` + **Expo Go** |
-| 스토어·TestFlight·커스텀 native | `yarn eas build` (dev client 또는 production) |
-
-`app.json`의 `projectId`·`eas.json`은 **프로젝트 연결용**으로만 두고, Go만 쓸 때는 **`yarn eas build` 실행하지 않음**.
+JS·에셋을 Expo CDN에 올리고, **Expo Go**에서 expo.dev **Preview QR**로 연다 (`runtimeVersion` = `appVersion`).
 
 ```bash
-cd mobile/apps/production
-yarn eas login   # 이미 로그인했다면 생략
-# yarn eas build …  ← Expo Go만 쓸 때는 불필요
+cd mobile
+yarn update:preview              # branch: preview
+# yarn update:production         # branch: production
 ```
+
+1. [expo.dev](https://expo.dev) → 프로젝트 **base** → **Updates** → 해당 업데이트 **Preview** QR  
+2. 실기 **Expo Go** (SDK 57) · Expo 계정 로그인  
+3. QR 스캔 — **Expo Go에 포함된 native만** 사용 가능 (커스텀 native는 dev client + build 필요)
+
+로컬 핫 리로드는 여전히 `yarn start` / `yarn start:tunnel`.
+
+## EAS Build (나중 — 스토어 / dev client)
+
+`yarn eas build` — Expo Go와 별개의 standalone 또는 development client.
