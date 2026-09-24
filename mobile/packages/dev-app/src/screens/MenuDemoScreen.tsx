@@ -76,7 +76,7 @@ export function MenuDemoScreen() {
     <SettingsScreen title="메뉴" subtitle="NativeMenu (@expo/ui/community/menu)">
       <SettingsSection
         title="iOS Menu · Android Dropdown"
-        footer="SwiftUI Menu (탭). long-press는 NativeMenu shouldOpenOnLongPress. Web은 트리거만 표시됩니다.">
+        footer="iOS: SwiftUI Menu · Android: Material Dropdown (⋯ 탭). Web은 트리거만. Android는 트리거에 Pressable 중첩 금지 — NativeMenu가 자동 처리.">
         {ROWS.map((row) => (
           <DemoRowItem key={row.id} row={row} />
         ))}
