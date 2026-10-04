@@ -88,7 +88,7 @@ function mapDefinitions(
   }));
 }
 
-/** @param routePrefix e.g. `/dev` when mounted under `apps/base` */
+/** @param routePrefix 루트 마운트면 `''`, embed면 `/dev` */
 export function getDevDesignSystemMenuItems(routePrefix = ''): DevMenuItem[] {
   return mapDefinitions(demoDefinitions, routePrefix);
 }
@@ -101,7 +101,7 @@ export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
   return [...getDevDesignSystemMenuItems(routePrefix), ...getDevExampleMenuItems(routePrefix)];
 }
 
-/** `@base/base` embed: `app/dev/*` */
-export const embeddedDevDesignSystemMenuItems = getDevDesignSystemMenuItems('/dev');
-export const embeddedDevExampleMenuItems = getDevExampleMenuItems('/dev');
-export const embeddedDevMenuItems = getDevMenuItems('/dev');
+/** `@base/dev` standalone */
+export const devDesignSystemMenuItems = getDevDesignSystemMenuItems('');
+export const devExampleMenuItems = getDevExampleMenuItems('');
+export const devMenuItems = getDevMenuItems('');

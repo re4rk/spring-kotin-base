@@ -5,7 +5,7 @@ export type DevDesignSystemHubScreenProps = {
   routePrefix?: string;
 };
 
-export function DevDesignSystemHubScreen({ routePrefix = '/dev' }: DevDesignSystemHubScreenProps) {
+export function DevDesignSystemHubScreen({ routePrefix = '' }: DevDesignSystemHubScreenProps) {
   return (
     <DevHubScreen
       title="디자인 시스템"

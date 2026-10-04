@@ -9,14 +9,15 @@
     "packages/api/*"
   ],
   "scripts": {
-    "start": "yarn workspace @base/base start",
-    "start:tunnel": "yarn workspace @base/base start:tunnel",
-    "update:preview": "yarn workspace @base/base update:preview",
-    "update:production": "yarn workspace @base/base update:production",
-    "android": "yarn workspace @base/base android",
-    "ios": "yarn workspace @base/base ios",
-    "web": "yarn workspace @base/base web",
-    "typecheck": "yarn workspace @base/base typecheck",
-    "lint": "yarn workspace @base/base lint"
+    "start": "yarn workspace @base/product start",
+    "start:tunnel": "yarn workspace @base/product start:tunnel",
+    "start:dev": "yarn workspace @base/dev start",
+    "update:preview": "yarn workspace @base/product update:preview",
+    "update:production": "yarn workspace @base/product update:production",
+    "android": "yarn workspace @base/product android",
+    "ios": "yarn workspace @base/product ios",
+    "web": "yarn workspace @base/product web",
+    "typecheck": "yarn workspace @base/app-shell typecheck && yarn workspace @base/product typecheck && yarn workspace @base/dev typecheck",
+    "lint": "yarn workspace @base/product lint && yarn workspace @base/dev lint"
   }
 }

@@ -1,7 +1,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { SettingsRow, SettingsScreen, SettingsSection } from '@base/ui';
 
-import { embeddedDevMenuItems, type DevMenuItem } from './devMenuItems';
+import { devMenuItems, type DevMenuItem } from './devMenuItems';
 
 export type DevHubScreenProps = {
   menuItems?: DevMenuItem[];
@@ -11,7 +11,7 @@ export type DevHubScreenProps = {
 };
 
 export function DevHubScreen({
-  menuItems = embeddedDevMenuItems,
+  menuItems = devMenuItems,
   title = 'Dev',
   subtitle = '템플릿 · 예시 · @expo/ui',
   sectionFooter = '목록은 features/dev/devMenuItems.ts · getDevMenuItems("/dev")',

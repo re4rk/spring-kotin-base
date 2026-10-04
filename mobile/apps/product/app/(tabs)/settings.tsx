@@ -2,7 +2,6 @@ import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { getAppVersion, openExternalUrl } from '@base/native';
 import { useAuth, useSettings, type ThemePreference } from '@base/store';
-import { DEV_HUB_PATH, isDevMenuEnabled } from '@/features/dev';
 import {
   SettingsRow,
   SettingsScreen,
@@ -53,12 +52,11 @@ export default function SettingsScreenRoute() {
 
   return (
     <SettingsScreen subtitle="앱별 항목은 이 화면을 복사해 채우면 됩니다.">
-      {isDevMenuEnabled() ? (
+      {__DEV__ ? (
         <SettingsSection title="Developer">
           <SettingsRow
-            label="컴포넌트 & 템플릿"
-            description="디자인 · 폼 · 설정 미리보기"
-            onPress={() => router.push(DEV_HUB_PATH)}
+            label="Dev 카탈로그"
+            description="별도 앱 `@base/dev` — repo에서 yarn start:dev"
             showSeparator={false}
           />
         </SettingsSection>

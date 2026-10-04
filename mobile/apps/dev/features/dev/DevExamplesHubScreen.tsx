@@ -5,7 +5,7 @@ export type DevExamplesHubScreenProps = {
   routePrefix?: string;
 };
 
-export function DevExamplesHubScreen({ routePrefix = '/dev' }: DevExamplesHubScreenProps) {
+export function DevExamplesHubScreen({ routePrefix = '' }: DevExamplesHubScreenProps) {
   return (
     <DevHubScreen
       title="예시"

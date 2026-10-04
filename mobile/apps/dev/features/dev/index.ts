@@ -8,9 +8,9 @@ export { DevExamplesHubScreen } from './DevExamplesHubScreen';
 export type { DevExamplesHubScreenProps } from './DevExamplesHubScreen';
 
 export {
-  embeddedDevDesignSystemMenuItems,
-  embeddedDevExampleMenuItems,
-  embeddedDevMenuItems,
+  devDesignSystemMenuItems,
+  devExampleMenuItems,
+  devMenuItems,
   getDevDesignSystemMenuItems,
   getDevExampleMenuItems,
   getDevMenuItems,

@@ -28,7 +28,7 @@ export function HomeScreen() {
             base
           </Text>
           <Text variant="body" tone="secondary">
-            Expo 앱 (`@base/base`)입니다. 하단 탭 **채팅**에서 Gemini 무료 AI를 쓸 수 있어요.
+            제품 앱 (`@base/product`) · shell `@base/app-shell`. 하단 탭 **채팅**에서 Gemini AI.
           </Text>
           {!isLoading && isAuthenticated && session ? (
             <Text variant="caption" tone="muted">
@@ -84,7 +84,7 @@ export function HomeScreen() {
           </View>
           {__DEV__ ? (
             <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x3 }}>
-              __DEV__: 설정 → 컴포넌트 · 템플릿 (`/dev`)
+              __DEV__: Dev 카탈로그 → `yarn start:dev` (`@base/dev`)
             </Text>
           ) : null}
         </View>
