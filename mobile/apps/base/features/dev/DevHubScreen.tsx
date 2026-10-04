@@ -14,7 +14,7 @@ export function DevHubScreen({
   menuItems = embeddedDevMenuItems,
   title = 'Dev',
   subtitle = '템플릿 · 예시 · @expo/ui',
-  sectionFooter = '다른 Expo 앱은 @base/dev-app + getDevMenuItems()로 동일 목록을 쓸 수 있습니다.',
+  sectionFooter = '목록은 features/dev/devMenuItems.ts · getDevMenuItems("/dev")',
 }: DevHubScreenProps) {
   const router = useRouter();
 

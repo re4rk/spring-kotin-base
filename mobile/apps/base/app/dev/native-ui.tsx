@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { NativeUiDemoScreen } from '@base/dev-app';
+import { NativeUiDemoScreen } from '@/features/dev';
 
 export default function DevNativeUiRoute() {
   return (

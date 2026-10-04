@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { DesignComponentsDemoScreen } from '@base/dev-app';
+import { DesignComponentsDemoScreen } from '@/features/dev';
 
 export default function DevDesignComponentsRoute() {
   return (

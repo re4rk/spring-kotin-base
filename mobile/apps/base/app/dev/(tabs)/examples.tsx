@@ -1,4 +1,4 @@
-import { DevExamplesHubScreen } from '@base/dev-app';
+import { DevExamplesHubScreen } from '@/features/dev';
 
 export default function DevExamplesTab() {
   return <DevExamplesHubScreen routePrefix="/dev" />;

@@ -1,4 +1,4 @@
-import { DevDesignSystemHubScreen } from '@base/dev-app';
+import { DevDesignSystemHubScreen } from '@/features/dev';
 
 export default function DevDesignSystemTab() {
   return <DevDesignSystemHubScreen routePrefix="/dev" />;

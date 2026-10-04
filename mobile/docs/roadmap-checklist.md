@@ -35,7 +35,7 @@
 | 항목 | 상태 | 비고 |
 |------|------|------|
 | `apps/base` + `packages/*` workspace | [x] | `@base/base` 단일 앱 |
-| `/dev` 임베드 (`__DEV__`, 설정 → Dev) | [x] | `packages/dev-app` |
+| `/dev` 임베드 (`__DEV__`, 설정 → Dev) | [x] | `apps/base/features/dev` |
 | Dev 허브 목록 (`getDevMenuItems`) | [x] | 5항목 |
 | `/dev/feed`, `/dev/liquid-glass` 라우트 | [-] | 미구현 (필요 시 재도입) |
 

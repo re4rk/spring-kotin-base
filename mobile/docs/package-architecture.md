@@ -87,7 +87,6 @@ mobile/
   packages/
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
-    dev-app/             @base/dev-app         ← 데모·카탈로그 (공통 lib 아님)
     api/
       core/             @base/api-core             ← 영역 2 (에러·client·auth mock · TODO HTTP)
       gemini/           @base/api-gemini           ← 영역 2 (Gemini 채팅 REST)
@@ -106,7 +105,7 @@ mobile/
 
 **의도적으로 넣지 않은 것**
 
-- **`dev-app`을 공통 UI 패키지로 취급하지 않음** — production/dev 앱이 dev용 화면만 import.
+- **Dev 데모**는 `@base/base`의 `features/dev` + `app/dev/*` 라우트 (packages 아님).
 - **NativeWind/Tamagui를 DS와 병행하지 않음** — 이중 테마·inset SSOT와 충돌하기 쉬움.
 
 ---

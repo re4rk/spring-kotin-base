@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { ReaderExampleScreen } from '@base/dev-app';
+import { ReaderExampleScreen } from '@/features/dev';
 
 export default function DevExampleReaderRoute() {
   return (

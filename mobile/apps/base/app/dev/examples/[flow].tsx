@@ -1,1 +1,1 @@
-export { FlowExampleRoute as default } from '@base/dev-app';
+export { FlowExampleRoute as default } from '@/features/dev';

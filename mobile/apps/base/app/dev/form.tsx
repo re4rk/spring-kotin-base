@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { FormDemoScreen } from '@base/dev-app';
+import { FormDemoScreen } from '@/features/dev';
 
 export default function DevFormRoute() {
   return (

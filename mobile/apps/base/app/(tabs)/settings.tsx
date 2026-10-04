@@ -2,7 +2,7 @@ import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { getAppVersion, openExternalUrl } from '@base/native';
 import { useAuth, useSettings, type ThemePreference } from '@base/store';
-import { DEV_HUB_PATH, isDevMenuEnabled } from '@base/dev-app';
+import { DEV_HUB_PATH, isDevMenuEnabled } from '@/features/dev';
 import {
   SettingsRow,
   SettingsScreen,

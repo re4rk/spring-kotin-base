@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { NotificationsExampleScreen } from '@base/dev-app';
+import { NotificationsExampleScreen } from '@/features/dev';
 
 export default function DevExampleNotificationsRoute() {
   return (

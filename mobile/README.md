@@ -5,7 +5,7 @@ Expo 모노레포. **패키지 매니저: Yarn 1 (Classic) workspaces** — `yar
 ```
 mobile/
   apps/
-    base/             @base/base   ← 단일 Expo 앱 (제품 + `/dev` 데모)
+    base/             @base/base   ← 단일 Expo 앱 (제품 + `features/dev` 데모)
   packages/
     design-system/    @base/design-system
     ui/               @base/ui
@@ -15,7 +15,6 @@ mobile/
     native/           @base/native — haptics · linking · device (permissions TODO)
     utils/            @base/utils — format · validate · log · storage
     store/            @base/store — auth + global config (Zustand)
-    dev-app/          @base/dev-app — `/dev` 데모 화면 (base 앱에 포함)
 ```
 
 ## UI 방향

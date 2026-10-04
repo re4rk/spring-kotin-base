@@ -77,7 +77,7 @@ const form = useAppForm(schema, { defaultValues: { … } });
 
 Dev: `/dev/design-components`, `/dev/form`, `/dev/settings`.
 
-## 예시 화면 (`packages/dev-app/src/screens/examples/`)
+## 예시 화면 (`apps/base/features/dev/screens/examples/`)
 
 | Dev 경로 | 내용 |
 |----------|------|
