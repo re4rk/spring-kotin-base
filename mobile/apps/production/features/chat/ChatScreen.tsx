@@ -41,9 +41,9 @@ function toTurns(messages: UiMessage[]) {
 }
 
 function TypingDots({ color }: { color: string }) {
-  const a = useRef(new Animated.Value(0.35)).current;
-  const b = useRef(new Animated.Value(0.35)).current;
-  const c = useRef(new Animated.Value(0.35)).current;
+  const [a] = useState(() => new Animated.Value(0.35));
+  const [b] = useState(() => new Animated.Value(0.35));
+  const [c] = useState(() => new Animated.Value(0.35));
 
   useEffect(() => {
     const pulse = (value: Animated.Value, delayMs: number) =>
@@ -83,7 +83,7 @@ function TypingDots({ color }: { color: string }) {
 }
 
 function StreamCursor({ color }: { color: string }) {
-  const opacity = useRef(new Animated.Value(1)).current;
+  const [opacity] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
     const loop = Animated.loop(
