@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useDevBack } from '../../devShellNav';
 import { Text, useTheme } from '@base/design-system';
 import {
   FormField,
@@ -33,7 +33,7 @@ const LOCATIONS = [
 
 export function CarrotWriteExampleScreen() {
   const theme = useTheme();
-  const router = useRouter();
+  const back = useDevBack();
 
   const [dealIndex, setDealIndex] = useState(0);
   const [title, setTitle] = useState('');
@@ -56,9 +56,9 @@ export function CarrotWriteExampleScreen() {
     const deal = DEAL_TYPES[dealIndex];
     const priceLine = isShare ? '나눔' : price.trim() ? `₩ ${price.trim()}` : '가격 미입력';
     Alert.alert('등록됨', `${deal} · ${title}\n${priceLine}\n${locationLabel}`, [
-      { text: '확인', onPress: () => router.back() },
+      { text: '확인', onPress: () => back() },
     ]);
-  }, [canSubmit, dealIndex, isShare, locationLabel, price, router, title]);
+  }, [back, canSubmit, dealIndex, isShare, locationLabel, price, title]);
 
   const headerRight = useCallback(
     () => (

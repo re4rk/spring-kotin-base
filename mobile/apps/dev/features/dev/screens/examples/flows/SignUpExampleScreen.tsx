@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter, useSegments, type Href } from 'expo-router';
+import { useDevShellNav } from '../../../devShellNav';
 import {
   ConsentBlock,
   ConsentRow,
@@ -14,6 +15,7 @@ type RequiredConsentKey = 'terms' | 'privacy' | 'age';
 
 export function SignUpExampleScreen() {
   const router = useRouter();
+  const shell = useDevShellNav();
   const segments = useSegments();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,10 +43,14 @@ export function SignUpExampleScreen() {
   }, []);
 
   const openTerms = useCallback(() => {
+    if (shell) {
+      shell.open('examples/terms');
+      return;
+    }
     const embedded = segments[0] === 'dev';
     const href = (embedded ? '/dev/examples/terms' : '/examples/terms') as Href;
     router.push(href);
-  }, [router, segments]);
+  }, [router, segments, shell]);
 
   return (
     <FormScreen title="회원가입" subtitle="필수 항목을 입력하고 약관에 동의해 주세요">

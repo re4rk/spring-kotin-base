@@ -14,6 +14,7 @@ export default function RootLayout() {
         <Stack.Screen name="chat" options={{ gestureEnabled: true }} />
         <Stack.Screen name="photos" options={{ gestureEnabled: true }} />
         <Stack.Screen name="memo" options={{ gestureEnabled: true }} />
+        <Stack.Screen name="dev" options={{ gestureEnabled: true }} />
       </Stack>
     </AppShellRootLayout>
   );

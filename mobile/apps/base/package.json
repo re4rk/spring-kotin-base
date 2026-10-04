@@ -8,6 +8,7 @@
     "@base/auth": "*",
     "@base/chat": "*",
     "@base/design-system": "*",
+    "@base/dev": "*",
     "@base/memo": "*",
     "@base/native": "*",
     "@base/photos": "*",

@@ -1,3 +1,4 @@
+export { DevShellNavigator } from './DevShellNavigator';
 export { DevHubScreen } from './DevHubScreen';
 export type { DevHubScreenProps } from './DevHubScreen';
 

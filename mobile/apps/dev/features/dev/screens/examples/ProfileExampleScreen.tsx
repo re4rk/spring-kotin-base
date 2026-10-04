@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useDevBack } from '../../devShellNav';
 import { AvatarPlaceholder, Badge, HStack, useTheme } from '@base/design-system';
 import {
   FormActions,
@@ -22,7 +22,7 @@ const ROLES = [
 
 export function ProfileExampleScreen() {
   const theme = useTheme();
-  const router = useRouter();
+  const back = useDevBack();
   const [name, setName] = useState('김민수');
   const [handle, setHandle] = useState('minsu.k');
   const [bio, setBio] = useState('모바일 UI 실험 중');
@@ -91,7 +91,7 @@ export function ProfileExampleScreen() {
         />
       </FormSection>
 
-      <FormActions secondaryLabel="취소" onSecondaryPress={() => router.back()} />
+      <FormActions secondaryLabel="취소" onSecondaryPress={() => back()} />
     </FormScreen>
   );
 }

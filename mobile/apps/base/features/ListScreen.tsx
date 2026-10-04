@@ -4,7 +4,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, Text, useTheme } from '@base/design-system';
 import { ListRow } from '@base/ui';
 
-import { openDevApp } from './appLinks';
 import { HOME_APPS } from './apps';
 
 const APP_HREF: Record<string, Href> = {
@@ -12,6 +11,7 @@ const APP_HREF: Record<string, Href> = {
   memo: '/memo',
   chat: '/chat',
   photos: '/photos',
+  dev: '/dev',
 };
 
 export function ListScreen() {
@@ -53,9 +53,7 @@ export function ListScreen() {
                 const href = APP_HREF[item.id];
                 if (href) {
                   router.push(href);
-                  return;
                 }
-                void openDevApp();
               }}
             />
           ))}

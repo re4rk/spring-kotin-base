@@ -53,7 +53,7 @@ export function HomeScreen() {
           </Text>
           <Text variant="body" tone="secondary">
             Memo는 Archive · Add · Search · Close 탭입니다. Close를 누르면 목록으로 돌아옵니다.
-            Dev는 디자인 시스템 예시 앱(`base-dev://`)으로 이동합니다.
+            Dev는 디자인 시스템 · 예시 카탈로그입니다.
           </Text>
         </Stack>
       </Stack>

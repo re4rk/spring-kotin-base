@@ -3,7 +3,7 @@ import { getAppVersion, openExternalUrl } from '@base/native';
 import { useAuth, useSettings, type ThemePreference } from '@base/store';
 import { SettingsRow, SettingsScreen, SettingsSection } from '@base/ui';
 
-import { openAuthAppLogin, openDevApp } from './appLinks';
+import { openAuthAppLogin } from './appLinks';
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: '시스템',
@@ -48,17 +48,6 @@ export function SettingsFeatureScreen() {
 
   return (
     <SettingsScreen subtitle="@base/settings · @base/store persist">
-      {__DEV__ ? (
-        <SettingsSection title="Developer">
-          <SettingsRow
-            label="Dev 카탈로그"
-            description="`@base/dev` · base-dev://"
-            onPress={() => void openDevApp()}
-            showSeparator={false}
-          />
-        </SettingsSection>
-      ) : null}
-
       <SettingsSection title="일반" footer="다른 앱과 테마 공유는 TODO (App Group)">
         <SettingsRow
           label="화면 테마"

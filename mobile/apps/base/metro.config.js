@@ -9,6 +9,7 @@ const config = getDefaultConfig(projectRoot);
 config.watchFolders = [
   path.resolve(monorepoRoot, 'packages'),
   path.resolve(monorepoRoot, 'apps/auth'),
+  path.resolve(monorepoRoot, 'apps/dev'),
   path.resolve(monorepoRoot, 'apps/chat'),
   path.resolve(monorepoRoot, 'apps/memo'),
   path.resolve(monorepoRoot, 'apps/photos'),

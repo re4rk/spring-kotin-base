@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useDevBack } from '../devShellNav';
 import {
   FormActions,
   FormField,
@@ -15,7 +15,7 @@ function isValidEmail(value: string) {
 }
 
 export function FormDemoScreen() {
-  const router = useRouter();
+  const back = useDevBack();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [bio, setBio] = useState('');
@@ -37,7 +37,7 @@ export function FormDemoScreen() {
     setTimeout(() => {
       setSubmitting(false);
       Alert.alert('제출됨', `${name.trim()} · ${email.trim()}`, [
-        { text: '확인', onPress: () => router.back() },
+        { text: '확인', onPress: () => back() },
       ]);
     }, 600);
   };
@@ -103,7 +103,7 @@ export function FormDemoScreen() {
         primaryLoading={submitting}
         onPrimaryPress={handleSubmit}
         secondaryLabel="취소"
-        onSecondaryPress={() => router.back()}
+        onSecondaryPress={() => back()}
       />
     </FormScreen>
   );

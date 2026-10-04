@@ -7,8 +7,13 @@ export type SettingsScreenProps = ScrollViewProps & {
   title?: string;
   subtitle?: string;
   horizontalInset?: HorizontalInset;
+  includeTopInset?: boolean;
 };
 
-export function SettingsScreen({ title = '설정', ...props }: SettingsScreenProps) {
-  return <ContentScreen title={title} includeTopInset {...props} />;
+export function SettingsScreen({
+  title = '설정',
+  includeTopInset = true,
+  ...props
+}: SettingsScreenProps) {
+  return <ContentScreen title={title} includeTopInset={includeTopInset} {...props} />;
 }

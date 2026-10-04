@@ -5,7 +5,7 @@ export type HomeAppEntry = {
   yarnScript?: string;
 };
 
-/** 목록 탭. Memo는 독립 탭뷰, Dev만 별도 앱 */
+/** 목록 탭. 각 앱은 셸 스택 위의 네비게이터다. */
 export const HOME_APPS: HomeAppEntry[] = [
   {
     id: 'auth',
