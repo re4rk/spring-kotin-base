@@ -39,3 +39,12 @@ for (const { segment, hostPath } of stackHosts) {
   fs.cpSync(sourceAbs, destPath, { recursive: true });
   console.log(`[sync-base-host-routes] copied ${sourceAbs} -> ${destPath}`);
 }
+
+for (const segment of manifest.pruneSegments ?? []) {
+  const destPath = path.join(baseAppDir, segment);
+  if (!fs.existsSync(destPath)) {
+    continue;
+  }
+  removePath(destPath);
+  console.log(`[sync-base-host-routes] removed ${destPath}`);
+}

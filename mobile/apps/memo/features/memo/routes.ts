@@ -1,17 +1,9 @@
 import type { Href } from 'expo-router';
 
-function memoRoutes(prefix: '' | '/memo') {
-  const p = prefix;
-  return {
-    root: (p || '/') as Href,
-    archive: `${p}/archive` as Href,
-    add: `${p}/add` as Href,
-    search: `${p}/search` as Href,
-  };
-}
-
-/** `@base/memo` standalone 앱 */
-export const MEMO_ROUTES = memoRoutes('');
-
-/** `@base/base` Settings 탭 옆 Memo 탭 (`app/memo/…`) */
-export const MEMO_TAB_ROUTES = memoRoutes('/memo');
+/** `@base/memo` standalone — deep link SSOT는 `FeatureLink.memo*` (`@base/native`) */
+export const MEMO_ROUTES = {
+  root: '/' as Href,
+  archive: '/archive' as Href,
+  add: '/add' as Href,
+  search: '/search' as Href,
+} as const;

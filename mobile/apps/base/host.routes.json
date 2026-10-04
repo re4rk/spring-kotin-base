@@ -1,8 +1,4 @@
 {
-  "stackHosts": [
-    {
-      "segment": "memo",
-      "hostPath": "../../memo/host"
-    }
-  ]
+  "stackHosts": [],
+  "pruneSegments": ["memo"]
 }

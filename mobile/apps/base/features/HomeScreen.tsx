@@ -1,11 +1,10 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@base/store';
 import { Button, Stack, Text, useTheme } from '@base/design-system';
 import { ListRow } from '@base/ui';
 
-import { openAuthApp, openChatApp, openDevApp, openPhotosApp } from './appLinks';
+import { openAuthApp, openChatApp, openDevApp, openMemoApp, openPhotosApp } from './appLinks';
 import { HOME_APPS } from './apps';
 
 const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
@@ -16,7 +15,6 @@ const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
 };
 
 export function HomeScreen() {
-  const router = useRouter();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { session, isAuthenticated, isLoading } = useAuth();
@@ -36,7 +34,7 @@ export function HomeScreen() {
             base
           </Text>
           <Text variant="body" tone="secondary">
-            대표 앱 (`@base/base`) — 기능은 scheme별 mini 앱. `base://`
+            Screen link · `base://home` · feature · `base-chat://` …
           </Text>
           {!isLoading && isAuthenticated && session ? (
             <Text variant="caption" tone="muted">
@@ -44,7 +42,7 @@ export function HomeScreen() {
             </Text>
           ) : !isLoading ? (
             <Text variant="caption" tone="muted">
-              로그인은 Auth 앱 · Settings 하단 탭 · Memo는 Home에서
+              로그인은 Auth 앱 · Settings 탭 · Memo는 `base-memo://`
             </Text>
           ) : null}
         </Stack>
@@ -53,7 +51,11 @@ export function HomeScreen() {
           <Button label="Auth 앱 · 로그인" variant="primary" onPress={() => void openAuthApp()} />
         ) : null}
 
-        <Button label="Memo" variant="secondary" onPress={() => router.push('/memo')} />
+        <Button
+          label="Memo"
+          variant="secondary"
+          onPress={() => void openMemoApp()}
+        />
 
         <View style={styles.section}>
           <Text variant="label" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>

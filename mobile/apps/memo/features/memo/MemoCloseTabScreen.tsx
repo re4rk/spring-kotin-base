@@ -5,7 +5,7 @@ export type MemoCloseTabScreenProps = {
   onClose: () => void;
 };
 
-/** Close 탭 — `onClose` 1회 (base: Stack reset · standalone: `base://`) */
+/** Close 탭 — `onClose` 1회 (standalone: `base://home`) */
 export function MemoCloseTabScreen({ onClose }: MemoCloseTabScreenProps) {
   const didClose = useRef(false);
 

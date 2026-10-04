@@ -1,6 +1,6 @@
-import { openExternalUrl } from '@base/native';
+import { BaseLink, openExternalUrl } from '@base/native';
 
-export async function openProductApp(path = '(tabs)'): Promise<boolean> {
-  const normalized = path.replace(/^\//, '');
-  return openExternalUrl(`base://${normalized}`);
+/** Memo Close → `@base/base` (`base://home`) */
+export function openProductApp(): Promise<boolean> {
+  return openExternalUrl(BaseLink.home);
 }
