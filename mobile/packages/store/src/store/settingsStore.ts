@@ -1,8 +1,8 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { AppLocale, GlobalConfig, ThemePreference } from '../settings/types';
+import { getPersistStorage } from '../storage/persistStorage';
 
 export const GLOBAL_CONFIG_PERSIST_KEY = '@base/app/global-config';
 
@@ -30,7 +30,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
     }),
     {
       name: GLOBAL_CONFIG_PERSIST_KEY,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: createJSONStorage(() => getPersistStorage()),
       partialize: (state) => ({
         themePreference: state.themePreference,
         locale: state.locale,
