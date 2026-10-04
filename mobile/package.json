@@ -12,12 +12,13 @@
     "start": "yarn workspace @base/product start",
     "start:tunnel": "yarn workspace @base/product start:tunnel",
     "start:dev": "yarn workspace @base/dev start",
+    "start:auth": "yarn workspace @base/auth start",
     "update:preview": "yarn workspace @base/product update:preview",
     "update:production": "yarn workspace @base/product update:production",
     "android": "yarn workspace @base/product android",
     "ios": "yarn workspace @base/product ios",
     "web": "yarn workspace @base/product web",
-    "typecheck": "yarn workspace @base/app-shell typecheck && yarn workspace @base/product typecheck && yarn workspace @base/dev typecheck",
-    "lint": "yarn workspace @base/product lint && yarn workspace @base/dev lint"
+    "typecheck": "yarn workspace @base/app-shell typecheck && yarn workspace @base/product typecheck && yarn workspace @base/dev typecheck && yarn workspace @base/auth typecheck",
+    "lint": "yarn workspace @base/product lint && yarn workspace @base/dev lint && yarn workspace @base/auth lint"
   }
 }

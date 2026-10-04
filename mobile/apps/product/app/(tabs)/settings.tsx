@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import { useRouter } from 'expo-router';
+import { openAuthAppLogin } from '@/features/authLink';
 import { getAppVersion, openExternalUrl } from '@base/native';
 import { useAuth, useSettings, type ThemePreference } from '@base/store';
 import {
@@ -22,7 +22,6 @@ function nextTheme(current: ThemePreference): ThemePreference {
 }
 
 export default function SettingsScreenRoute() {
-  const router = useRouter();
   const { session, signOut } = useAuth();
   const {
     themePreference,
@@ -44,7 +43,7 @@ export default function SettingsScreenRoute() {
         text: '로그아웃',
         style: 'destructive',
         onPress: () => {
-          void signOut().then(() => router.push('/login'));
+          void signOut().then(() => void openAuthAppLogin());
         },
       },
     ]);
@@ -106,8 +105,8 @@ export default function SettingsScreenRoute() {
         ) : (
           <SettingsRow
             label="로그인"
-            description="임시 로그인 화면"
-            onPress={() => router.push('/login')}
+            description="Auth 앱 (`base-auth://`)에서 로그인"
+            onPress={() => void openAuthAppLogin()}
             showSeparator={false}
           />
         )}

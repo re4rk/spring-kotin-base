@@ -7,7 +7,8 @@ mobile/
   apps/
     base/             @base/app-shell  ← 공통 Shell (Provider · Splash · Font)
     product/          @base/product    ← 제품 Expo 앱 (Home · 메모 · 채팅 …)
-    dev/              @base/dev        ← Dev 카탈로그 Expo 앱 (8082)
+    auth/             @base/auth       ← 로그인 · 회원가입 (8083, scheme base-auth)
+    dev/              @base/dev        ← Dev 카탈로그 (8082)
   packages/
     design-system/    @base/design-system
     ui/               @base/ui
@@ -51,7 +52,7 @@ yarn typecheck
 
 Expo Go 앱 설치 후 QR 스캔. 터널은 Expo 계정 로그인을 묻는 경우가 있습니다 (`yarn eas login`과 동일 계정).
 
-제품 앱 `yarn start` · Dev 카탈로그 `yarn start:dev` (포트 8082).
+제품 `yarn start` · Auth `yarn start:auth` (8083) · Dev `yarn start:dev` (8082).
 
 ## API URL · AI 채팅
 

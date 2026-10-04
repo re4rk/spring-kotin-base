@@ -13,6 +13,8 @@ import {
 } from '@base/ui';
 import { createLogger } from '@base/utils';
 
+import { openProductApp } from './productLink';
+import { AUTH_ROUTES } from './routes';
 import { signUpFormSchema, type SignUpFormValues } from './formSchemas';
 
 const log = createLogger('SignUp');
@@ -33,7 +35,8 @@ export function SignUpScreen() {
       });
       await haptics.success();
       Alert.alert('가입 완료', `${session.name}님, 환영합니다.`, [
-        { text: '확인', onPress: () => router.replace('/(tabs)') },
+        { text: '제품 앱', onPress: () => void openProductApp('(tabs)') },
+        { text: '확인', style: 'cancel' },
       ]);
     } catch (e) {
       log.error('signup failed', e);
@@ -46,7 +49,7 @@ export function SignUpScreen() {
   const { isSubmitting } = form.formState;
 
   return (
-    <FormScreen title="회원가입" subtitle="@base/api-core mock · useAppForm">
+    <FormScreen title="회원가입" subtitle="@base/auth · @base/api-core mock">
       <FormSection
         title="계정"
         footer="TODO: 실제 /auth/register HTTP 연동. 지금은 메모리 mock 저장.">
@@ -84,7 +87,7 @@ export function SignUpScreen() {
       />
 
       <VStack gap="x2" style={{ marginTop: 24, alignItems: 'center' }}>
-        <Pressable onPress={() => router.replace('/login')} disabled={isSubmitting}>
+        <Pressable onPress={() => router.replace(AUTH_ROUTES.login)} disabled={isSubmitting}>
           <Text variant="body" tone="interactive">
             이미 계정이 있으신가요? 로그인
           </Text>

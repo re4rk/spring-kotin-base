@@ -5,6 +5,8 @@ import { useAuth } from '@base/store';
 import { Button, Stack, Text, useTheme } from '@base/design-system';
 import { ListRow } from '@base/ui';
 
+import { openAuthAppLogin } from '@/features/authLink';
+
 import { DEV_IN_PROGRESS_ITEMS } from './devInProgress';
 
 export function HomeScreen() {
@@ -42,7 +44,11 @@ export function HomeScreen() {
         </Stack>
 
         {!isLoading && !isAuthenticated ? (
-          <Button label="로그인" variant="primary" onPress={() => router.push('/login')} />
+          <Button
+            label="로그인"
+            variant="primary"
+            onPress={() => void openAuthAppLogin()}
+          />
         ) : !isLoading ? (
           <Button
             label="설정으로"
@@ -84,7 +90,7 @@ export function HomeScreen() {
           </View>
           {__DEV__ ? (
             <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x3 }}>
-              __DEV__: Dev 카탈로그 → `yarn start:dev` (`@base/dev`)
+              __DEV__: Auth `yarn start:auth` · Dev `yarn start:dev`
             </Text>
           ) : null}
         </View>

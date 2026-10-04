@@ -13,6 +13,8 @@ import {
 } from '@base/ui';
 import { createLogger, formatDate } from '@base/utils';
 
+import { openProductApp } from './productLink';
+import { AUTH_ROUTES } from './routes';
 import { loginFormSchema, type LoginFormValues } from './formSchemas';
 
 const log = createLogger('Login');
@@ -34,7 +36,10 @@ export function LoginScreen() {
       Alert.alert(
         '로그인',
         `${session.name} (${session.email})\n${formatDate(session.loggedInAt, { dateStyle: 'medium', timeStyle: 'short' })}`,
-        [{ text: '확인', onPress: () => router.replace('/(tabs)') }],
+        [
+          { text: '제품 앱', onPress: () => void openProductApp('(tabs)') },
+          { text: '확인', style: 'cancel' },
+        ],
       );
     } catch (e) {
       log.error('login failed', e);
@@ -47,7 +52,7 @@ export function LoginScreen() {
   const { isSubmitting } = form.formState;
 
   return (
-    <FormScreen title="로그인" subtitle="@base/api-core mock · useAppForm + Zod">
+    <FormScreen title="로그인" subtitle="@base/auth · @base/api-core mock">
       <FormSection
         title="계정"
         footer="데모: demo@example.com / demo1234 · TODO: HTTP /auth/login">
@@ -78,7 +83,7 @@ export function LoginScreen() {
       />
 
       <VStack gap="x2" style={{ marginTop: 24, alignItems: 'center' }}>
-        <Pressable onPress={() => router.push('/signup')} disabled={isSubmitting}>
+        <Pressable onPress={() => router.push(AUTH_ROUTES.signup)} disabled={isSubmitting}>
           <Text variant="body" tone="interactive">
             계정이 없으신가요? 회원가입
           </Text>
