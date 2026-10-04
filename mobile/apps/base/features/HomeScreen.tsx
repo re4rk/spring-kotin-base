@@ -4,12 +4,11 @@ import { useAuth } from '@base/store';
 import { Button, Stack, Text, useTheme } from '@base/design-system';
 import { ListRow } from '@base/ui';
 
-import { openAuthApp, openChatApp, openDevApp, openMemoApp, openPhotosApp } from './appLinks';
+import { openAuthApp, openChatApp, openDevApp, openPhotosApp } from './appLinks';
 import { HOME_APPS } from './apps';
 
 const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
   auth: openAuthApp,
-  memo: openMemoApp,
   chat: openChatApp,
   photos: openPhotosApp,
   dev: openDevApp,
@@ -43,7 +42,7 @@ export function HomeScreen() {
             </Text>
           ) : !isLoading ? (
             <Text variant="caption" tone="muted">
-              로그인은 Auth 앱에서 · 설정은 하단 Settings 탭
+              로그인은 Auth 앱 · Memo · Settings는 하단 탭
             </Text>
           ) : null}
         </Stack>

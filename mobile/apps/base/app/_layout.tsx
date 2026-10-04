@@ -39,6 +39,13 @@ function BaseNativeTabs() {
           md="home"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="memo" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>Memo</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'note.text', selected: 'note.text' }}
+          md="edit_note"
+        />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings" disableTransparentOnScrollEdge>
         <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

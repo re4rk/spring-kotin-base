@@ -1,6 +1,7 @@
 # base
 
-모노레포: `frontend/` · `backend/` · `mobile/` · `deployment/`
+모노레포: `frontend/` · `backend/` · `mobile/` · `deployment/`  
+루트에서 `yarn lint` → `mobile/` lint (또는 `cd mobile && yarn lint`).
 
 ## 로컬 개발
 

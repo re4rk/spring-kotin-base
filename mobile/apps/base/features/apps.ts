@@ -5,19 +5,13 @@ export type HomeAppEntry = {
   yarnScript?: string;
 };
 
-/** 홈에서 여는 `@base/*` feature 앱 (Settings는 base 탭) */
+/** 홈에서 여는 `@base/*` feature 앱 (Memo · Settings는 base 탭) */
 export const HOME_APPS: HomeAppEntry[] = [
   {
     id: 'auth',
     title: 'Auth',
     description: '로그인 · 회원가입',
     yarnScript: 'start:auth',
-  },
-  {
-    id: 'memo',
-    title: 'Memo',
-    description: 'Archive · Add · Search',
-    yarnScript: 'start:memo',
   },
   {
     id: 'chat',

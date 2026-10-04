@@ -3,6 +3,9 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "private": true,
+  "exports": {
+    "./memo": "./features/memo/index.ts"
+  },
   "dependencies": {
     "@base/app-shell": "*",
     "@base/design-system": "*",

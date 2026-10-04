@@ -129,7 +129,7 @@ Yarn workspaces(npm과 동일하게)에는 Gradle **`api` / `implementation` 구
 | transitive로 upstream 타입 쓰기 | **금지** — `@base/chat`가 `@base/api-gemini`를 쓰면 **`@base/api-gemini`도 dependencies에 명시** |
 
 **앱(`@base/base`, `@base/chat`, …)** — import하는 `@base/*`를 dependencies에 명시 (`@base/app-shell` 포함).  
-Feature UI 공유 예: `@base/settings/settings` → `SettingsFeatureScreen` (`@base/base` Settings 탭).  
+Feature UI 공유 예: `@base/settings/settings`, `@base/memo/memo` (`@base/base` 탭).  
 **패키지** — 예: `@base/ui` → `@base/design-system`만 직접 의존, `@base/utils`는 ui가 import하지 않으면 넣지 않음.
 
 Expo 네이티브 모듈(`expo-image-picker` 등)은 **`@base/native` dependencies**에 두고, 앱은 `@base/native` + autolinking으로 충분 (앱 `package.json`에 중복 나열하지 않음).

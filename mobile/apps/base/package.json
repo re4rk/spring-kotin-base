@@ -6,8 +6,10 @@
   "dependencies": {
     "@base/app-shell": "*",
     "@base/design-system": "*",
+    "@base/memo": "*",
     "@base/native": "*",
     "@base/settings": "*",
+    "@base/utils": "*",
     "@base/store": "*",
     "@base/ui": "*",
     "expo": "~57.0.24",

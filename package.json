@@ -1,0 +1,9 @@
+{
+  "name": "base",
+  "private": true,
+  "scripts": {
+    "lint": "yarn --cwd mobile lint",
+    "lint:mobile": "yarn --cwd mobile lint",
+    "lint:frontend": "npm run lint --prefix frontend"
+  }
+}
