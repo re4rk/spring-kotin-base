@@ -34,7 +34,7 @@
 
 | 항목 | 상태 | 비고 |
 |------|------|------|
-| `apps/base` shell + product/dev + `packages/*` | [x] | `@base/app-shell` |
+| `apps/base` shell + launcher/feature apps + `packages/*` | [x] | `@base/app-shell` |
 | Dev 카탈로그 `@base/dev` | [x] | `yarn start:dev` |
 | Dev 허브 목록 (`getDevMenuItems`) | [x] | 5항목 |
 | `/dev/feed`, `/dev/liquid-glass` 라우트 | [-] | 미구현 (필요 시 재도입) |

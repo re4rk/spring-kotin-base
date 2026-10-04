@@ -1,0 +1,114 @@
+import { Alert } from 'react-native';
+import { getAppVersion, openExternalUrl } from '@base/native';
+import { useAuth, useSettings, type ThemePreference } from '@base/store';
+import { SettingsRow, SettingsScreen, SettingsSection } from '@base/ui';
+
+import { openAuthAppLogin, openDevApp } from './appLinks';
+
+const THEME_LABELS: Record<ThemePreference, string> = {
+  system: '시스템',
+  light: '라이트',
+  dark: '다크',
+};
+
+const THEME_CYCLE: ThemePreference[] = ['system', 'light', 'dark'];
+
+function nextTheme(current: ThemePreference): ThemePreference {
+  const index = THEME_CYCLE.indexOf(current);
+  return THEME_CYCLE[(index + 1) % THEME_CYCLE.length] ?? 'system';
+}
+
+export function SettingsFeatureScreen() {
+  const { session, signOut } = useAuth();
+  const {
+    themePreference,
+    locale,
+    pushEnabled,
+    analyticsEnabled,
+    setThemePreference,
+    setLocale,
+    setPushEnabled,
+    setAnalyticsEnabled,
+  } = useSettings();
+
+  const appVersion = getAppVersion();
+
+  const onLogout = () => {
+    Alert.alert('로그아웃', '기기에 저장된 임시 세션을 삭제합니다.', [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '로그아웃',
+        style: 'destructive',
+        onPress: () => {
+          void signOut().then(() => void openAuthAppLogin());
+        },
+      },
+    ]);
+  };
+
+  return (
+    <SettingsScreen subtitle="@base/settings · @base/store persist">
+      {__DEV__ ? (
+        <SettingsSection title="Developer">
+          <SettingsRow
+            label="Dev 카탈로그"
+            description="`@base/dev` · base-dev://"
+            onPress={() => void openDevApp()}
+            showSeparator={false}
+          />
+        </SettingsSection>
+      ) : null}
+
+      <SettingsSection title="일반" footer="다른 앱과 테마 공유는 TODO (App Group)">
+        <SettingsRow
+          label="화면 테마"
+          value={THEME_LABELS[themePreference]}
+          onPress={() => setThemePreference(nextTheme(themePreference))}
+        />
+        <SettingsRow
+          label="언어"
+          value={locale === 'ko' ? '한국어' : 'English'}
+          onPress={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
+        />
+        <SettingsRow
+          label="알림"
+          description="푸시 및 인앱 알림"
+          switch={{ value: pushEnabled, onValueChange: setPushEnabled }}
+        />
+        <SettingsRow
+          label="사용 데이터 분석"
+          switch={{ value: analyticsEnabled, onValueChange: setAnalyticsEnabled }}
+          showSeparator={false}
+        />
+      </SettingsSection>
+
+      <SettingsSection
+        title="계정"
+        footer={
+          session
+            ? '@base/api-core mock · Auth 앱과 세션 분리'
+            : 'Auth 앱에서 로그인'
+        }>
+        {session ? (
+          <>
+            <SettingsRow label="로그인 계정" value={session.email} />
+            <SettingsRow label="프로필" value="편집" onPress={() => Alert.alert('프로필', 'TODO')} />
+            <SettingsRow label="로그아웃" destructive onPress={onLogout} showSeparator={false} />
+          </>
+        ) : (
+          <SettingsRow
+            label="로그인"
+            description="Auth 앱 열기"
+            onPress={() => void openAuthAppLogin()}
+            showSeparator={false}
+          />
+        )}
+      </SettingsSection>
+
+      <SettingsSection title="정보">
+        <SettingsRow label="문서" onPress={() => void openExternalUrl('https://docs.expo.dev/')} />
+        <SettingsRow label="버전" value={appVersion} showSeparator={false} />
+      </SettingsSection>
+    </SettingsScreen>
+  );
+}

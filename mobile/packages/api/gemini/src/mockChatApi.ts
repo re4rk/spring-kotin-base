@@ -28,7 +28,7 @@ async function mockReplyText(input: ChatSendInput): Promise<string> {
         '무료 AI는 Google Gemini API를 씁니다.',
         '',
         '1. [Google AI Studio](https://aistudio.google.com/apikey)에서 API 키 발급 (무료 할당량)',
-        '2. `apps/product/.env`에 `EXPO_PUBLIC_GEMINI_API_KEY=…` 추가',
+        '2. `apps/chat/.env`에 `EXPO_PUBLIC_GEMINI_API_KEY=…` 추가',
         '3. Metro 재시작 (`yarn start`)',
         '',
         'EAS Update만 쓸 때는 expo.dev → Project → Environment variables (preview)에 같은 이름으로 등록하세요.',

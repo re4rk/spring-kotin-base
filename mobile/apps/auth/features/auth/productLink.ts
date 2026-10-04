@@ -1,6 +1,6 @@
 import { openExternalUrl } from '@base/native';
 
-/** 제품 앱 (`@base/product`) 딥링크 */
+/** 런처 앱 (`@base/launcher`, scheme `base`) */
 export const PRODUCT_APP_SCHEME = 'base://';
 
 export async function openProductApp(path = ''): Promise<boolean> {

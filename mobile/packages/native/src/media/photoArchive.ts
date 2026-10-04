@@ -7,7 +7,7 @@ import type { StoredPhoto } from './types';
 
 const log = createLogger('PhotoArchive');
 const INDEX_KEY = 'index';
-const storage = createAsyncStorage({ keyPrefix: '@base/base/photos/' });
+const storage = createAsyncStorage({ keyPrefix: '@base/photos/' });
 
 function photosDirectory(): string {
   const base = FileSystem.documentDirectory;
