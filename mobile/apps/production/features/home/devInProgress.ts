@@ -14,8 +14,8 @@ export type DevInProgressItem = {
 export const DEV_IN_PROGRESS_ITEMS: DevInProgressItem[] = [
   {
     id: 'memo',
-    title: '메모장',
-    description: '간단 메모 · 기기 로컬 저장',
+    title: '메모',
+    description: '메모 Archive · Add · Search',
     status: 'dev',
     href: '/memo',
   },

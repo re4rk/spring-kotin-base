@@ -9,7 +9,12 @@ import { readMemoBody, writeMemoBody } from './memoStorage';
 const log = createLogger('Memo');
 const SAVE_DEBOUNCE_MS = 400;
 
-export function MemoScreen() {
+type MemoScreenProps = {
+  title?: string;
+  idleSubtitle?: string;
+};
+
+export function MemoScreen({ title, idleSubtitle = 'DEV · AsyncStorage 자동 저장' }: MemoScreenProps) {
   const theme = useTheme();
   const [body, setBody] = useState('');
   const [loading, setLoading] = useState(true);
@@ -75,8 +80,8 @@ export function MemoScreen() {
 
   return (
     <ContentScreen
-      title="메모장"
-      subtitle={saving ? '저장 중…' : 'DEV · AsyncStorage 자동 저장'}
+      title={title}
+      subtitle={saving ? '저장 중…' : idleSubtitle}
       keyboardAvoiding
       includeTopInset>
       {loading ? (

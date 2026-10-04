@@ -58,7 +58,13 @@ function RootLayoutNav() {
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ title: '로그인', presentation: 'modal' }} />
             <Stack.Screen name="signup" options={{ title: '회원가입', presentation: 'modal' }} />
-            <Stack.Screen name="memo" options={{ title: '메모장' }} />
+            <Stack.Screen
+              name="memo"
+              options={{
+                title: '메모',
+                headerBackTitle: '홈',
+              }}
+            />
             <Stack.Screen name="dev" options={{ headerShown: false }} />
           </Stack>
         </AppStoreProvider>

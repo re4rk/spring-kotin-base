@@ -53,7 +53,7 @@ export function HomeScreen() {
 
         <View style={styles.devSection}>
           <Text variant="label" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>
-            개발 중 (DEV)
+            바로가기
           </Text>
           <View
             style={{
