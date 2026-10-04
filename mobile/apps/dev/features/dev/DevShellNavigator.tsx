@@ -1,5 +1,6 @@
-import { useMemo, useState, type ComponentType } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useNavigation } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, useTheme } from '@base/design-system';
 
@@ -67,13 +68,31 @@ function resolveDevFrame(href: string): DevFrame | null {
 export function DevShellNavigator({ onClose }: { onClose: () => void }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
   const [tab, setTab] = useState<DevTab>('design-system');
   const [stack, setStack] = useState<string[]>([]);
+  const stackRef = useRef(stack);
+  stackRef.current = stack;
   const web = Platform.OS === 'web';
   const current = stack[stack.length - 1];
   const frame = current ? resolveDevFrame(current) : null;
 
-  const navigation = useMemo<DevShellNav>(
+  useEffect(() => {
+    const sub = navigation.addListener('beforeRemove', (event) => {
+      if (stackRef.current.length === 0) {
+        return;
+      }
+      event.preventDefault();
+      setStack((prev) => prev.slice(0, -1));
+    });
+    return () => sub();
+  }, [navigation]);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ headerShown: false, headerRight: () => null });
+  }, [navigation, current]);
+
+  const shellNavigation = useMemo<DevShellNav>(
     () => ({
       open: (href) => {
         const segment = normalizeDevPath(href);
@@ -128,17 +147,25 @@ export function DevShellNavigator({ onClose }: { onClose: () => void }) {
   const headerTitle = frame?.title ?? TAB_LABELS[tab];
 
   return (
-    <DevShellNavContext.Provider value={navigation}>
+    <DevShellNavContext.Provider value={shellNavigation}>
       <View style={[styles.root, { backgroundColor: theme.colors.background.primary }]}>
         <View
           style={{
             paddingTop: insets.top,
             borderBottomWidth: StyleSheet.hairlineWidth,
             borderBottomColor: theme.colors.border.muted,
-            backgroundColor: theme.colors.background.primary,
           }}>
           <View style={styles.header}>
-            <Pressable accessibilityRole="button" onPress={navigation.back} hitSlop={8}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                if (stack.length > 0) {
+                  setStack((prev) => prev.slice(0, -1));
+                  return;
+                }
+                onClose();
+              }}
+              hitSlop={8}>
               <Text variant="label" tone="primary">
                 뒤로
               </Text>
