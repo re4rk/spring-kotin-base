@@ -7,6 +7,7 @@
     "@base/app-shell": "*",
     "@base/design-system": "*",
     "@base/native": "*",
+    "@base/settings": "*",
     "@base/store": "*",
     "@base/ui": "*",
     "expo": "~57.0.24",

@@ -26,10 +26,6 @@ export function openPhotosApp(): Promise<boolean> {
   return openExternalUrl(APP_SCHEMES.photos);
 }
 
-export function openSettingsApp(): Promise<boolean> {
-  return openExternalUrl(APP_SCHEMES.settings);
-}
-
 export function openDevApp(): Promise<boolean> {
   return openExternalUrl(APP_SCHEMES.dev);
 }

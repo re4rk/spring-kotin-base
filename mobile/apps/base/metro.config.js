@@ -8,6 +8,7 @@ const config = getDefaultConfig(projectRoot);
 
 config.watchFolders = [
   path.resolve(monorepoRoot, 'packages'),
+  path.resolve(monorepoRoot, 'apps/settings'),
 ];
 config.resolver.nodeModulesPaths = [
   path.resolve(projectRoot, 'node_modules'),

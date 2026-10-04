@@ -4,14 +4,7 @@ import { useAuth } from '@base/store';
 import { Button, Stack, Text, useTheme } from '@base/design-system';
 import { ListRow } from '@base/ui';
 
-import {
-  openAuthApp,
-  openChatApp,
-  openDevApp,
-  openMemoApp,
-  openPhotosApp,
-  openSettingsApp,
-} from './appLinks';
+import { openAuthApp, openChatApp, openDevApp, openMemoApp, openPhotosApp } from './appLinks';
 import { HOME_APPS } from './apps';
 
 const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
@@ -19,7 +12,6 @@ const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
   memo: openMemoApp,
   chat: openChatApp,
   photos: openPhotosApp,
-  settings: openSettingsApp,
   dev: openDevApp,
 };
 
@@ -51,19 +43,13 @@ export function HomeScreen() {
             </Text>
           ) : !isLoading ? (
             <Text variant="caption" tone="muted">
-              로그인은 Auth 앱에서
+              로그인은 Auth 앱에서 · 설정은 하단 Settings 탭
             </Text>
           ) : null}
         </Stack>
 
         {!isLoading && !isAuthenticated ? (
           <Button label="Auth 앱 · 로그인" variant="primary" onPress={() => void openAuthApp()} />
-        ) : !isLoading ? (
-          <Button
-            label="Settings 앱"
-            variant="secondary"
-            onPress={() => void openSettingsApp()}
-          />
         ) : null}
 
         <View style={styles.section}>

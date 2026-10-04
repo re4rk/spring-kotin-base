@@ -5,7 +5,7 @@ export type HomeAppEntry = {
   yarnScript?: string;
 };
 
-/** 홈에서 여는 `@base/*` feature 앱 */
+/** 홈에서 여는 `@base/*` feature 앱 (Settings는 base 탭) */
 export const HOME_APPS: HomeAppEntry[] = [
   {
     id: 'auth',
@@ -30,12 +30,6 @@ export const HOME_APPS: HomeAppEntry[] = [
     title: 'Photos',
     description: '촬영 · 앨범 보관',
     yarnScript: 'start:photos',
-  },
-  {
-    id: 'settings',
-    title: 'Settings',
-    description: '테마 · 계정 · 알림',
-    yarnScript: 'start:settings',
   },
   {
     id: 'dev',
