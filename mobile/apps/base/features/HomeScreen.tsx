@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@base/store';
 import { Button, Stack, Text, useTheme } from '@base/design-system';
@@ -15,6 +16,7 @@ const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
 };
 
 export function HomeScreen() {
+  const router = useRouter();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { session, isAuthenticated, isLoading } = useAuth();
@@ -42,7 +44,7 @@ export function HomeScreen() {
             </Text>
           ) : !isLoading ? (
             <Text variant="caption" tone="muted">
-              로그인은 Auth 앱 · Memo · Settings는 하단 탭
+              로그인은 Auth 앱 · Settings 하단 탭 · Memo는 Home에서
             </Text>
           ) : null}
         </Stack>
@@ -50,6 +52,8 @@ export function HomeScreen() {
         {!isLoading && !isAuthenticated ? (
           <Button label="Auth 앱 · 로그인" variant="primary" onPress={() => void openAuthApp()} />
         ) : null}
+
+        <Button label="Memo" variant="secondary" onPress={() => router.push('/memo')} />
 
         <View style={styles.section}>
           <Text variant="label" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>

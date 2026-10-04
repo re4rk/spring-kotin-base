@@ -7,6 +7,8 @@ export { SearchScreen } from '../search/SearchScreen';
 export { MemoNativeTabsLayout } from './MemoNativeTabsLayout';
 export { MemoArchiveStackLayout } from './MemoArchiveStackLayout';
 export { MemoArchiveRouteScreen } from './MemoArchiveRouteScreen';
+export { MemoCloseTabScreen } from './MemoCloseTabScreen';
+export type { MemoCloseTabScreenProps } from './MemoCloseTabScreen';
 export {
   MemoAppIndexRedirect,
   MemoTabIndexRedirect,

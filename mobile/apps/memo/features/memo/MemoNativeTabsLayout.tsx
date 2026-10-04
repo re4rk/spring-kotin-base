@@ -41,6 +41,13 @@ export function MemoNativeTabsLayout() {
           md="search"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="close" disableTransparentOnScrollEdge>
+        <NativeTabs.Trigger.Label>Close</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'xmark.circle', selected: 'xmark.circle.fill' }}
+          md="close"
+        />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }

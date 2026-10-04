@@ -5,7 +5,8 @@ import { Text, useTheme } from '@base/design-system';
 import { ContentScreen, ListRow } from '@base/ui';
 import { createLogger } from '@base/utils';
 
-import { MEMO_ROUTES, readMemoBody } from '@/features/memo';
+import { readMemoBody } from '../memo/memoStorage';
+import { MEMO_ROUTES } from '../memo/routes';
 
 const log = createLogger('MemoSearch');
 
