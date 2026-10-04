@@ -9,7 +9,12 @@ import { parseIncomingUrl } from './linking';
  */
 export const BaseLink = {
   home: 'base://home',
+  list: 'base://list',
   settings: 'base://settings',
+  authLogin: 'base://auth/login',
+  chat: 'base://chat',
+  photos: 'base://photos',
+  memo: 'base://memo',
 } as const;
 
 export type BaseLinkUrl = (typeof BaseLink)[keyof typeof BaseLink];
@@ -28,7 +33,7 @@ export const FeatureLink = {
 
 export type FeatureLinkUrl = (typeof FeatureLink)[keyof typeof FeatureLink];
 
-/** `base://memo/archive` → Expo Router path `/memo/archive` */
+/** `base://memo`와 `base://memo/…`는 셸의 `/memo` 한 화면이다. */
 export function baseDeepLinkToPath(url: string): Href | null {
   if (!url.startsWith('base://')) {
     return null;
@@ -39,6 +44,12 @@ export function baseDeepLinkToPath(url: string): Href | null {
   }
   if (rest === 'settings') {
     return '/(tabs)/settings';
+  }
+  if (rest === 'list') {
+    return '/(tabs)/list';
+  }
+  if (rest === 'memo' || rest.startsWith('memo/')) {
+    return '/memo';
   }
   return `/${rest}` as Href;
 }

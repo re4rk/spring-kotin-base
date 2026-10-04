@@ -5,6 +5,7 @@ export { openProductApp } from './productLink';
 export { AddScreen } from '../add/AddScreen';
 export { SearchScreen } from '../search/SearchScreen';
 export { MemoNativeTabsLayout } from './MemoNativeTabsLayout';
+export { MemoShellNavigator } from './MemoShellNavigator';
 export { MemoArchiveStackLayout } from './MemoArchiveStackLayout';
 export { MemoArchiveRouteScreen } from './MemoArchiveRouteScreen';
 export { MemoCloseTabScreen } from './MemoCloseTabScreen';

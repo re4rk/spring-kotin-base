@@ -10,19 +10,10 @@ export default function RootLayout() {
       spaceMonoFontModule={require('../assets/fonts/SpaceMono-Regular.ttf')}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="auth" options={{ headerShown: false, gestureEnabled: true }} />
-        <Stack.Screen
-          name="chat"
-          options={{ title: 'Chat', headerShown: true, gestureEnabled: true }}
-        />
-        <Stack.Screen
-          name="photos"
-          options={{ title: 'Photos', headerShown: true, gestureEnabled: true }}
-        />
-        <Stack.Screen
-          name="memo"
-          options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: true }}
-        />
+        <Stack.Screen name="auth" options={{ gestureEnabled: true }} />
+        <Stack.Screen name="chat" options={{ gestureEnabled: true }} />
+        <Stack.Screen name="photos" options={{ gestureEnabled: true }} />
+        <Stack.Screen name="memo" options={{ gestureEnabled: true }} />
       </Stack>
     </AppShellRootLayout>
   );

@@ -2,7 +2,7 @@ import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { DynamicColorIOS, Platform } from 'react-native';
 import { useTheme } from '@base/design-system';
 
-/** Archive · Add · Search — standalone `@base/memo` 또는 `@base/base`의 `memo/` 세그먼트 */
+/** Archive · Add · Search — standalone `@base/memo` 파일 라우트 */
 export function MemoNativeTabsLayout() {
   const theme = useTheme();
   const tint = theme.colors.interactive.primary;
