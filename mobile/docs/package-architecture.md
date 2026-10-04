@@ -112,7 +112,8 @@ mobile/
 
 **의도적으로 넣지 않은 것**
 
-- **Dev 카탈로그**는 `@base/dev` · **Shell**은 `@base/app-shell` (`packages/app-shell`).
+- **Dev 카탈로그**는 `@base/dev` · **Shell**은 `@base/app-shell` (`packages/app-shell`) — Provider·Font만, **라우팅은 각 앱**.
+- **Expo Router** `app/` 트리는 Metro **진입 앱**에 있어야 함. `@base/base` 호스트: 라우트 **`apps/<feature>/host/`** (Git) → `yarn sync:base-hosts`로 `app/<segment>` 복사 (gitignore). standalone은 `apps/<feature>/app/`.
 - **NativeWind/Tamagui를 DS와 병행하지 않음** — 이중 테마·inset SSOT와 충돌하기 쉬움.
 
 ---

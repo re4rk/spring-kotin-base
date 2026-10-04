@@ -14,7 +14,6 @@ export default function RootLayout() {
           name="memo"
           options={{ presentation: 'fullScreenModal', gestureEnabled: true }}
         />
-        <Stack.Screen name="dev" />
       </Stack>
     </AppShellRootLayout>
   );

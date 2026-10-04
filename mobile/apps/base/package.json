@@ -36,6 +36,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "prestart": "node ../../scripts/sync-base-host-routes.mjs",
     "start": "expo start --dev-client --port 8081",
     "start:tunnel": "expo start --dev-client --tunnel",
     "android": "expo start --dev-client --android",

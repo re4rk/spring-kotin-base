@@ -1,0 +1,8 @@
+{
+  "stackHosts": [
+    {
+      "segment": "memo",
+      "hostPath": "../../memo/host"
+    }
+  ]
+}

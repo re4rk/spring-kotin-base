@@ -9,6 +9,8 @@
     "packages/api/*"
   ],
   "scripts": {
+    "sync:base-hosts": "node scripts/sync-base-host-routes.mjs",
+    "postinstall": "node scripts/sync-base-host-routes.mjs",
     "start": "yarn workspace @base/base start",
     "start:tunnel": "yarn workspace @base/base start:tunnel",
     "start:dev": "yarn workspace @base/dev start",
