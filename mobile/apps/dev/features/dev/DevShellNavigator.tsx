@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, type ComponentType } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -71,22 +71,20 @@ export function DevShellNavigator({ onClose }: { onClose: () => void }) {
   const navigation = useNavigation();
   const [tab, setTab] = useState<DevTab>('design-system');
   const [stack, setStack] = useState<string[]>([]);
-  const stackRef = useRef(stack);
-  stackRef.current = stack;
   const web = Platform.OS === 'web';
   const current = stack[stack.length - 1];
   const frame = current ? resolveDevFrame(current) : null;
 
   useEffect(() => {
     const sub = navigation.addListener('beforeRemove', (event) => {
-      if (stackRef.current.length === 0) {
+      if (stack.length === 0) {
         return;
       }
       event.preventDefault();
       setStack((prev) => prev.slice(0, -1));
     });
     return () => sub();
-  }, [navigation]);
+  }, [navigation, stack]);
 
   useLayoutEffect(() => {
     navigation.setOptions({ headerShown: false, headerRight: () => null });
