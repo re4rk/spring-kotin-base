@@ -6,6 +6,7 @@ import { Button, Stack, Text, useTheme } from '@base/design-system';
 import { ListRow } from '@base/ui';
 
 import { openAuthAppLogin } from '@/features/authLink';
+import { openMemoApp } from '@/features/memoLink';
 
 import { DEV_IN_PROGRESS_ITEMS } from './devInProgress';
 
@@ -77,20 +78,22 @@ export function HomeScreen() {
                   item.status === 'dev' ? `DEV · ${item.description}` : item.description
                 }
                 showSeparator={index < DEV_IN_PROGRESS_ITEMS.length - 1}
-                showChevron={Boolean(item.href)}
+                showChevron={Boolean(item.href) || item.id === 'memo'}
                 onPress={
-                  item.href
-                    ? () => {
-                        router.push(item.href!);
-                      }
-                    : undefined
+                  item.id === 'memo'
+                    ? () => void openMemoApp()
+                    : item.href
+                      ? () => {
+                          router.push(item.href!);
+                        }
+                      : undefined
                 }
               />
             ))}
           </View>
           {__DEV__ ? (
             <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x3 }}>
-              __DEV__: Auth `yarn start:auth` · Dev `yarn start:dev`
+              __DEV__: Memo `yarn start:memo` · Auth `yarn start:auth` · Dev `yarn start:dev`
             </Text>
           ) : null}
         </View>

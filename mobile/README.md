@@ -8,6 +8,7 @@ mobile/
     base/             @base/app-shell  ← 공통 Shell (Provider · Splash · Font)
     product/          @base/product    ← 제품 Expo 앱 (Home · 메모 · 채팅 …)
     auth/             @base/auth       ← 로그인 · 회원가입 (8083, scheme base-auth)
+    memo/             @base/memo       ← 메모 (8084, scheme base-memo)
     dev/              @base/dev        ← Dev 카탈로그 (8082)
   packages/
     design-system/    @base/design-system
@@ -52,7 +53,7 @@ yarn typecheck
 
 Expo Go 앱 설치 후 QR 스캔. 터널은 Expo 계정 로그인을 묻는 경우가 있습니다 (`yarn eas login`과 동일 계정).
 
-제품 `yarn start` · Auth `yarn start:auth` (8083) · Dev `yarn start:dev` (8082).
+제품 `yarn start` · Memo `yarn start:memo` (8084) · Auth `yarn start:auth` (8083) · Dev `yarn start:dev` (8082).
 
 ## API URL · AI 채팅
 

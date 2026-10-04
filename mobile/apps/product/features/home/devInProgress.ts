@@ -15,8 +15,7 @@ export const DEV_IN_PROGRESS_ITEMS: DevInProgressItem[] = [
   {
     id: 'memo',
     title: '메모',
-    description: '메모 Archive · Add · Search',
+    description: '별도 앱 `@base/memo` · Archive · Add · Search',
     status: 'dev',
-    href: '/memo',
   },
 ];

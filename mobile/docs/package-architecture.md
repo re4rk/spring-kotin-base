@@ -86,6 +86,7 @@ mobile/
     base/                @base/app-shell
     product/             @base/product
     auth/                @base/auth
+    memo/                @base/memo
     dev/                 @base/dev
   packages/
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)

@@ -1,6 +1,6 @@
 import { createAsyncStorage } from '@base/utils';
 
-const storage = createAsyncStorage({ keyPrefix: '@base/product/memo/' });
+const storage = createAsyncStorage({ keyPrefix: '@base/memo/' });
 
 const MEMO_BODY_KEY = 'body';
 

@@ -5,7 +5,7 @@ import { Text, useTheme } from '@base/design-system';
 import { ContentScreen, ListRow } from '@base/ui';
 import { createLogger } from '@base/utils';
 
-import { readMemoBody } from '@/features/memo/memoStorage';
+import { MEMO_ROUTES, readMemoBody } from '@/features/memo';
 
 const log = createLogger('MemoSearch');
 
@@ -126,7 +126,7 @@ export function SearchScreen() {
               key={item.id}
               title={item.excerpt}
               subtitle="Archive에서 보기"
-              onPress={() => router.push('/memo/archive')}
+              onPress={() => router.push(MEMO_ROUTES.archive)}
               showSeparator={index < matches.length - 1}
             />
           ))}

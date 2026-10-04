@@ -1,9 +1,21 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { DynamicColorIOS, Platform } from 'react-native';
 import { useTheme } from '@base/design-system';
+import { AppShellRootLayout } from '@base/app-shell';
 
-/** 메모 도메인 전용 탭 (홈에서 진입 · 메인 TabBar와 분리) */
-export default function MemoTabLayout() {
+export { ErrorBoundary } from 'expo-router';
+
+export default function RootLayout() {
+  return (
+    <AppShellRootLayout
+      storageKeyPrefix="@base/memo/"
+      spaceMonoFontModule={require('../assets/fonts/SpaceMono-Regular.ttf')}>
+      <MemoNativeTabs />
+    </AppShellRootLayout>
+  );
+}
+
+function MemoNativeTabs() {
   const theme = useTheme();
   const tint = theme.colors.interactive.primary;
   const muted = theme.colors.text.muted;

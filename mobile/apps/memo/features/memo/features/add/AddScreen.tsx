@@ -1,4 +1,4 @@
-import { MemoScreen } from '@/features/memo/MemoScreen';
+import { MemoScreen } from '@/features/memo';
 
 /** Add 탭 — 메모 작성만 */
 export function AddScreen() {

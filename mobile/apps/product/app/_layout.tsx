@@ -11,13 +11,6 @@ export default function RootLayout() {
       spaceMonoFontModule={require('../assets/fonts/SpaceMono-Regular.ttf')}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="memo"
-          options={{
-            title: '메모',
-            headerBackTitle: '홈',
-          }}
-        />
       </Stack>
     </AppShellRootLayout>
   );
