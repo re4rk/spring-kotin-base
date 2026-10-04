@@ -1,4 +1,4 @@
 {
   "stackHosts": [],
-  "pruneSegments": ["memo"]
+  "pruneSegments": []
 }

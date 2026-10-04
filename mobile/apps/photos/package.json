@@ -3,6 +3,9 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "private": true,
+  "exports": {
+    "./photos": "./features/photos/index.ts"
+  },
   "dependencies": {
     "@base/app-shell": "*",
     "@base/design-system": "*",

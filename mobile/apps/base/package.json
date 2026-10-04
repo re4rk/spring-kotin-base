@@ -5,8 +5,12 @@
   "private": true,
   "dependencies": {
     "@base/app-shell": "*",
+    "@base/auth": "*",
+    "@base/chat": "*",
     "@base/design-system": "*",
+    "@base/memo": "*",
     "@base/native": "*",
+    "@base/photos": "*",
     "@base/settings": "*",
     "@base/store": "*",
     "@base/ui": "*",

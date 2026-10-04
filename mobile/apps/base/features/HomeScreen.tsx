@@ -1,23 +1,10 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useAuth } from '@base/store';
-import { Button, Stack, Text, useTheme } from '@base/design-system';
-import { ListRow } from '@base/ui';
-
-import { openAuthApp, openChatApp, openDevApp, openMemoApp, openPhotosApp } from './appLinks';
-import { HOME_APPS } from './apps';
-
-const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
-  auth: openAuthApp,
-  chat: openChatApp,
-  photos: openPhotosApp,
-  dev: openDevApp,
-};
+import { Stack, Text, useTheme } from '@base/design-system';
 
 export function HomeScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { session, isAuthenticated, isLoading } = useAuth();
 
   return (
     <ScrollView
@@ -26,70 +13,47 @@ export function HomeScreen() {
         paddingTop: insets.top + theme.spacing.x8,
         paddingBottom: insets.bottom + theme.spacing.x8,
         paddingHorizontal: theme.spacing.x6,
-      }}
-      keyboardShouldPersistTaps="handled">
+      }}>
       <Stack gap="x4">
-        <Stack gap="x3">
+        <Stack gap="x2">
           <Text variant="display" tone="primary">
             base
           </Text>
           <Text variant="body" tone="secondary">
-            Screen link · `base://home` · feature · `base-chat://` …
+            이 화면은 사용법입니다. 앱은 목록 탭에서 엽니다.
           </Text>
-          {!isLoading && isAuthenticated && session ? (
-            <Text variant="caption" tone="muted">
-              로그인됨 · {session.name} ({session.email}) · Auth 앱 세션 (앱별 sandbox)
-            </Text>
-          ) : !isLoading ? (
-            <Text variant="caption" tone="muted">
-              로그인은 Auth 앱 · Settings 탭 · Memo는 `base-memo://`
-            </Text>
-          ) : null}
         </Stack>
 
-        {!isLoading && !isAuthenticated ? (
-          <Button label="Auth 앱 · 로그인" variant="primary" onPress={() => void openAuthApp()} />
-        ) : null}
-
-        <Button
-          label="Memo"
-          variant="secondary"
-          onPress={() => void openMemoApp()}
-        />
-
-        <View style={styles.section}>
-          <Text variant="label" tone="secondary" style={{ marginBottom: theme.spacing.x2 }}>
-            앱
+        <Stack gap="x3">
+          <Text variant="label" tone="secondary">
+            탭
           </Text>
-          <View
-            style={{
-              borderRadius: theme.radius.lg,
-              borderWidth: StyleSheet.hairlineWidth,
-              borderColor: theme.colors.border.muted,
-              backgroundColor: theme.colors.background.secondary,
-              overflow: 'hidden',
-            }}>
-            {HOME_APPS.map((item, index) => (
-              <ListRow
-                key={item.id}
-                title={item.title}
-                subtitle={
-                  item.yarnScript
-                    ? `yarn ${item.yarnScript} · ${item.description}`
-                    : item.description
-                }
-                showSeparator={index < HOME_APPS.length - 1}
-                showChevron
-                onPress={() => void OPEN_BY_ID[item.id]?.()}
-              />
-            ))}
-          </View>
-          {__DEV__ ? (
-            <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x3 }}>
-              __DEV__: Metro는 앱마다 포트 분리 (base 8081, dev 8082, …)
-            </Text>
-          ) : null}
-        </View>
+          <Text variant="body" tone="primary">
+            Home — 사용법
+          </Text>
+          <Text variant="body" tone="primary">
+            목록 — Auth, Memo, Chat, Photos, Dev
+          </Text>
+          <Text variant="body" tone="primary">
+            Settings — 앱 설정
+          </Text>
+        </Stack>
+
+        <Stack gap="x2">
+          <Text variant="label" tone="secondary">
+            목록에서 열기
+          </Text>
+          <Text variant="body" tone="secondary">
+            Auth는 로그인 · 회원가입, Chat은 Gemini 채팅, Photos는 촬영 · 앨범입니다.
+          </Text>
+          <Text variant="body" tone="secondary">
+            Memo는 Archive · Add · Search · Close 탭으로 열립니다. Close를 누르면 여기로
+            돌아옵니다.
+          </Text>
+          <Text variant="body" tone="secondary">
+            Dev는 디자인 시스템 예시 앱(`base-dev://`)으로 이동합니다.
+          </Text>
+        </Stack>
       </Stack>
     </ScrollView>
   );
@@ -97,5 +61,4 @@ export function HomeScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  section: { marginTop: 8 },
 });

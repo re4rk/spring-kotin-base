@@ -12,9 +12,14 @@ const SAVE_DEBOUNCE_MS = 400;
 type MemoScreenProps = {
   title?: string;
   idleSubtitle?: string;
+  includeTopInset?: boolean;
 };
 
-export function MemoScreen({ title, idleSubtitle = 'DEV · AsyncStorage 자동 저장' }: MemoScreenProps) {
+export function MemoScreen({
+  title,
+  idleSubtitle = 'DEV · AsyncStorage 자동 저장',
+  includeTopInset = true,
+}: MemoScreenProps) {
   const theme = useTheme();
   const [body, setBody] = useState('');
   const [loading, setLoading] = useState(true);
@@ -83,7 +88,7 @@ export function MemoScreen({ title, idleSubtitle = 'DEV · AsyncStorage 자동 �
       title={title}
       subtitle={saving ? '저장 중…' : idleSubtitle}
       keyboardAvoiding
-      includeTopInset>
+      includeTopInset={includeTopInset}>
       {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator color={theme.colors.interactive.primary} />

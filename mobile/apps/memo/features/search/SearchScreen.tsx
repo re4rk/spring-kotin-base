@@ -53,7 +53,13 @@ function findMemoMatches(text: string, query: string): MemoMatch[] {
 }
 
 /** Search 탭 — 저장된 메모 본문 검색 */
-export function SearchScreen() {
+export function SearchScreen({
+  includeTopInset = true,
+  onOpenArchive,
+}: {
+  includeTopInset?: boolean;
+  onOpenArchive?: () => void;
+} = {}) {
   const theme = useTheme();
   const router = useRouter();
   const [query, setQuery] = useState('');
@@ -85,7 +91,11 @@ export function SearchScreen() {
   const trimmedQuery = query.trim();
 
   return (
-    <ContentScreen title="Search" subtitle="저장된 메모 검색" keyboardAvoiding includeTopInset>
+    <ContentScreen
+      title="Search"
+      subtitle="저장된 메모 검색"
+      keyboardAvoiding
+      includeTopInset={includeTopInset}>
       <TextInput
         value={query}
         onChangeText={setQuery}
@@ -127,7 +137,13 @@ export function SearchScreen() {
               key={item.id}
               title={item.excerpt}
               subtitle="Archive에서 보기"
-              onPress={() => router.push(MEMO_ROUTES.archive)}
+              onPress={() => {
+                if (onOpenArchive) {
+                  onOpenArchive();
+                  return;
+                }
+                router.push(MEMO_ROUTES.archive);
+              }}
               showSeparator={index < matches.length - 1}
             />
           ))}

@@ -3,6 +3,9 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "private": true,
+  "exports": {
+    "./chat": "./features/chat/index.ts"
+  },
   "dependencies": {
     "@base/api-core": "*",
     "@base/api-gemini": "*",
