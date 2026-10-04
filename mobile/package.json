@@ -22,6 +22,8 @@
     "android": "yarn workspace @base/base android",
     "ios": "yarn workspace @base/base ios",
     "web": "yarn workspace @base/base web",
+    "build:dev:ios": "yarn workspace @base/base build:dev:ios",
+    "build:dev:android": "yarn workspace @base/base build:dev:android",
     "typecheck": "yarn workspace @base/app-shell typecheck && yarn workspace @base/base typecheck && yarn workspace @base/auth typecheck && yarn workspace @base/memo typecheck && yarn workspace @base/dev typecheck && yarn workspace @base/chat typecheck && yarn workspace @base/photos typecheck && yarn workspace @base/settings typecheck",
     "lint": "yarn workspace @base/base lint && yarn workspace @base/auth lint && yarn workspace @base/memo lint && yarn workspace @base/dev lint && yarn workspace @base/chat lint && yarn workspace @base/photos lint && yarn workspace @base/settings lint"
   }
