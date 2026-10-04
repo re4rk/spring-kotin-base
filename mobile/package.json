@@ -9,20 +9,20 @@
     "packages/api/*"
   ],
   "scripts": {
-    "start": "yarn workspace @base/launcher start",
-    "start:tunnel": "yarn workspace @base/launcher start:tunnel",
+    "start": "yarn workspace @base/base start",
+    "start:tunnel": "yarn workspace @base/base start:tunnel",
     "start:dev": "yarn workspace @base/dev start",
     "start:auth": "yarn workspace @base/auth start",
     "start:memo": "yarn workspace @base/memo start",
     "start:chat": "yarn workspace @base/chat start",
     "start:photos": "yarn workspace @base/photos start",
     "start:settings": "yarn workspace @base/settings start",
-    "update:preview": "yarn workspace @base/launcher update:preview",
-    "update:production": "yarn workspace @base/launcher update:production",
-    "android": "yarn workspace @base/launcher android",
-    "ios": "yarn workspace @base/launcher ios",
-    "web": "yarn workspace @base/launcher web",
-    "typecheck": "yarn workspace @base/app-shell typecheck && yarn workspace @base/launcher typecheck && yarn workspace @base/auth typecheck && yarn workspace @base/memo typecheck && yarn workspace @base/dev typecheck && yarn workspace @base/chat typecheck && yarn workspace @base/photos typecheck && yarn workspace @base/settings typecheck",
-    "lint": "yarn workspace @base/launcher lint && yarn workspace @base/auth lint && yarn workspace @base/memo lint && yarn workspace @base/dev lint && yarn workspace @base/chat lint && yarn workspace @base/photos lint && yarn workspace @base/settings lint"
+    "update:preview": "yarn workspace @base/base update:preview",
+    "update:production": "yarn workspace @base/base update:production",
+    "android": "yarn workspace @base/base android",
+    "ios": "yarn workspace @base/base ios",
+    "web": "yarn workspace @base/base web",
+    "typecheck": "yarn workspace @base/app-shell typecheck && yarn workspace @base/base typecheck && yarn workspace @base/auth typecheck && yarn workspace @base/memo typecheck && yarn workspace @base/dev typecheck && yarn workspace @base/chat typecheck && yarn workspace @base/photos typecheck && yarn workspace @base/settings typecheck",
+    "lint": "yarn workspace @base/base lint && yarn workspace @base/auth lint && yarn workspace @base/memo lint && yarn workspace @base/dev lint && yarn workspace @base/chat lint && yarn workspace @base/photos lint && yarn workspace @base/settings lint"
   }
 }

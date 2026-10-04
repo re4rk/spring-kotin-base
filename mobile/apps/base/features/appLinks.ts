@@ -1,7 +1,7 @@
 import { openExternalUrl } from '@base/native';
 
 export const APP_SCHEMES = {
-  launcher: 'base://',
+  base: 'base://',
   auth: 'base-auth://login',
   memo: 'base-memo://',
   chat: 'base-chat://',

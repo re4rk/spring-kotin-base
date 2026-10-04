@@ -12,7 +12,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  Feature 앱 (apps/launcher · chat · … · dev)              │
+│  앱 (apps/base · chat · … · dev)                         │
 ├─────────────────────────────────────────────────────────┤
 │  @base/ui — 템플릿·래퍼·Glass·무한스크롤          │
 │    Form* / Settings* / Native* / BrandedNativeHost      │

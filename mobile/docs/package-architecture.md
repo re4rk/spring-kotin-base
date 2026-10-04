@@ -83,8 +83,7 @@ RN에서 디바이스·OS 기능 추상화.
 ```
 mobile/
   apps/
-    base/                @base/app-shell
-    launcher/            @base/launcher
+    base/                @base/base — 대표 진입 · EAS
     auth/                @base/auth
     memo/                @base/memo
     chat/                @base/chat
@@ -92,6 +91,7 @@ mobile/
     settings/            @base/settings
     dev/                 @base/dev
   packages/
+    app-shell/           @base/app-shell       ← Expo Router Shell (Provider · Font)
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
     api/
@@ -112,7 +112,7 @@ mobile/
 
 **의도적으로 넣지 않은 것**
 
-- **Dev 카탈로그**는 `@base/dev` 앱 · **Shell**은 `@base/app-shell` (`apps/base`).
+- **Dev 카탈로그**는 `@base/dev` · **Shell**은 `@base/app-shell` (`packages/app-shell`).
 - **NativeWind/Tamagui를 DS와 병행하지 않음** — 이중 테마·inset SSOT와 충돌하기 쉬움.
 
 ---
@@ -128,7 +128,7 @@ Yarn workspaces(npm과 동일하게)에는 Gradle **`api` / `implementation` 구
 | `api(project(":api"))` — 내 API 표면에 노출 | `@base/store`가 `@base/api-core` 타입을 **re-export**할 때만 소비자가 `@base/api-core`를 추가 (가능하면 피하고 store 타입만 쓰기) |
 | transitive로 upstream 타입 쓰기 | **금지** — `@base/chat`가 `@base/api-gemini`를 쓰면 **`@base/api-gemini`도 dependencies에 명시** |
 
-**Feature 앱(`@base/launcher`, `@base/chat`, …)** — import하는 `@base/*`를 dependencies에 명시 (`@base/app-shell` 포함).  
+**앱(`@base/base`, `@base/chat`, …)** — import하는 `@base/*`를 dependencies에 명시 (`@base/app-shell` 포함).  
 **패키지** — 예: `@base/ui` → `@base/design-system`만 직접 의존, `@base/utils`는 ui가 import하지 않으면 넣지 않음.
 
 Expo 네이티브 모듈(`expo-image-picker` 등)은 **`@base/native` dependencies**에 두고, 앱은 `@base/native` + autolinking으로 충분 (앱 `package.json`에 중복 나열하지 않음).

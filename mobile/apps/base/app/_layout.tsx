@@ -6,7 +6,7 @@ export { ErrorBoundary } from 'expo-router';
 export default function RootLayout() {
   return (
     <AppShellRootLayout
-      storageKeyPrefix="@base/launcher/"
+      storageKeyPrefix="@base/base/"
       spaceMonoFontModule={require('../assets/fonts/SpaceMono-Regular.ttf')}>
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />

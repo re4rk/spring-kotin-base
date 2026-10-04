@@ -43,7 +43,7 @@ export function LauncherScreen() {
             base
           </Text>
           <Text variant="body" tone="secondary">
-            런처 (`@base/launcher`) — 기능은 각 앱으로 분리. scheme `base://`
+            대표 앱 (`@base/base`) — 기능은 scheme별 mini 앱. `base://`
           </Text>
           {!isLoading && isAuthenticated && session ? (
             <Text variant="caption" tone="muted">
@@ -95,7 +95,7 @@ export function LauncherScreen() {
           </View>
           {__DEV__ ? (
             <Text variant="caption" tone="muted" style={{ marginTop: theme.spacing.x3 }}>
-              __DEV__: Metro는 앱마다 포트 분리 (launcher 8081, dev 8082, …)
+              __DEV__: Metro는 앱마다 포트 분리 (base 8081, dev 8082, …)
             </Text>
           ) : null}
         </View>
