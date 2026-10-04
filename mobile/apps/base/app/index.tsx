@@ -1,3 +1,3 @@
-import { LauncherScreen } from '@/features/LauncherScreen';
+import { HomeScreen } from '@/features/HomeScreen';
 
-export default LauncherScreen;
+export default HomeScreen;

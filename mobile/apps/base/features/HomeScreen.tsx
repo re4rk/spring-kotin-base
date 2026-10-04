@@ -12,7 +12,7 @@ import {
   openPhotosApp,
   openSettingsApp,
 } from './appLinks';
-import { LAUNCHER_APPS } from './apps';
+import { HOME_APPS } from './apps';
 
 const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
   auth: openAuthApp,
@@ -23,7 +23,7 @@ const OPEN_BY_ID: Record<string, () => Promise<boolean>> = {
   dev: openDevApp,
 };
 
-export function LauncherScreen() {
+export function HomeScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { session, isAuthenticated, isLoading } = useAuth();
@@ -78,7 +78,7 @@ export function LauncherScreen() {
               backgroundColor: theme.colors.background.secondary,
               overflow: 'hidden',
             }}>
-            {LAUNCHER_APPS.map((item, index) => (
+            {HOME_APPS.map((item, index) => (
               <ListRow
                 key={item.id}
                 title={item.title}
@@ -87,7 +87,7 @@ export function LauncherScreen() {
                     ? `yarn ${item.yarnScript} · ${item.description}`
                     : item.description
                 }
-                showSeparator={index < LAUNCHER_APPS.length - 1}
+                showSeparator={index < HOME_APPS.length - 1}
                 showChevron
                 onPress={() => void OPEN_BY_ID[item.id]?.()}
               />

@@ -7,7 +7,7 @@ export default function NotFoundScreen() {
       <Stack.Screen options={{ title: 'Not found' }} />
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
         <Text>화면을 찾을 수 없습니다.</Text>
-        <Link href="/">Launcher</Link>
+        <Link href="/">Home</Link>
       </View>
     </>
   );

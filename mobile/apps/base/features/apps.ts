@@ -1,12 +1,12 @@
-export type LauncherAppEntry = {
+export type HomeAppEntry = {
   id: string;
   title: string;
   description: string;
   yarnScript?: string;
 };
 
-/** 런처 «앱» 목록 — `@base/*` feature 앱 */
-export const LAUNCHER_APPS: LauncherAppEntry[] = [
+/** 홈에서 여는 `@base/*` feature 앱 */
+export const HOME_APPS: HomeAppEntry[] = [
   {
     id: 'auth',
     title: 'Auth',
