@@ -5,8 +5,7 @@ Expo 모노레포. **패키지 매니저: Yarn 1 (Classic) workspaces** — `yar
 ```
 mobile/
   apps/
-    production/     @base/app   ← 일반 개발·실행
-    dev/              @base/dev   (선택, standalone QA 클라이언트)
+    base/             @base/base   ← 단일 Expo 앱 (제품 + `/dev` 데모)
   packages/
     design-system/    @base/design-system
     ui/               @base/ui
@@ -16,7 +15,7 @@ mobile/
     native/           @base/native — haptics · linking · device (permissions TODO)
     utils/            @base/utils — format · validate · log · storage
     store/            @base/store — auth + global config (Zustand)
-    dev-app/          @base/dev-app — /dev 데모 화면 (production에 포함)
+    dev-app/          @base/dev-app — `/dev` 데모 화면 (base 앱에 포함)
 ```
 
 ## UI 방향
@@ -55,7 +54,7 @@ Expo Go 앱 설치 후 QR 스캔. 터널은 Expo 계정 로그인을 묻는 경�
 
 ## API URL · AI 채팅
 
-`apps/production/.env.example` → `.env`
+`apps/base/.env.example` → `.env`
 
 | 변수 | 용도 |
 |------|------|
@@ -72,7 +71,7 @@ JS·에셋을 Expo CDN에 올리고, **Expo Go**에서 expo.dev **Preview QR**�
 cd mobile
 yarn update:preview              # --auto → 최근 git 커밋 메시지를 update message로
 # yarn update:production
-# 커스텀 메시지: cd apps/production && yarn eas update --branch preview --environment preview --message "설명"
+# 커스텀 메시지: cd apps/base && yarn eas update --branch preview --environment preview --message "설명"
 ```
 
 1. [expo.dev](https://expo.dev) → 프로젝트 **base** → **Updates** → 해당 업데이트 **Preview** QR  

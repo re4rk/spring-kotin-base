@@ -9,7 +9,7 @@ type AsyncStorageLike = {
 };
 
 export type CreateAsyncStorageOptions = {
-  /** 키 충돌 방지 접두사 (예: `@base/app/`) */
+  /** 키 충돌 방지 접두사 (예: `@base/base/`) */
   keyPrefix?: string;
   storage?: AsyncStorageLike;
 };

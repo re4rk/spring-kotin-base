@@ -88,7 +88,7 @@ function mapDefinitions(
   }));
 }
 
-/** @param routePrefix e.g. `` for `apps/dev`, `/dev` when mounted under production */
+/** @param routePrefix e.g. `/dev` when mounted under `apps/base` */
 export function getDevDesignSystemMenuItems(routePrefix = ''): DevMenuItem[] {
   return mapDefinitions(demoDefinitions, routePrefix);
 }
@@ -101,12 +101,7 @@ export function getDevMenuItems(routePrefix = ''): DevMenuItem[] {
   return [...getDevDesignSystemMenuItems(routePrefix), ...getDevExampleMenuItems(routePrefix)];
 }
 
-/** Production embed: `app/dev/*` */
+/** `@base/base` embed: `app/dev/*` */
 export const embeddedDevDesignSystemMenuItems = getDevDesignSystemMenuItems('/dev');
 export const embeddedDevExampleMenuItems = getDevExampleMenuItems('/dev');
 export const embeddedDevMenuItems = getDevMenuItems('/dev');
-
-/** Standalone `apps/dev` */
-export const standaloneDevDesignSystemMenuItems = getDevDesignSystemMenuItems('');
-export const standaloneDevExampleMenuItems = getDevExampleMenuItems('');
-export const standaloneDevMenuItems = getDevMenuItems('');

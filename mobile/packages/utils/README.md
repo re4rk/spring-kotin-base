@@ -24,7 +24,7 @@ emailSchema.parse('user@example.com');
 const log = createLogger('Auth');
 log.debug('token refreshed');
 
-const storage = createAsyncStorage({ keyPrefix: '@base/app/' });
+const storage = createAsyncStorage({ keyPrefix: '@base/base/' });
 await storage.setItem('onboardingDone', '1');
 ```
 

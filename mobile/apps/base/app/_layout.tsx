@@ -53,7 +53,7 @@ function RootLayoutNav() {
   return (
     <DesignSystemProvider colorScheme={colorScheme}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <AppStoreProvider authStorage={{ keyPrefix: '@base/app/' }}>
+        <AppStoreProvider authStorage={{ keyPrefix: '@base/base/' }}>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ title: '로그인', presentation: 'modal' }} />

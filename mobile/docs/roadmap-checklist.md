@@ -34,10 +34,9 @@
 
 | 항목 | 상태 | 비고 |
 |------|------|------|
-| `apps/production` + `packages/*` workspace | [x] | |
+| `apps/base` + `packages/*` workspace | [x] | `@base/base` 단일 앱 |
 | `/dev` 임베드 (`__DEV__`, 설정 → Dev) | [x] | `packages/dev-app` |
 | Dev 허브 목록 (`getDevMenuItems`) | [x] | 5항목 |
-| Standalone `apps/dev` (선택) | [x] | 동일 데모 re-export |
 | `/dev/feed`, `/dev/liquid-glass` 라우트 | [-] | 미구현 (필요 시 재도입) |
 
 ---

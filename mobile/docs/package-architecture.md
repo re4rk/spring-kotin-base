@@ -83,8 +83,7 @@ RN에서 디바이스·OS 기능 추상화.
 ```
 mobile/
   apps/
-    production/          @base/app
-    dev/                 @base/dev
+    base/                @base/base
   packages/
     design-system/       @base/design-system   ← 영역 1 (토큰·프리미티브)
     ui/                  @base/ui              ← 영역 1 (패턴·Native*·inset)
@@ -121,9 +120,9 @@ Yarn workspaces(npm과 동일하게)에는 Gradle **`api` / `implementation` 구
 |---------------|--------------|
 | `implementation(project(":api"))` — 내 코드에서만 사용 | **`import`하는 모든 `@base/*`를 그 패키지·앱의 `package.json`에 직접 선언** |
 | `api(project(":api"))` — 내 API 표면에 노출 | `@base/store`가 `@base/api-core` 타입을 **re-export**할 때만 소비자가 `@base/api-core`를 추가 (가능하면 피하고 store 타입만 쓰기) |
-| transitive로 upstream 타입 쓰기 | **금지** — `@base/app`이 `@base/api-core`를 쓰면 `@base/store`에만 의존하지 말고 **`@base/api-core`도 dependencies에 명시** |
+| transitive로 upstream 타입 쓰기 | **금지** — `@base/base`가 `@base/api-core`를 쓰면 `@base/store`에만 의존하지 말고 **`@base/api-core`도 dependencies에 명시** |
 
-**앱(`@base/app`)** — 코드에서 import하는 `@base/*`만 dependencies (Expo/RN 셸 제외).  
+**앱(`@base/base`)** — 코드에서 import하는 `@base/*`만 dependencies (Expo/RN 셸 제외).  
 **패키지** — 예: `@base/ui` → `@base/design-system`만 직접 의존, `@base/utils`는 ui가 import하지 않으면 넣지 않음.
 
 Expo 네이티브 모듈(`expo-image-picker` 등)은 **`@base/native` dependencies**에 두고, 앱은 `@base/native` + autolinking으로 충분 (앱 `package.json`에 중복 나열하지 않음).

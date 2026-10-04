@@ -18,7 +18,7 @@ import {
   useSettingsStore,
 } from '@base/store';
 
-<AppStoreProvider authStorage={{ keyPrefix: '@base/app/' }}>
+<AppStoreProvider authStorage={{ keyPrefix: '@base/base/' }}>
   …
 </AppStoreProvider>
 ```

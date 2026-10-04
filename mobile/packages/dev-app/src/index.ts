@@ -14,9 +14,6 @@ export {
   getDevDesignSystemMenuItems,
   getDevExampleMenuItems,
   getDevMenuItems,
-  standaloneDevDesignSystemMenuItems,
-  standaloneDevExampleMenuItems,
-  standaloneDevMenuItems,
 } from './devMenuItems';
 export type { DevMenuItem } from './devMenuItems';
 

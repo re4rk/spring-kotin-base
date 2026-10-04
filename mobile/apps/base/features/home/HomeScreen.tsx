@@ -28,7 +28,7 @@ export function HomeScreen() {
             base
           </Text>
           <Text variant="body" tone="secondary">
-            프로덕션 Expo 앱 (`@base/app`)입니다. 하단 탭 **채팅**에서 Gemini 무료 AI를 쓸 수 있어요.
+            Expo 앱 (`@base/base`)입니다. 하단 탭 **채팅**에서 Gemini 무료 AI를 쓸 수 있어요.
           </Text>
           {!isLoading && isAuthenticated && session ? (
             <Text variant="caption" tone="muted">

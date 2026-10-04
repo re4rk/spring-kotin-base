@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { AppLocale, GlobalConfig, ThemePreference } from '../settings/types';
 import { getPersistStorage } from '../storage/persistStorage';
 
-export const GLOBAL_CONFIG_PERSIST_KEY = '@base/app/global-config';
+export const GLOBAL_CONFIG_PERSIST_KEY = '@base/base/global-config';
 
 export type SettingsStoreState = GlobalConfig & {
   hasHydrated: boolean;
