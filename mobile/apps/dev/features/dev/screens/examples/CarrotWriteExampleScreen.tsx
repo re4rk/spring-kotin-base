@@ -58,7 +58,7 @@ export function CarrotWriteExampleScreen() {
     Alert.alert('등록됨', `${deal} · ${title}\n${priceLine}\n${locationLabel}`, [
       { text: '확인', onPress: () => router.back() },
     ]);
-  }, [body, canSubmit, dealIndex, isShare, locationLabel, price, router, title]);
+  }, [canSubmit, dealIndex, isShare, locationLabel, price, router, title]);
 
   const headerRight = useCallback(
     () => (

@@ -178,8 +178,6 @@ export function DesignComponentsDemoScreen() {
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
-  const theme = useTheme();
-
   return (
     <Stack gap="x3">
       <Text variant="label" tone="secondary">
