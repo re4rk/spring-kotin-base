@@ -59,6 +59,36 @@ class SpringConventionsTest {
             .resideInAPackage("..ui..")
             .because("controller advice translates errors/responses for the web layer")
 
+    // ---------------------------------------------------------------- transactions
+
+    // Transaction boundaries are use-case boundaries, so @Transactional (Spring's and jakarta's) lives in `application`.
+    // Domain repositories are Spring Data interfaces (transactions come from SimpleJpaRepository) and the Redis repository
+    // does not use transactions; clients adapters and ui/config must not open transactions either. No exceptions.
+    @ArchTest
+    val transactionalClassesLiveInApplication: ArchRule =
+        classes()
+            .that()
+            .areAnnotatedWith(SPRING_TRANSACTIONAL)
+            .or()
+            .areAnnotatedWith(JAKARTA_TRANSACTIONAL)
+            .should()
+            .resideInAPackage("..application..")
+            .because("transaction boundaries belong to application services")
+            // no class-level @Transactional exists today (only method-level); keep the guard anyway
+            .allowEmptyShould(true)
+
+    @ArchTest
+    val transactionalMethodsLiveInApplication: ArchRule =
+        methods()
+            .that()
+            .areAnnotatedWith(SPRING_TRANSACTIONAL)
+            .or()
+            .areAnnotatedWith(JAKARTA_TRANSACTIONAL)
+            .should()
+            .beDeclaredInClassesThat()
+            .resideInAPackage("..application..")
+            .because("transaction boundaries belong to application services")
+
     // ---------------------------------------------------------------- 2. exceptions
 
     // The only exception type defined in this code base is BaseException(ErrorCode). New exception types must extend
@@ -214,6 +244,8 @@ class SpringConventionsTest {
 
     private companion object {
         const val CONFIGURATION = "org.springframework.context.annotation.Configuration"
+        const val SPRING_TRANSACTIONAL = "org.springframework.transaction.annotation.Transactional"
+        const val JAKARTA_TRANSACTIONAL = "jakarta.transaction.Transactional"
         const val BEAN = "org.springframework.context.annotation.Bean"
         const val AUTOWIRED = "org.springframework.beans.factory.annotation.Autowired"
         const val VALUE = "org.springframework.beans.factory.annotation.Value"

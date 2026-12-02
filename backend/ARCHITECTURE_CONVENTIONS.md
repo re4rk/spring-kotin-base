@@ -43,7 +43,7 @@ com.ark
 └── clients                   인프라 어댑터 (clients 모듈)
 ```
 
-기능 패키지(`blog`, `commerce` 등)는 `base`만 사용할 수 있고, 서로 직접 의존하지 않습니다.
+기능 패키지(`blog`, `commerce` 등)는 `base`만 사용할 수 있고, 서로 직접 의존하지 않습니다. `base`도 공개 표면만 사용할 수 있습니다 (3-8).
 
 ## 3. 레이어와 의존 방향
 
@@ -146,6 +146,35 @@ flowchart LR
   (예: `JwtProvider`), 빈의 `@Value` 필드 수가 `@Value` 생성자 파라미터 수 이하이면 복사본으로 보고 통과시킵니다. 바이트코드에는 이름이 없어 개수로 비교하는 휴리스틱입니다.
 - JPA 엔티티는 Spring 빈이 아니므로 대상이 아닙니다 (예: `ProductSku.product`, `ProductOptionGroup.product`의 `lateinit var`).
 
+### 3-7. 트랜잭션 위치
+
+- `@Transactional`(`org.springframework.transaction.annotation`과 `jakarta.transaction` 둘 다)은 클래스든 메서드든 `..application..` 패키지에서만 씁니다.
+  트랜잭션 경계는 유스케이스 경계이기 때문입니다.
+- 예외는 없습니다. 도메인 Repository는 Spring Data 인터페이스(트랜잭션은 `SimpleJpaRepository`가 제공)이고 `RedisRefreshTokenRepository`는 트랜잭션을 쓰지 않으며,
+  `clients` 어댑터·`ui`·`config`도 트랜잭션을 열지 않습니다.
+- 과거에 `commerce.config.LocalCommerceDataInitializer`(local 프로필 시드 러너)가 직접 `@Transactional`을 달고 있었습니다.
+  시드 로직을 `commerce.application.LocalProductSeedService`로 옮기고, 러너는 이를 호출만 합니다 (실행 순서 `@Order(2)`, `local` 프로필, 동작 동일).
+- 클래스 단위 `@Transactional`은 현재 없어서 클래스 규칙은 `allowEmptyShould`입니다(없어도 통과하되, 생기면 검사).
+
+### 3-8. 기능 패키지(blog, commerce)와 `base`의 경계
+
+- `com.ark.blog`와 `com.ark.commerce`는 서로 어떤 클래스도 참조하지 않습니다.
+- 기능 패키지가 `base`에서 쓸 수 있는 것(공개 표면):
+
+| 허용 패키지 | 예 |
+|-------------|----|
+| `com.ark.base.common..` | `BaseException`, `ErrorCode`, `CurrentUser`, `BaseEntity`, `BaseAggregateEntity` 같은 공유 타입 |
+| `com.ark.base.application..` | `UserService` 같은 서비스, DTO, 가드(`application.auth`: `AccessGuard`, `AccessType`, `AccessTypeHandler`) |
+| `com.ark.base.ui.auth..` | `@Authorize`, `@InjectCurrentUser` |
+| `com.ark.base.notification..` | `EmailClient`, `KakaoClient` 같은 도메인 포트 (이벤트 핸들러가 사용) |
+
+- 위 목록 밖(`base.user`, `base.auth`, `base.file`, `base.config`, 그 밖의 `base.ui`)은 내부 구현이므로 쓰지 않습니다.
+- 허용 패키지 안에서도 base의 `*Repository`와 `@Entity`는 쓰지 않습니다(예: `EmailLogRepository`, `User`, `UserRepository`).
+  공유 `@MappedSuperclass`(`BaseEntity`, `BaseAggregateEntity`)는 일부러 허용합니다.
+- 현재 사용자 참조 방식: 기능 패키지는 User 엔티티 연관을 두지 않고 **ID로만** 참조합니다 (`Post.authorId: Long`, `Order.userId: Long`, 상품 소유자는 서비스 메서드 `ProductService.getOwnerId`).
+  이미 규칙을 지키고 있어서 코드 수정은 없었습니다. 사용자 정보가 필요하면 `UserService`가 돌려주는 DTO를 씁니다 (예: `UserService.findAdminUserByEmail` → `AdminUserView`).
+- 앞으로 User 엔티티와의 `@ManyToOne` 연관이 필요해지면 이 규칙과 충돌합니다. 그때는 ID + 서비스 조회를 유지하거나, 규칙에 명시적 예외를 합의해 문서에 남기세요.
+
 ## 4. 네이밍 / 위치 규칙
 
 | 대상 | 규칙 |
@@ -217,6 +246,10 @@ Spring Boot 자동 설정이 `jackson-module-kotlin`을 등록해야, Kotlin 데
 |--------|------|
 | `baseMustNotDependOnOtherArkPackages` | `com.ark.base`는 다른 `com.ark.*` 기능 패키지에 의존 금지 |
 | `featurePackagesMayOnlyDependOnBaseAmongArkPackages` | 기능 패키지는 `base` 외 다른 기능 패키지에 의존 금지 |
+| `blogMustNotDependOnCommerce`, `commerceMustNotDependOnBlog` | blog ↔ commerce 상호 의존 금지 (위 규칙의 명시적 버전, 실패 시 어느 쪽인지 바로 보임) |
+| `featuresMayOnlyUseBasePublicSurface` | blog/commerce는 `base`의 common / application / ui.auth / notification 포트만 사용 (3-8) |
+| `featuresMustNotUseBaseRepositories` | blog/commerce의 `base` `*Repository` 사용 금지 |
+| `featuresMustNotUseBaseEntities` | blog/commerce의 `base` `@Entity` 사용 금지 (공유 `@MappedSuperclass` 제외) |
 
 `SpringConventionsTest`
 
@@ -231,6 +264,8 @@ Spring Boot 자동 설정이 `jackson-module-kotlin`을 등록해야, Kotlin 데
 | `springBeansMustNotUseLateinit` | Spring 빈에서 `lateinit var` 금지 (3-6) |
 | `springBeansMustNotUseValueFieldInjection` | `@Value` 필드 주입 금지 (생성자 파라미터 `@Value`의 필드 복사본은 허용) |
 | `springBeansMustNotUseSetterInjection` | Spring 빈 메서드에 `@Autowired`/`@Value`/`@Inject`/`@Resource` 금지 |
+| `transactionalClassesLiveInApplication` | `@Transactional`(Spring/jakarta) 클래스는 `..application..`에만 (3-7) |
+| `transactionalMethodsLiveInApplication` | `@Transactional` 메서드는 `..application..` 클래스에만 |
 
 ## 8. 새 코드를 추가할 때
 
