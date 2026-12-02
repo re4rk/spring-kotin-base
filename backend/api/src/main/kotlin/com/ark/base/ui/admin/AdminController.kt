@@ -36,7 +36,7 @@ class AdminController(
         @RequestParam(defaultValue = "20") size: Int,
     ): String {
         val pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"))
-        val users = userService.listUsers(pageable)
+        val users = userService.listAdminUsers(pageable)
         model.addAttribute("users", users)
         return "base/admin/users"
     }

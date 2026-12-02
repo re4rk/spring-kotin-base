@@ -2,7 +2,6 @@ package com.ark.commerce.application
 
 import com.ark.base.common.BaseException
 import com.ark.base.common.ErrorCode
-import com.ark.commerce.order.Order
 import com.ark.commerce.order.OrderRepository
 import com.ark.commerce.order.findByIdOrThrow
 import com.ark.commerce.product.ProductRepository
@@ -27,7 +26,7 @@ class OrderService(
     }
 
     @Transactional(readOnly = true)
-    fun listOrders(pageable: Pageable): Page<Order> = orderRepository.findAll(pageable)
+    fun listOrders(pageable: Pageable): Page<AdminOrderView> = orderRepository.findAll(pageable).map { AdminOrderView.from(it) }
 
     @Transactional
     fun place(

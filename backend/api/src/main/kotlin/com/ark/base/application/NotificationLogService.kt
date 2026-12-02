@@ -41,32 +41,32 @@ class NotificationLogService(
         when (channel) {
             NotificationChannel.EMAIL ->
                 NotificationLogPage(
-                    emailLogRepository.findAll(pageable),
+                    emailLogRepository.findAll(pageable).map { EmailLogResponse.from(it) },
                     buildLogStats(EmailStatus.entries.toTypedArray(), emailLogRepository.countGroupedByStatus()),
                 )
             NotificationChannel.SMS ->
                 NotificationLogPage(
-                    smsLogRepository.findAll(pageable),
+                    smsLogRepository.findAll(pageable).map { SmsLogResponse.from(it) },
                     buildLogStats(SmsStatus.entries.toTypedArray(), smsLogRepository.countGroupedByStatus()),
                 )
             NotificationChannel.SLACK ->
                 NotificationLogPage(
-                    slackLogRepository.findAll(pageable),
+                    slackLogRepository.findAll(pageable).map { SlackLogResponse.from(it) },
                     buildLogStats(SlackStatus.entries.toTypedArray(), slackLogRepository.countGroupedByStatus()),
                 )
             NotificationChannel.KAKAO ->
                 NotificationLogPage(
-                    kakaoLogRepository.findAll(pageable),
+                    kakaoLogRepository.findAll(pageable).map { KakaoLogResponse.from(it) },
                     buildLogStats(KakaoStatus.entries.toTypedArray(), kakaoLogRepository.countGroupedByStatus()),
                 )
             NotificationChannel.PUSH ->
                 NotificationLogPage(
-                    pushLogRepository.findAll(pageable),
+                    pushLogRepository.findAll(pageable).map { PushLogResponse.from(it) },
                     buildLogStats(PushStatus.entries.toTypedArray(), pushLogRepository.countGroupedByStatus()),
                 )
             NotificationChannel.SSE ->
                 NotificationLogPage(
-                    sseLogRepository.findAll(pageable),
+                    sseLogRepository.findAll(pageable).map { SseLogResponse.from(it) },
                     buildLogStats(SseStatus.entries.toTypedArray(), sseLogRepository.countGroupedByStatus()),
                 )
         }

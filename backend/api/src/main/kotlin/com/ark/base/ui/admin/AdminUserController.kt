@@ -17,5 +17,5 @@ class AdminUserController(
     @GetMapping("/users")
     fun listUsers(
         @PageableDefault(size = 20, sort = ["id"]) pageable: Pageable,
-    ): Page<UserResponse> = userService.listUsers(pageable).map { UserResponse.from(it) }
+    ): Page<UserResponse> = userService.listUsers(pageable)
 }

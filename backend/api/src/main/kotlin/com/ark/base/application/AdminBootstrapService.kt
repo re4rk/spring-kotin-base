@@ -19,7 +19,7 @@ class AdminBootstrapService(
     fun needsSetup(): Boolean = !userRepository.existsByRole(UserRole.ADMIN)
 
     @Transactional
-    fun createInitialAdmin(request: CreateInitialAdminRequest): User {
+    fun createInitialAdmin(request: CreateInitialAdminRequest): AdminUserView {
         if (userRepository.existsByRole(UserRole.ADMIN)) {
             throw BaseException(ErrorCode.ADMIN_SETUP_ALREADY_DONE)
         }
@@ -35,7 +35,7 @@ class AdminBootstrapService(
                 password = request.password,
                 passwordEncoder = passwordEncoder,
             ).also { it.role = UserRole.ADMIN }
-        return userRepository.save(user)
+        return AdminUserView.from(userRepository.save(user))
     }
 
     @Transactional

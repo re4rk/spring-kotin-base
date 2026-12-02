@@ -16,7 +16,7 @@ class PostService(
     private val postRepository: PostRepository,
 ) {
     @Transactional(readOnly = true)
-    fun listPosts(pageable: Pageable): Page<Post> = postRepository.findAll(pageable)
+    fun listPosts(pageable: Pageable): Page<PostResponse> = postRepository.findAll(pageable).map { PostResponse.from(it) }
 
     @Transactional(readOnly = true)
     fun listPublished(pageable: Pageable): Page<PostResponse> =

@@ -28,7 +28,19 @@ class UserService(
     fun getById(userId: Long): User = userRepository.findByIdOrThrow(userId)
 
     @Transactional(readOnly = true)
-    fun listUsers(pageable: Pageable): Page<User> = userRepository.findAll(pageable)
+    fun listUsers(pageable: Pageable): Page<UserResponse> = userRepository.findAll(pageable).map { UserResponse.from(it) }
+
+    @Transactional(readOnly = true)
+    fun listAdminUsers(pageable: Pageable): Page<AdminUserView> = userRepository.findAll(pageable).map { AdminUserView.from(it) }
+
+    @Transactional(readOnly = true)
+    fun findAdminUserByEmail(email: String): AdminUserView? = userRepository.findByEmail(email)?.let { AdminUserView.from(it) }
+
+    @Transactional(readOnly = true)
+    fun findUserResponseByEmail(email: String): UserResponse? = userRepository.findByEmail(email)?.let { UserResponse.from(it) }
+
+    @Transactional(readOnly = true)
+    fun getUserResponse(userId: Long): UserResponse = UserResponse.from(userRepository.findByIdOrThrow(userId))
 
     @Transactional
     fun changePassword(

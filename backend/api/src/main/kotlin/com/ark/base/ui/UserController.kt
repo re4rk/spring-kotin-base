@@ -26,13 +26,13 @@ class UserController(
     @GetMapping("/me")
     fun me(
         @InjectCurrentUser currentUser: CurrentUser,
-    ): UserResponse = UserResponse.from(userService.getById(currentUser.requireUserId()))
+    ): UserResponse = userService.getUserResponse(currentUser.requireUserId())
 
     @Authorize(AccessType.SELF_BY_EMAIL, param = "email")
     @GetMapping
     fun findByEmail(
         @RequestParam email: String,
-    ): UserResponse? = userService.findByEmail(email)?.let { UserResponse.from(it) }
+    ): UserResponse? = userService.findUserResponseByEmail(email)
 
     @Authorize(AccessType.SELF, param = "userId")
     @PatchMapping("/{userId}/password")

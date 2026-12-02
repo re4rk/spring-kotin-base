@@ -3,6 +3,7 @@ package com.ark.commerce.application
 import com.ark.commerce.order.Order
 import com.ark.commerce.order.OrderStatus
 import com.ark.commerce.product.Product
+import java.time.LocalDateTime
 
 data class OrderPlaceRequest(
     val productId: Long,
@@ -40,6 +41,31 @@ data class OrderResponse(
                 productName = order.productName,
                 quantity = order.quantity,
                 status = order.status,
+            )
+    }
+}
+
+data class AdminOrderView(
+    val id: Long,
+    val userId: Long,
+    val productId: Long,
+    val skuId: Long,
+    val productName: String,
+    val quantity: Int,
+    val status: OrderStatus,
+    val createdAt: LocalDateTime,
+) {
+    companion object {
+        fun from(order: Order) =
+            AdminOrderView(
+                id = order.id,
+                userId = order.userId,
+                productId = order.productId,
+                skuId = order.skuId,
+                productName = order.productName,
+                quantity = order.quantity,
+                status = order.status,
+                createdAt = order.createdAt,
             )
     }
 }

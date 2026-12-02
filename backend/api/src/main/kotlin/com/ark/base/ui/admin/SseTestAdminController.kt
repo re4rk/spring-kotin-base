@@ -28,7 +28,7 @@ class SseTestAdminController(
         model: Model,
     ): String {
         val user =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         model.addAttribute("userId", user.id)
         model.addAttribute("userEmail", user.email)
@@ -45,7 +45,7 @@ class SseTestAdminController(
         @RequestParam(defaultValue = "ping") data: String,
     ): ResponseEntity<Map<String, Any>> {
         val self =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         val targetUserId = userId ?: self.id
         val trimmedType = eventType.trim().ifBlank { "test" }

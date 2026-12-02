@@ -38,7 +38,7 @@ class AdminSettingsController(
         @RequestParam(required = false) error: String?,
     ): String {
         val user =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         val kakaoAccount =
             oauthService
@@ -46,7 +46,7 @@ class AdminSettingsController(
                 .firstOrNull { it.provider == OAuthProvider.KAKAO }
 
         model.addAttribute("user", user)
-        model.addAttribute("hasPassword", user.hasPassword())
+        model.addAttribute("hasPassword", user.hasPassword)
         model.addAttribute("kakaoLinked", kakaoAccount != null)
         model.addAttribute("kakaoEmail", kakaoAccount?.providerEmail)
 
@@ -73,9 +73,9 @@ class AdminSettingsController(
         @RequestParam(required = false) currentPassword: String?,
     ): String {
         val user =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
-        val hadPassword = user.hasPassword()
+        val hadPassword = user.hasPassword
         return try {
             adminBootstrapService.setPassword(
                 userId = user.id,
@@ -109,7 +109,7 @@ class AdminSettingsController(
         request: HttpServletRequest,
     ): String {
         val user =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         val redirectUri = kakaoCallbackUri(request)
         val authorization = oauthService.getAuthorizationUrl("kakao", redirectUri, linkUserId = user.id)
@@ -124,7 +124,7 @@ class AdminSettingsController(
         request: HttpServletRequest,
     ): String {
         val user =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: return "redirect:/admin/login"
         return try {
             oauthService.linkAccount(
@@ -155,7 +155,7 @@ class AdminSettingsController(
     @PostMapping("/oauth/kakao/unlink")
     fun unlinkKakao(authentication: Authentication): String {
         val user =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         oauthService.unlinkAccount(user.id, "kakao")
         return "redirect:/admin/settings?unlinked=kakao"

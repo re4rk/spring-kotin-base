@@ -22,7 +22,13 @@ class ProductService(
     fun listProducts(
         filter: ProductQueryFilterRequest,
         pageable: Pageable,
-    ): Page<Product> = productRepository.findAllByFilter(filter.toQueryFilter(), pageable)
+    ): Page<ProductResponse> = productRepository.findAllByFilter(filter.toQueryFilter(), pageable).map { ProductResponse.from(it) }
+
+    @Transactional(readOnly = true)
+    fun listAdminProducts(
+        filter: ProductQueryFilterRequest,
+        pageable: Pageable,
+    ): Page<AdminProductView> = productRepository.findAllByFilter(filter.toQueryFilter(), pageable).map { AdminProductView.from(it) }
 
     @Transactional(readOnly = true)
     fun findAllByFilter(request: ProductQueryFilterRequest): List<ProductResponse> =

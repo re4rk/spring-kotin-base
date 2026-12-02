@@ -57,7 +57,7 @@ class PostAdminController(
         redirectAttributes: RedirectAttributes,
     ): String {
         val author =
-            userService.findByEmail(authentication.name)
+            userService.findAdminUserByEmail(authentication.name)
                 ?: return "redirect:/admin/login"
         return runCatching {
             postService.create(author.id, PostCreateRequest(title = title, content = content))

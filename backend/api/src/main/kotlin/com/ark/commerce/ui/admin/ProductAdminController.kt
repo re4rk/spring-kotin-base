@@ -32,7 +32,7 @@ class ProductAdminController(
     ): String {
         val filter = ProductQueryFilterRequest(status = status, name = name, category = category, minPrice = minPrice, maxPrice = maxPrice)
         val pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"))
-        model.addAttribute("products", productService.listProducts(filter, pageable))
+        model.addAttribute("products", productService.listAdminProducts(filter, pageable))
         model.addAttribute("filter", filter)
         model.addAttribute("statuses", ProductStatus.entries)
         return "commerce/admin/products"

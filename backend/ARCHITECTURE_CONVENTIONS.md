@@ -92,6 +92,11 @@ flowchart LR
 | `*Repository` | 도메인 패키지에만 정의 |
 | `@Entity`, `@MappedSuperclass` | 도메인 패키지(또는 `base.common`)에만 정의 |
 | 컨트롤러 | `ui` 밖에서 참조하지 않음 (`application`이 컨트롤러를 알면 안 됨) |
+| 컨트롤러와 JPA 엔티티 | `@Controller`/`@RestController`는 `@Entity`를 반환·파라미터로 쓰지 않음 (`List`/`Page`/`ResponseEntity` 안의 타입 인자 포함). Thymeleaf `Model`에 넣을 때도 엔티티 대신 DTO(`*Response`, `Admin*View`)를 씁니다. |
+
+REST API는 `*Response`/`*Request`를 쓰고, 관리자 Thymeleaf 화면처럼 기존 JSON 형태를 바꾸면 안 되는 경우에는 `Admin*View`를 씁니다. 뷰 DTO의 프로퍼티 이름은 템플릿이 쓰던 엔티티 필드와 같게 둡니다.
+
+컨트롤러 시그니처만 검사하면 관리자 화면처럼 반환 타입이 `String`(뷰 이름)인 경우는 놓칩니다. 그래서 이 규칙은 컨트롤러가 `@Entity` 타입에 의존하는 것도 함께 금지합니다. 로그 목록처럼 서비스가 `Page<*>`로 엔티티를 넘기던 경우도, 시그니처에는 엔티티가 안 보이므로 애플리케이션에서 DTO로 바꿔 넘깁니다.
 
 ## 5. 코딩 규칙
 
@@ -130,6 +135,7 @@ Spring Boot 자동 설정이 `jackson-module-kotlin`을 등록해야, Kotlin 데
 | `noCyclesBetweenTopLevelPackages` | base / blog / commerce / clients 사이 순환 금지 |
 | `noCyclesBetweenBasePackages` | `com.ark.base.*` 하위 패키지 사이 순환 금지 (`common` 제외) |
 | `noCyclesBetweenCommercePackages` | `com.ark.commerce.*` 하위 패키지 사이 순환 금지 |
+| `controllersMustNotExposeJpaEntities` | 컨트롤러가 JPA 엔티티를 반환·파라미터·의존(Thymeleaf Model 포함)으로 노출하지 않음 |
 | `controllersLiveInUiAndAreNamedController` | 컨트롤러 위치/이름 |
 | `servicesLiveInApplicationAndAreNamedService` | 서비스 위치/이름 |
 | `repositoriesLiveInDomain` | Repository 위치 |

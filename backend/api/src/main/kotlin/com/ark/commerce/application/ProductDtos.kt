@@ -6,6 +6,7 @@ import com.ark.commerce.product.ProductStatus
 import com.ark.commerce.product.option.ProductOption
 import com.ark.commerce.product.option.ProductOptionGroup
 import com.ark.commerce.product.option.ProductSku
+import java.time.LocalDateTime
 
 data class ProductQueryFilterRequest(
     val status: ProductStatus? = null,
@@ -139,6 +140,27 @@ data class ProductResponse(
                 thumbnailUrl = product.thumbnailUrl,
                 optionGroups = product.optionGroups.map { ProductOptionGroupResponse.from(it) },
                 skus = product.skus.map { ProductSkuResponse.from(it) },
+            )
+    }
+}
+
+data class AdminProductView(
+    val id: Long,
+    val name: String,
+    val price: Long,
+    val category: String?,
+    val status: ProductStatus,
+    val createdAt: LocalDateTime,
+) {
+    companion object {
+        fun from(product: Product) =
+            AdminProductView(
+                id = product.id,
+                name = product.name,
+                price = product.price,
+                category = product.category,
+                status = product.status,
+                createdAt = product.createdAt,
             )
     }
 }

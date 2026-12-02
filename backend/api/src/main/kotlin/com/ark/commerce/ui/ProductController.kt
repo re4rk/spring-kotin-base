@@ -34,7 +34,7 @@ class ProductController(
     fun findAll(
         @ModelAttribute request: ProductQueryFilterRequest,
         @PageableDefault(size = 20, sort = ["id"], direction = Sort.Direction.DESC) pageable: Pageable,
-    ): Page<ProductResponse> = productService.listProducts(request, pageable).map { ProductResponse.from(it) }
+    ): Page<ProductResponse> = productService.listProducts(request, pageable)
 
     @GetMapping("/{productId}")
     fun findById(

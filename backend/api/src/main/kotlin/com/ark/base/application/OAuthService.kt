@@ -55,15 +55,16 @@ class OAuthService(
     }
 
     @Transactional(readOnly = true)
-    fun listLinkedAccounts(userId: Long): List<UserOAuthAccount> = userOAuthAccountRepository.findAllByUserId(userId)
+    fun listLinkedAccounts(userId: Long): List<LinkedOAuthAccountResponse> =
+        userOAuthAccountRepository.findAllByUserId(userId).map { LinkedOAuthAccountResponse.from(it) }
 
     @Transactional
     fun authenticate(
         provider: String,
         request: OAuthCallbackRequest,
-    ): User {
+    ): AuthenticatedUser {
         val userInfo = exchangeCode(provider, request, expectLinkUserId = null)
-        return findOrCreateUser(userInfo)
+        return AuthenticatedUser.from(findOrCreateUser(userInfo))
     }
 
     @Transactional

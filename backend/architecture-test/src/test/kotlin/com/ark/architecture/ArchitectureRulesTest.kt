@@ -2,11 +2,18 @@ package com.ark.architecture
 
 import com.tngtech.archunit.base.DescribedPredicate
 import com.tngtech.archunit.core.domain.JavaClass
+import com.tngtech.archunit.core.domain.JavaMethod
+import com.tngtech.archunit.core.domain.JavaType
 import com.tngtech.archunit.core.importer.ImportOption
 import com.tngtech.archunit.junit.AnalyzeClasses
 import com.tngtech.archunit.junit.ArchTest
+import com.tngtech.archunit.lang.ArchCondition
 import com.tngtech.archunit.lang.ArchRule
+import com.tngtech.archunit.lang.CompositeArchRule
+import com.tngtech.archunit.lang.ConditionEvents
+import com.tngtech.archunit.lang.SimpleConditionEvent
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes
+import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noFields
 import com.tngtech.archunit.library.Architectures.layeredArchitecture
@@ -224,6 +231,35 @@ class ArchitectureRulesTest {
             .dependOnClassesThat()
             .areAnnotatedWith("org.springframework.web.bind.annotation.RestController")
 
+    // ---------------------------------------------------------------- entity exposure
+
+    // Signatures: public controller methods must not return or accept @Entity types, including
+    // type arguments of List/Page/ResponseEntity/Optional/etc. Thymeleaf Model.addAttribute is
+    // not fully visible in signatures (methods return a view name), so this rule also forbids
+    // controller classes from depending on @Entity types. Admin log pages that previously passed
+    // Page<*> through Model are mapped to DTOs in the application layer for the same reason.
+    @ArchTest
+    val controllersMustNotExposeJpaEntities: ArchRule =
+        CompositeArchRule
+            .of(
+                methods()
+                    .that()
+                    .arePublic()
+                    .and()
+                    .areDeclaredInClassesThat(isController())
+                    .should(notDeclareJpaEntitiesInSignature())
+                    .because(
+                        "controllers must not return or accept JPA entities (including inside List/Page/ResponseEntity)",
+                    ),
+            ).and(
+                noClasses()
+                    .that(isController())
+                    .should()
+                    .dependOnClassesThat()
+                    .areAnnotatedWith("jakarta.persistence.Entity")
+                    .because("map entities to DTOs in application before the controller, including Thymeleaf Model attributes"),
+            )
+
     // ---------------------------------------------------------------- general coding rules
 
     // GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION is not used: with Kotlin's
@@ -248,4 +284,50 @@ class ArchitectureRulesTest {
 
     @ArchTest
     val noGenericExceptions: ArchRule = GeneralCodingRules.NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS
+
+    private fun isController(): DescribedPredicate<JavaClass> =
+        object : DescribedPredicate<JavaClass>("are Spring controllers in a ui package") {
+            override fun test(input: JavaClass): Boolean {
+                if (!input.packageName.contains(".ui.") && !input.packageName.endsWith(".ui")) return false
+                return input.isAnnotatedWith("org.springframework.stereotype.Controller") ||
+                    input.isAnnotatedWith("org.springframework.web.bind.annotation.RestController")
+            }
+        }
+
+    private fun notDeclareJpaEntitiesInSignature(): ArchCondition<JavaMethod> =
+        object : ArchCondition<JavaMethod>("not declare JPA entities in the method signature") {
+            override fun check(
+                method: JavaMethod,
+                events: ConditionEvents,
+            ) {
+                val returnEntities = entityTypesIn(method.returnType)
+                if (returnEntities.isNotEmpty()) {
+                    events.add(SimpleConditionEvent.violated(method, exposeMessage(method, "returns", method.returnType, returnEntities)))
+                }
+                method.parameterTypes.forEachIndexed { index, parameterType ->
+                    val paramEntities = entityTypesIn(parameterType)
+                    if (paramEntities.isNotEmpty()) {
+                        events.add(
+                            SimpleConditionEvent.violated(
+                                method,
+                                exposeMessage(method, "parameter $index has type", parameterType, paramEntities),
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+
+    private fun exposeMessage(
+        method: JavaMethod,
+        relation: String,
+        type: JavaType,
+        entities: List<JavaClass>,
+    ): String {
+        val names = entities.joinToString { it.name }
+        return "${method.description} $relation ${type.name} which involves $names"
+    }
+
+    private fun entityTypesIn(type: JavaType): List<JavaClass> =
+        type.allInvolvedRawTypes.filter { it.isAnnotatedWith("jakarta.persistence.Entity") }
 }
