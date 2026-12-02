@@ -1,4 +1,4 @@
-package com.ark.base.ui.auth
+package com.ark.base.application.auth
 
 enum class AccessType {
     SELF,

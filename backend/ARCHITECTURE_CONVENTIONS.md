@@ -5,6 +5,7 @@
 
 - `architecture-test/src/test/kotlin/com/ark/architecture/ArchitectureRulesTest.kt` — 레이어, 도메인 독립성, 순환, 네이밍, 코딩 규칙
 - `architecture-test/src/test/kotlin/com/ark/architecture/PackageDependencyTest.kt` — 기능(feature) 패키지 간 의존 방향
+- `architecture-test/src/test/kotlin/com/ark/architecture/SpringConventionsTest.kt` — Spring 애너테이션 위치, 예외, 생성자 주입
 
 ## 1. 모듈 구조
 
@@ -61,8 +62,8 @@ flowchart LR
 
 | 레이어 | 책임 | 접근할 수 있는 곳 |
 |--------|------|-------------------|
-| `ui` | HTTP 요청/응답, 뷰 모델 구성, 인증 필터, 권한 검사. 비즈니스 로직과 DB 접근은 하지 않음 | config |
-| `application` | 유스케이스, 트랜잭션 경계(`@Transactional`), DTO 변환. Repository는 여기서만 사용 | ui, config |
+| `ui` | HTTP 요청/응답, 뷰 모델 구성, 인증 필터, `@Authorize` AOP. 비즈니스 로직, DB 접근, 예외 생성은 하지 않음 | config |
+| `application` | 유스케이스, 트랜잭션 경계(`@Transactional`), DTO 변환, 권한 가드(`application.auth`). Repository는 여기서만 사용 | ui, config |
 | `domain` | 엔티티, 규칙, Repository 인터페이스, 외부 시스템 포트 | ui(엔티티·enum·포트 타입 사용은 허용), application, clients |
 | `clients` | 포트 구현. api 모듈을 알지 못함 | 아무도 직접 참조하지 않음 (DI로만 연결) |
 | `config` | Bean 조립 | 아무도 참조하지 않음 |
@@ -83,6 +84,68 @@ flowchart LR
 그래서 레이어 규칙과 `base` 내부 순환 검사에서 제외되어 있습니다.
 (언젠가 한쪽을 다른 패키지로 옮기면 이 예외를 없앨 수 있습니다.)
 
+### 3-3. 외부 클라이언트 격리
+
+외부 연동 라이브러리(SDK, 아웃바운드 HTTP 클라이언트)는 `com.ark.clients..`에서만 사용합니다.
+`ui`, `application`, `config`, `domain`은 도메인이 정의한 포트 인터페이스로만 접근합니다.
+
+| 포트(domain) | 어댑터(clients) | 사용하는 외부 라이브러리 |
+|--------------|-----------------|--------------------------|
+| `FileClient` | `MinioFileClient` | `io.minio` |
+| `EmailClient` | `SmtpEmailClient` | `org.springframework.mail` (`jakarta.mail`) |
+| `SlackClient` | `SlackMessageClient` | `org.springframework.web.client.RestClient` |
+| `KakaoClient`, `SmsClient`, `PushClient`, `SseClient` | `KakaoMessageClient`, `SmsMessageClient`, `FcmPushClient`, `SseEventClient` | 현재 외부 SDK 없음(향후 연동도 clients 안에서만) |
+| `OAuthHttpClient` | `KakaoOAuthHttpClient`, `GoogleOAuthHttpClient`, `NaverOAuthHttpClient` | `org.springframework.web.client.RestClient` |
+
+금지 패키지: `io.minio`, `jakarta.mail`/`javax.mail`/`org.eclipse.angus`, `org.springframework.mail`,
+`org.springframework.web.client`(RestClient/RestTemplate), `org.springframework.web.reactive`(WebClient),
+`org.springframework.http.client`, `org.springframework.cloud.openfeign`/`feign`,
+`org.springframework.security.oauth2.client`, `java.net.http`, `okhttp3`, `org.apache.hc`, Firebase, Slack SDK.
+
+허용되는 예외는 없습니다. 외부 클라이언트 설정(Bean 조립)도 `com.ark.clients.config`에 있습니다.
+의도적으로 대상에서 뺀 것: JJWT(로컬 토큰 서명, 아웃바운드 호출 아님), Spring Data JPA/Redis(도메인이 소유한 저장소), Spring Security core.
+
+새 외부 연동을 붙일 때는 `domain`에 포트를 정의하고 `clients`에 구현을 두세요. 새 라이브러리 패키지는 `externalIntegrationLibrariesAreOnlyUsedInClients`의 목록에 추가합니다.
+
+### 3-4. Spring 애너테이션 위치
+
+| 애너테이션 | 위치 |
+|-----------|------|
+| `@Configuration` 클래스 | `..config..` 패키지 (`com.ark.<feature>.config`, `com.ark.clients.config`) |
+| `@Bean` 메서드 | `..config..` 패키지 |
+| `@ControllerAdvice`, `@RestControllerAdvice` | `..ui..` 패키지 |
+
+- `@SpringBootApplication`(`ArkApplication`)은 메타 애너테이션으로 `@Configuration`을 포함하지만, ArchUnit의 `areAnnotatedWith`는 직접 붙은 애너테이션만 보므로
+  규칙에 걸리지 않습니다. 코드로 예외를 만든 것이 아니라 "실행 진입점은 설정 클래스가 아니다"라는 의미의 자연스러운 제외입니다.
+- 과거에 `ui.auth`에 있던 `WebMvcAuthConfig`는 `com.ark.base.config`로 옮겼습니다 (config → ui 접근은 허용).
+
+### 3-5. 예외 규칙
+
+- 유일한 공통 예외는 `BaseException(ErrorCode)`입니다. 새 예외 타입이 필요하면 `ErrorCode`를 추가하거나 `BaseException`을 상속하세요
+  (`com.ark..` 안의 `Throwable` 하위 클래스는 모두 `BaseException`의 하위 타입이어야 함).
+- `domain`/`application` 코드는 예외 **생성자 호출**로 검사합니다(`throw X(...)`, `orElseThrow { X() }`, Kotlin `error()`/`check()`/`require()`).
+  허용: `BaseException`(업무 오류), `IllegalStateException`/`IllegalArgumentException`(깨진 불변식 같은 프로그래머 오류. 처리되지 않으면 `GlobalExceptionHandler`가 500으로 변환).
+  Kotlin 컴파일러가 만드는 `NoWhenBranchMatchedException`, `$default` 브리지 메서드의 `UnsupportedOperationException`은 제외합니다.
+- 명시적 예외: `UserDetailsService`는 Spring Security 규약상 `UsernameNotFoundException`을 던져야 합니다.
+- `ui`는 예외를 만들지 않습니다(어떤 `Throwable`도 생성자 호출 금지). 오류는 application/가드가 `BaseException`으로 던지고 `GlobalExceptionHandler`가 응답으로 바꿉니다.
+  `GlobalExceptionHandler`는 예외를 만들지 않고 `catch`/변환만 하므로 별도 예외가 필요 없습니다.
+- 명시적 예외: `AuthorizationAspect`는 `@Authorize`의 `param` 이름이 틀렸거나 값이 null일 때(개발자 설정 오류) 즉시 실패합니다. 요청 오류가 아니므로 500으로 남깁니다.
+- 검사하지 않는 것: 잡은 예외를 그대로 다시 던지는 `throw e`(clients의 어댑터 등), 인자 없는 `Optional.orElseThrow()`.
+- 권한 가드는 `application`에 둡니다: `AccessGuard`, `AccessType`, `AccessTypeHandler`는 `com.ark.base.application.auth`,
+  커머스 핸들러(`CommerceAccessHandlers`)는 `com.ark.commerce.application.auth`. `@Authorize`/`AuthorizationAspect`/`InjectCurrentUser`는 `ui.auth`에 남아 가드를 호출만 합니다.
+  컨트롤러에서 `?: throw BaseException(USER_NOT_FOUND)`가 필요하면 서비스의 `get…`(예: `UserService.getAdminUserByEmail`)를 쓰세요.
+
+### 3-6. 의존성 주입: 생성자 주입만
+
+대상 Spring 빈: `@Component`, `@Service`, `@Controller`, `@RestController`, `@Repository`, `@Configuration`, `@ControllerAdvice`, `@RestControllerAdvice`.
+
+- `lateinit var` 금지. ArchUnit은 `lateinit`을 직접 볼 수 없어서, 모든 `lateinit` 접근에 컴파일러가 넣는
+  `Intrinsics.throwUninitializedPropertyAccessException` 호출을 표식으로 검사합니다(가시성 무관).
+- 필드/세터 주입 애너테이션 금지: `@Autowired`, `@Inject`, `@Resource`는 필드(`noFieldInjection`)와 메서드, `@Value`는 필드·메서드에서 금지.
+- `@Value`는 **생성자 파라미터에서는 허용**합니다. Kotlin의 `-Xannotation-default-target=param-property` 때문에 생성자 프로퍼티의 `@Value`가 필드에도 복사되므로
+  (예: `JwtProvider`), 빈의 `@Value` 필드 수가 `@Value` 생성자 파라미터 수 이하이면 복사본으로 보고 통과시킵니다. 바이트코드에는 이름이 없어 개수로 비교하는 휴리스틱입니다.
+- JPA 엔티티는 Spring 빈이 아니므로 대상이 아닙니다 (예: `ProductSku.product`, `ProductOptionGroup.product`의 `lateinit var`).
+
 ## 4. 네이밍 / 위치 규칙
 
 | 대상 | 규칙 |
@@ -100,7 +163,7 @@ REST API는 `*Response`/`*Request`를 쓰고, 관리자 Thymeleaf 화면처럼 �
 
 ## 5. 코딩 규칙
 
-- 필드 주입 금지(`@Autowired`, `@Inject`, `@Resource` 필드). 생성자 주입을 씁니다.
+- 필드 주입 금지(`@Autowired`, `@Inject`, `@Resource` 필드). 생성자 주입을 씁니다. (Spring 빈의 `lateinit`/세터 주입 금지는 3-6)
 - `java.util.logging` 금지 (SLF4J `LoggerFactory` 사용).
 - 표준 출력/에러(`System.out`, `System.err`) 사용 금지.
 - `RuntimeException`, `Exception` 같은 범용 예외를 직접 던지지 않음 (`BaseException(ErrorCode.…)` 사용).
@@ -132,6 +195,7 @@ Spring Boot 자동 설정이 `jackson-module-kotlin`을 등록해야, Kotlin 데
 | `domainMustNotUseWebOrSecurityFrameworks` | 도메인은 web/http/security/boot/mail/servlet/minio 사용 금지 |
 | `domainMustNotBeSpringBeansOfWebOrServiceKind` | 도메인에 Service/Controller/Configuration 금지 |
 | `clientsMustNotDependOnApiLayers` | clients는 ui/application/api config에 의존 금지 |
+| `externalIntegrationLibrariesAreOnlyUsedInClients` | 외부 SDK/아웃바운드 HTTP 클라이언트는 `com.ark.clients..`에서만 사용 (3-3 참고) |
 | `noCyclesBetweenTopLevelPackages` | base / blog / commerce / clients 사이 순환 금지 |
 | `noCyclesBetweenBasePackages` | `com.ark.base.*` 하위 패키지 사이 순환 금지 (`common` 제외) |
 | `noCyclesBetweenCommercePackages` | `com.ark.commerce.*` 하위 패키지 사이 순환 금지 |
@@ -154,10 +218,24 @@ Spring Boot 자동 설정이 `jackson-module-kotlin`을 등록해야, Kotlin 데
 | `baseMustNotDependOnOtherArkPackages` | `com.ark.base`는 다른 `com.ark.*` 기능 패키지에 의존 금지 |
 | `featurePackagesMayOnlyDependOnBaseAmongArkPackages` | 기능 패키지는 `base` 외 다른 기능 패키지에 의존 금지 |
 
+`SpringConventionsTest`
+
+| 테스트 | 규칙 |
+|--------|------|
+| `configurationClassesLiveInConfigPackages` | `@Configuration`은 `..config..`에만 (3-4) |
+| `beanMethodsLiveInConfigPackages` | `@Bean` 메서드는 `..config..`에만 |
+| `controllerAdviceLivesInUi` | `@ControllerAdvice`/`@RestControllerAdvice`는 `..ui..`에만 |
+| `exceptionTypesMustExtendBaseException` | `com.ark..`의 예외 타입은 `BaseException` 하위 (3-5) |
+| `domainAndApplicationMustThrowOnlyErrorCodeExceptions` | domain/application은 `BaseException`(+IllegalState/IllegalArgument) 외 예외 생성 금지. `UserDetailsService`만 `UsernameNotFoundException` 허용 |
+| `uiMustNotCreateExceptions` | `ui`는 예외 생성 금지 (`AuthorizationAspect`만 예외) |
+| `springBeansMustNotUseLateinit` | Spring 빈에서 `lateinit var` 금지 (3-6) |
+| `springBeansMustNotUseValueFieldInjection` | `@Value` 필드 주입 금지 (생성자 파라미터 `@Value`의 필드 복사본은 허용) |
+| `springBeansMustNotUseSetterInjection` | Spring 빈 메서드에 `@Autowired`/`@Value`/`@Inject`/`@Resource` 금지 |
+
 ## 8. 새 코드를 추가할 때
 
 - 새 화면/API 추가: `ui`에 컨트롤러 → `application`에 서비스 메서드(`@Transactional` 지정) → 필요하면 `domain`에 Repository.
-- 컨트롤러에서 사용자 정보가 필요하면 `UserService`를, 권한 검사는 `AccessGuard`를 씁니다.
+- 컨트롤러에서 사용자 정보가 필요하면 `UserService`를, 권한 검사는 `@Authorize`(ui) → `AccessGuard`/`AccessTypeHandler`(application)를 씁니다.
 - 외부 시스템 연동: `domain`에 포트 인터페이스(`*Client`)를 정의하고 `clients`에 구현을 둡니다.
 - 규칙이 어긋나는 게 정말 필요하면 코드를 우회하지 말고 이 문서와 테스트를 함께 고쳐 팀이 합의한 예외로 남깁니다.
 

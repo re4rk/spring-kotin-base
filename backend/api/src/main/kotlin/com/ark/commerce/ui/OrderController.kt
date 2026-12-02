@@ -1,7 +1,7 @@
 package com.ark.commerce.ui
 
+import com.ark.base.application.auth.AccessType
 import com.ark.base.common.CurrentUser
-import com.ark.base.ui.auth.AccessType
 import com.ark.base.ui.auth.Authorize
 import com.ark.base.ui.auth.InjectCurrentUser
 import com.ark.commerce.application.OrderPlaceRequest

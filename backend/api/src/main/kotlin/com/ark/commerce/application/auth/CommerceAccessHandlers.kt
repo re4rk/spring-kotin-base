@@ -1,8 +1,8 @@
-package com.ark.commerce.ui.auth
+package com.ark.commerce.application.auth
 
-import com.ark.base.ui.auth.AccessGuard
-import com.ark.base.ui.auth.AccessType
-import com.ark.base.ui.auth.AccessTypeHandler
+import com.ark.base.application.auth.AccessGuard
+import com.ark.base.application.auth.AccessType
+import com.ark.base.application.auth.AccessTypeHandler
 import com.ark.commerce.application.OrderService
 import com.ark.commerce.application.ProductService
 import org.springframework.stereotype.Component

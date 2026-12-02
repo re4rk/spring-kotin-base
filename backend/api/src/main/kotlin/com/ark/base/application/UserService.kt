@@ -37,6 +37,9 @@ class UserService(
     fun findAdminUserByEmail(email: String): AdminUserView? = userRepository.findByEmail(email)?.let { AdminUserView.from(it) }
 
     @Transactional(readOnly = true)
+    fun getAdminUserByEmail(email: String): AdminUserView = findAdminUserByEmail(email) ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
+
+    @Transactional(readOnly = true)
     fun findUserResponseByEmail(email: String): UserResponse? = userRepository.findByEmail(email)?.let { UserResponse.from(it) }
 
     @Transactional(readOnly = true)

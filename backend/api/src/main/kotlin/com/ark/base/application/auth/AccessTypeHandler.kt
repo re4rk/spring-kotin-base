@@ -1,4 +1,4 @@
-package com.ark.base.ui.auth
+package com.ark.base.application.auth
 
 /**
  * Domain-specific access checks (e.g. commerce) register implementations.

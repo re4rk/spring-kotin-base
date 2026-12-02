@@ -1,8 +1,6 @@
 package com.ark.base.ui.admin
 
 import com.ark.base.application.UserService
-import com.ark.base.common.BaseException
-import com.ark.base.common.ErrorCode
 import com.ark.base.common.JwtProvider
 import com.ark.base.notification.sse.SseClient
 import org.springframework.http.ResponseEntity
@@ -28,8 +26,7 @@ class SseTestAdminController(
         model: Model,
     ): String {
         val user =
-            userService.findAdminUserByEmail(authentication.name)
-                ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
+            userService.getAdminUserByEmail(authentication.name)
         model.addAttribute("userId", user.id)
         model.addAttribute("userEmail", user.email)
         model.addAttribute("accessToken", jwtProvider.generate(user.id))
@@ -45,8 +42,7 @@ class SseTestAdminController(
         @RequestParam(defaultValue = "ping") data: String,
     ): ResponseEntity<Map<String, Any>> {
         val self =
-            userService.findAdminUserByEmail(authentication.name)
-                ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
+            userService.getAdminUserByEmail(authentication.name)
         val targetUserId = userId ?: self.id
         val trimmedType = eventType.trim().ifBlank { "test" }
         val trimmedData = data.trim().ifBlank { "ping" }

@@ -3,8 +3,8 @@ package com.ark.base.ui
 import com.ark.base.application.ChangePasswordRequest
 import com.ark.base.application.UserResponse
 import com.ark.base.application.UserService
+import com.ark.base.application.auth.AccessType
 import com.ark.base.common.CurrentUser
-import com.ark.base.ui.auth.AccessType
 import com.ark.base.ui.auth.Authorize
 import com.ark.base.ui.auth.InjectCurrentUser
 import org.springframework.http.HttpStatus

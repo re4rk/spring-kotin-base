@@ -1,4 +1,4 @@
-package com.ark.base.ui.auth
+package com.ark.base.application.auth
 
 import com.ark.base.application.UserService
 import com.ark.base.common.BaseException

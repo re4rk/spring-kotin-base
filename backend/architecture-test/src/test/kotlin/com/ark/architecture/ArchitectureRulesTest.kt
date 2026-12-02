@@ -64,16 +64,7 @@ class ArchitectureRulesTest {
 
     // ---------------------------------------------------------------- domain independence
 
-    private val domainPackages =
-        arrayOf(
-            "com.ark.base.auth..",
-            "com.ark.base.file..",
-            "com.ark.base.notification..",
-            "com.ark.base.user..",
-            "com.ark.blog.post..",
-            "com.ark.commerce.order..",
-            "com.ark.commerce.product..",
-        )
+    private val domainPackages = DOMAIN_PACKAGES
 
     @ArchTest
     val uiMustNotDependOnRepositories: ArchRule =
@@ -138,6 +129,37 @@ class ArchitectureRulesTest {
             .dependOnClassesThat()
             .resideInAnyPackage("..ui..", "..application..", "com.ark.base.config..")
             .because("adapters must not depend on the api module")
+
+    // External integration SDKs / outbound HTTP clients may only be touched by the adapters in `com.ark.clients`.
+    // Everything else (ui, application, config, domain) talks to them through domain ports (e.g. FileClient,
+    // EmailClient, OAuthHttpClient). No config exception is needed today: wiring lives in `com.ark.clients.config`.
+    // Not covered on purpose: JJWT (local token signing, not an outbound call), Spring Data Redis/JPA (datastores owned by
+    // the domain) and Spring Security core.
+    @ArchTest
+    val externalIntegrationLibrariesAreOnlyUsedInClients: ArchRule =
+        noClasses()
+            .that()
+            .resideOutsideOfPackage("com.ark.clients..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAnyPackage(
+                "io.minio..",
+                "jakarta.mail..",
+                "javax.mail..",
+                "org.eclipse.angus..",
+                "org.springframework.mail..",
+                "org.springframework.web.client..",
+                "org.springframework.web.reactive..",
+                "org.springframework.http.client..",
+                "org.springframework.cloud.openfeign..",
+                "org.springframework.security.oauth2.client..",
+                "feign..",
+                "java.net.http..",
+                "okhttp3..",
+                "org.apache.hc..",
+                "com.google.firebase..",
+                "com.slack..",
+            ).because("external SDKs and outbound HTTP clients belong in com.ark.clients; expose them via domain ports")
 
     // ---------------------------------------------------------------- slices / cycles
 
