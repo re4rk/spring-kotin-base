@@ -1,4 +1,4 @@
-package com.ark.base.ui.admin
+package com.ark.base.application
 
 data class LogStatusStat(
     val status: String,

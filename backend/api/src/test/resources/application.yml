@@ -21,6 +21,10 @@ management:
       show-details: always
       show-components: always
   health:
+    # Spring Boot 기본 MailHealthIndicator. 커스텀 smtp 인디케이터와 별개이며,
+    # 테스트에서는 Mailpit이 없으므로 비활성화한다.
+    mail:
+      enabled: false
     minio:
       enabled: false
     smtp:

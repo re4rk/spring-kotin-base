@@ -1,4 +1,4 @@
-package com.ark
+package com.ark.architecture
 
 import com.tngtech.archunit.base.DescribedPredicate
 import com.tngtech.archunit.core.domain.JavaClass
@@ -9,7 +9,7 @@ import com.tngtech.archunit.junit.ArchTest
 import com.tngtech.archunit.lang.ArchRule
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 
-@AnalyzeClasses(packages = ["com.ark"], importOptions = [ImportOption.DoNotIncludeTests::class])
+@AnalyzeClasses(packages = ["com.ark"], importOptions = [ImportOption.DoNotIncludeTests::class, ProductionModulesOnly::class])
 class PackageDependencyTest {
     @ArchTest
     val baseMustNotDependOnOtherArkPackages: ArchRule =

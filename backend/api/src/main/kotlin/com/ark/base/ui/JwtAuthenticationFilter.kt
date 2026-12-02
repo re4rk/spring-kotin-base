@@ -1,9 +1,9 @@
 package com.ark.base.ui
 
+import com.ark.base.application.UserService
 import com.ark.base.common.ErrorCode
 import com.ark.base.common.JwtProvider
 import com.ark.base.common.SecurityUser
-import com.ark.base.user.UserRepository
 import io.jsonwebtoken.ExpiredJwtException
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
@@ -17,7 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter
 @Component
 class JwtAuthenticationFilter(
     private val jwtProvider: JwtProvider,
-    private val userRepository: UserRepository,
+    private val userService: UserService,
     private val authenticationErrorResponseWriter: AuthenticationErrorResponseWriter,
 ) : OncePerRequestFilter() {
     override fun doFilterInternal(
@@ -29,7 +29,7 @@ class JwtAuthenticationFilter(
         if (token != null && SecurityContextHolder.getContext().authentication == null) {
             val parseResult = runCatching { jwtProvider.parseUserId(token) }
             parseResult.onSuccess { userId ->
-                val user = userRepository.findById(userId).orElse(null) ?: return@onSuccess
+                val user = userService.findById(userId) ?: return@onSuccess
                 val securityUser = SecurityUser(userId, user.role)
                 val authentication =
                     UsernamePasswordAuthenticationToken(

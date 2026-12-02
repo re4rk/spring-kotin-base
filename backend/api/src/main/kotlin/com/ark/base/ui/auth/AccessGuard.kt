@@ -1,15 +1,15 @@
 package com.ark.base.ui.auth
 
+import com.ark.base.application.UserService
 import com.ark.base.common.BaseException
 import com.ark.base.common.CurrentUserProvider
 import com.ark.base.common.ErrorCode
-import com.ark.base.user.UserRepository
 import org.springframework.stereotype.Component
 
 @Component
 class AccessGuard(
     private val currentUserProvider: CurrentUserProvider,
-    private val userRepository: UserRepository,
+    private val userService: UserService,
 ) {
     fun currentUserId(): Long = currentUserProvider.getUserId()
 
@@ -17,8 +17,12 @@ class AccessGuard(
         if (currentUserId() != targetUserId) throw BaseException(ErrorCode.ACCESS_DENIED)
     }
 
+    fun requireCurrentUser(targetUserId: Long?) {
+        if (targetUserId == null || targetUserId != currentUserId()) throw BaseException(ErrorCode.ACCESS_DENIED)
+    }
+
     fun requireSelfByEmail(email: String) {
-        val user = userRepository.findByEmail(email) ?: return
+        val user = userService.findByEmail(email) ?: return
         requireSelf(user.id)
     }
 }

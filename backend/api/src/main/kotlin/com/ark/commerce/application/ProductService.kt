@@ -16,6 +16,9 @@ class ProductService(
     private val productRepository: ProductRepository,
 ) {
     @Transactional(readOnly = true)
+    fun getOwnerId(productId: Long): Long? = productRepository.findByIdOrThrow(productId).createdBy?.toLongOrNull()
+
+    @Transactional(readOnly = true)
     fun listProducts(
         filter: ProductQueryFilterRequest,
         pageable: Pageable,

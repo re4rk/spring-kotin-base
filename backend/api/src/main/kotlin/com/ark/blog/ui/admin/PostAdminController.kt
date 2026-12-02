@@ -1,6 +1,6 @@
 package com.ark.blog.ui.admin
 
-import com.ark.base.user.UserRepository
+import com.ark.base.application.UserService
 import com.ark.blog.application.PostCreateRequest
 import com.ark.blog.application.PostService
 import com.ark.blog.application.PostUpdateRequest
@@ -20,7 +20,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes
 @RequestMapping("/admin/posts")
 class PostAdminController(
     private val postService: PostService,
-    private val userRepository: UserRepository,
+    private val userService: UserService,
 ) {
     @GetMapping
     fun list(
@@ -57,7 +57,7 @@ class PostAdminController(
         redirectAttributes: RedirectAttributes,
     ): String {
         val author =
-            userRepository.findByEmail(authentication.name)
+            userService.findByEmail(authentication.name)
                 ?: return "redirect:/admin/login"
         return runCatching {
             postService.create(author.id, PostCreateRequest(title = title, content = content))

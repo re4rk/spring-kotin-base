@@ -18,6 +18,15 @@ class OrderService(
     private val productRepository: ProductRepository,
 ) {
     @Transactional(readOnly = true)
+    fun getBuyerId(orderId: Long): Long = orderRepository.findByIdOrThrow(orderId).userId
+
+    @Transactional(readOnly = true)
+    fun getSellerId(orderId: Long): Long? {
+        val order = orderRepository.findByIdOrThrow(orderId)
+        return productRepository.findByIdOrThrow(order.productId).createdBy?.toLongOrNull()
+    }
+
+    @Transactional(readOnly = true)
     fun listOrders(pageable: Pageable): Page<Order> = orderRepository.findAll(pageable)
 
     @Transactional

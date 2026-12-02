@@ -22,6 +22,9 @@ class UserService(
     fun findByEmail(email: String): User? = userRepository.findByEmail(email)
 
     @Transactional(readOnly = true)
+    fun findById(userId: Long): User? = userRepository.findById(userId).orElse(null)
+
+    @Transactional(readOnly = true)
     fun getById(userId: Long): User = userRepository.findByIdOrThrow(userId)
 
     @Transactional(readOnly = true)

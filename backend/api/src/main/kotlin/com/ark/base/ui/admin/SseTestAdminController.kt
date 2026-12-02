@@ -1,10 +1,10 @@
 package com.ark.base.ui.admin
 
+import com.ark.base.application.UserService
 import com.ark.base.common.BaseException
 import com.ark.base.common.ErrorCode
 import com.ark.base.common.JwtProvider
 import com.ark.base.notification.sse.SseClient
-import com.ark.base.user.UserRepository
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.ResponseBody
 @RequestMapping("/admin/sse-test")
 class SseTestAdminController(
     private val sseClient: SseClient,
-    private val userRepository: UserRepository,
+    private val userService: UserService,
     private val jwtProvider: JwtProvider,
 ) {
     @GetMapping
@@ -28,7 +28,7 @@ class SseTestAdminController(
         model: Model,
     ): String {
         val user =
-            userRepository.findByEmail(authentication.name)
+            userService.findByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         model.addAttribute("userId", user.id)
         model.addAttribute("userEmail", user.email)
@@ -45,7 +45,7 @@ class SseTestAdminController(
         @RequestParam(defaultValue = "ping") data: String,
     ): ResponseEntity<Map<String, Any>> {
         val self =
-            userRepository.findByEmail(authentication.name)
+            userService.findByEmail(authentication.name)
                 ?: throw BaseException(ErrorCode.USER_NOT_FOUND)
         val targetUserId = userId ?: self.id
         val trimmedType = eventType.trim().ifBlank { "test" }
